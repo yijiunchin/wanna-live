@@ -1,0 +1,5 @@
+policy,model,p90_reserve,p95_reserve,es95_reserve,maximum_reserve
+single,independent,75000,81000,94400,141000
+split,independent,46000,76000,82320,111000
+single,clustered,75000,85000,116600,141000
+split,clustered,46000,76000,87720,111000

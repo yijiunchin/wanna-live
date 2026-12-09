@@ -1,0 +1,4 @@
+"model","p90_reserve","p95_reserve","es95_reserve","maximum_reserve"
+"fixed_early",46000,46000,81000,81000
+"independent",75000,81000,94400,141000
+"clustered",75000,85000,116600,141000

@@ -1,0 +1,3 @@
+event,minimum_p95_reserve,maximum_p95_reserve,independent_p95_reserve,clustered_p95_reserve
+single_shortfall,60000,106000,81000,85000
+split_shortfall,46000,76000,76000,76000

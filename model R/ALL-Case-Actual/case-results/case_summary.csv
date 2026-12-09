@@ -1,0 +1,2 @@
+﻿"calculated_months","full_year_available","contains_demo","contains_estimates","initial_cash","insurance_received","last_month_balance","peak_gap","first_shortfall_month","required_initial_cash"
+1,FALSE,TRUE,FALSE,10000,0,-20000,20000,1,30000

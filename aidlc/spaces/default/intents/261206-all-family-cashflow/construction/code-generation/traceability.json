@@ -1,0 +1,49 @@
+{
+  "stage": "code-generation",
+  "upstream_ids": [
+    "FR1",
+    "FR2",
+    "FR3",
+    "FR4",
+    "FR5",
+    "NFR1",
+    "NFR2"
+  ],
+  "coverage": [
+    {
+      "id": "FR1",
+      "status": "OK",
+      "target": "cashflow-workbook.mjs"
+    },
+    {
+      "id": "FR2",
+      "status": "OK",
+      "target": "cashflow-workbook.mjs"
+    },
+    {
+      "id": "FR3",
+      "status": "OK",
+      "target": "cashflow-workbook.mjs"
+    },
+    {
+      "id": "FR4",
+      "status": "OK",
+      "target": "cashflow-workbook.mjs"
+    },
+    {
+      "id": "FR5",
+      "status": "OK",
+      "target": "cashflow-workbook.mjs"
+    },
+    {
+      "id": "NFR1",
+      "status": "OK",
+      "target": "cashflow-workbook.test.mjs"
+    },
+    {
+      "id": "NFR2",
+      "status": "OK",
+      "target": "cashflow-workbook.mjs"
+    }
+  ]
+}
