@@ -101,6 +101,7 @@ Docs source lives in `docs/` and is synced into Starlight on every dev or build 
 
 - The demo data covers one patient: Lu's (a pseudonym) Ph+ ALL treatment. Medicine rules, food restrictions and red-flag symptoms come from the hospital's leaflets and **do not represent other conditions or other hospitals' instructions**.
 - The maintenance targeted drug costs NT$2,009 per pill, from Lu's November 2026 inpatient self-pay statement (21 pills, NT$42,189, no insurance co-pay). This is one patient's receipt and **does not represent other drugs or coverage terms**.
+- Receipts from the first hospital stay (2025-08-27 to 10-19, 54 days): insurance covered about 688,000 points with no co-pay, yet the family paid NT$187,913, of which NT$180,000 was the ward room. Lu also paid NT$12,000 to freeze sperm before chemo, and a family member paid NT$520 for a matching blood test. The originals contain personal data and stay out of the repo; the seed keeps only dates and amounts.
 - The cost estimate is a cash-flow projection; its results depend on the numbers you enter. The probability weights in the earlier R model are demo settings and have not been calibrated against data from Taiwanese ALL families.
 - AI replies can be wrong, and quality varies between the free default model and any model you bring your own key for.
 

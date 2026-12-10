@@ -121,6 +121,22 @@ const end = WBC_SERIES.at(-1)!;
         <p class="muted">{d.pill.body}</p>
         <p class="fine">{d.pill.note}</p>
       </article>
+
+      <!-- 第一次住院的帳單 -->
+      <article class="card bill reveal" data-draw>
+        <span class="kicker">{d.bill.kicker}</span>
+        <h3 class="h3">{d.bill.title}</h3>
+        <p class="bill-total"><span>{d.bill.total}</span><small>/ {d.bill.days}</small></p>
+        <div class="bar" role="img" aria-label={`${d.bill.ward} 180,000 / 187,913`}>
+          <i class="ward" style="--w:95.8%"></i><i class="rest" style="--w:4.2%"></i>
+        </div>
+        <ul class="legend">
+          <li><b class="sw ward"></b>{d.bill.ward}<span>180,000</span></li>
+          <li><b class="sw rest"></b>{d.bill.other}<span>7,913</span></li>
+        </ul>
+        <p class="muted">{d.bill.body}</p>
+        <p class="fine">{d.bill.note}</p>
+      </article>
     </div>
   </div>
 </section>
@@ -227,7 +243,21 @@ const end = WBC_SERIES.at(-1)!;
   .days i { aspect-ratio: 2 / 1; border-radius: 999px; background: var(--wl-border); transition: background 300ms ease; transition-delay: calc(var(--i) * 45ms + 300ms); }
   .in .days i { background: linear-gradient(90deg, var(--wl-bg-elevated) 50%, var(--wl-sunrise) 50%); box-shadow: inset 0 0 0 1px var(--wl-border); }
 
+  .bill-total { margin: 6px 0 14px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .bill-total span { font-family: var(--wl-font-display); font-weight: 750; font-size: clamp(2rem, 7vw, 3rem); color: var(--wl-text); white-space: nowrap; }
+  .bill-total small { font-weight: 700; color: var(--wl-text-muted); }
+  .bar { display: flex; height: 18px; border-radius: 999px; overflow: hidden; background: var(--wl-border); margin-bottom: 12px; }
+  .bar i { width: 0; transition: width 1.4s var(--wl-ease) .3s; }
+  .in .bar i { width: var(--w); }
+  .bar .ward, .sw.ward { background: var(--wl-sunrise); }
+  .bar .rest, .sw.rest { background: var(--wl-sky); }
+  .legend { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; font-size: .92rem; }
+  .legend li { display: flex; align-items: center; gap: 8px; }
+  .legend span { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .sw { width: 12px; height: 12px; border-radius: 4px; flex: none; }
+
   @media (prefers-reduced-motion: reduce) {
+    .bar i { transition: none; width: var(--w); }
     .sk, .sk-line { stroke-dashoffset: 0; }
     .hand, .area, .pt, .tag circle, .tag text { opacity: 1; }
     .tag.hi circle { animation: none; }

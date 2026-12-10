@@ -7,6 +7,8 @@ sidebar:
 
 After his transplant, Lu takes one targeted pill a day. His self-pay statement lists 21 pills for NT$42,189, which is NT$2,009 a pill, not covered by national health insurance. The cost comes every single day, so the family's biggest question is: how long will our money last?
 
+For a real example, press "Load the 9 receipts from Lu’s first stay" under one-off income or costs. That stay lasted 54 days. The family paid NT$187,913 themselves, NT$180,000 of it for the ward room, in five instalments.
+
 :::note
 WannaLive is under active development. The cost model (`packages/finance`) is specified in the interface contract and is still being built.
 :::

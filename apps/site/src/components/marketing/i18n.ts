@@ -69,6 +69,16 @@ const zh = {
       body: '移植後，小盧每天吃一顆標靶藥。21 顆自費 42,189 元，一顆 2,009 元，健保不給付。一年下來大約 73 萬。',
       note: '金額來自 2026 年 11 月的住院自費醫令清單。',
     },
+    bill: {
+      kicker: '第一次住院的帳單',
+      title: '健保付了大部分，家裡還是付了 18.8 萬',
+      days: '54 天',
+      total: 'NT$187,913',
+      ward: '病房費自付',
+      other: '檢驗、材料、藥、證明書',
+      body: '健保給付約 68.8 萬點，部分負擔是 0。家裡自付的 187,913 元裡，180,000 元是病房費自付差額，分五期繳。化療前還自費 12,000 元冷凍保存精子，家人也去抽血做配對。',
+      note: '取自急診與住院收據、繳費通知單和出院通知單，共 9 筆。',
+    },
   },
   problem: {
     kicker: '我們看到的問題',
@@ -242,6 +252,16 @@ const en: Dict = {
       per: 'per day',
       body: 'After the transplant Lu takes one targeted pill a day. 21 pills cost NT$42,189 out of pocket: NT$2,009 each, not covered by national health insurance. That is about NT$730,000 a year.',
       note: 'From the hospital’s itemised self-pay statement, November 2026.',
+    },
+    bill: {
+      kicker: 'The first hospital bill',
+      title: 'Insurance paid most of it. The family still paid NT$188,000',
+      days: '54 days',
+      total: 'NT$187,913',
+      ward: 'Ward room (self-pay)',
+      other: 'Tests, supplies, drugs, certificates',
+      body: 'Insurance covered about 688,000 points with no co-pay. Of the NT$187,913 the family paid, NT$180,000 was the ward room, billed in five instalments. Before chemo Lu also paid NT$12,000 to freeze sperm, and a family member had a blood test for matching.',
+      note: 'From 9 ER and inpatient receipts, payment notices and the discharge notice.',
     },
   },
   problem: {

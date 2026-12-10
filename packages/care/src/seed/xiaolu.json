@@ -97,5 +97,94 @@
     { "date": "2026-01-19", "dept": "血液腫瘤科", "deptEn": "Haematology-oncology", "fasting": false, "note": "抽血" },
     { "date": "2026-02-02", "dept": "血液腫瘤科", "deptEn": "Haematology-oncology", "fasting": true, "note": "空腹 8 小時，可喝白開水" },
     { "date": "2026-04-07", "dept": "血液腫瘤部", "deptEn": "Haematology-oncology", "fasting": false, "note": "移植後第一次回診" }
-  ]
+  ],
+  "costs": {
+    "_note": "取自組員提供的收據、繳費通知單與出院通知單掃描。原件含姓名、病歷號、身分證字號、生日、帳號、QR code 與經手人員姓名，一律不入 repo；這裡只保留日期與金額。金額單位為新台幣元。",
+    "firstAdmission": {
+      "from": "2025-08-27",
+      "to": "2025-10-19",
+      "days": 54,
+      "insurance": "健保，部分負擔優待（部分負擔 0）",
+      "nhiPoints": 688336,
+      "selfPayTotal": 187913,
+      "wardSelfPay": 180000,
+      "paidBeforeDischarge": 151513,
+      "dueAtDischarge": 36400,
+      "selfPayBreakdown": {
+        "病房費": 180000,
+        "檢查檢驗費": 3220,
+        "材料費": 2361,
+        "藥費": 1062,
+        "證明書費": 1020,
+        "行政費用": 250
+      },
+      "source": "出院通知單（2025-10-19 印製）"
+    },
+    "payments": [
+      {
+        "date": "2025-08-27",
+        "label": "急診", "labelEn": "Emergency visit",
+        "amount": 1025,
+        "kind": "receipt",
+        "who": "patient"
+      },
+      {
+        "date": "2025-09-15",
+        "label": "家人抽血做幹細胞配對", "labelEn": "Family blood test for stem-cell matching",
+        "amount": 520,
+        "kind": "receipt",
+        "who": "family"
+      },
+      {
+        "date": "2025-09-19",
+        "label": "住院第 1 期（08-27～08-31）", "labelEn": "Inpatient bill 1 (Aug 27–31)",
+        "amount": 3281,
+        "kind": "receipt",
+        "who": "patient"
+      },
+      {
+        "date": "2025-09-19",
+        "label": "住院第 2 期（09-01～09-10）", "labelEn": "Inpatient bill 2 (Sep 1–10)",
+        "amount": 9397,
+        "kind": "receipt",
+        "who": "patient"
+      },
+      {
+        "date": "2025-09-24",
+        "label": "住院第 3 期（09-11～09-20）", "labelEn": "Inpatient bill 3 (Sep 11–20)",
+        "amount": 46054,
+        "kind": "notice",
+        "who": "patient"
+      },
+      {
+        "date": "2025-09-25",
+        "label": "冷凍保存精子（化療前，全額自費）", "labelEn": "Sperm freezing before chemo (self-pay)",
+        "amount": 12000,
+        "kind": "receipt",
+        "who": "patient"
+      },
+      {
+        "date": "2025-10-07",
+        "label": "住院第 4 期（09-21～09-30）", "labelEn": "Inpatient bill 4 (Sep 21–30)",
+        "amount": 47070,
+        "kind": "notice",
+        "who": "patient"
+      },
+      {
+        "date": "2025-10-14",
+        "label": "住院第 5 期（10-01～10-10）", "labelEn": "Inpatient bill 5 (Oct 1–10)",
+        "amount": 45777,
+        "kind": "notice",
+        "who": "patient"
+      },
+      {
+        "date": "2025-10-19",
+        "label": "出院結清", "labelEn": "Final bill at discharge",
+        "amount": 36400,
+        "kind": "notice",
+        "who": "patient"
+      }
+    ],
+    "paymentsNote": "繳費通知單上註明「尚未出院，醫療項目可能異動」，所以各期通知單加總（187,979）與出院結算（187,913）差 66 元，以出院結算為準。"
+  }
 }

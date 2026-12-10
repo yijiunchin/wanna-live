@@ -6,6 +6,7 @@ import { seed } from '../health/shared/api';
 import { Card, Page, PageHero, SectionTitle, ui } from '../health/shared/ui';
 import { useThemeColors } from '../health/shared/useThemeColors';
 import { runEstimate } from './lib/estimate';
+import { receiptEvents } from './lib/receipts';
 import s from './finance.module.css';
 
 interface Ev {
@@ -46,6 +47,8 @@ const T = {
     evOut: '支出',
     evIn: '收入',
     evAdd: '新增一筆',
+    receiptsTry: '帶入小盧第一次住院的 9 張收據',
+    receiptsNote: '第一次住院 54 天，健保給付約 68.8 萬點，部分負擔 0；家裡自付 187,913 元，其中 180,000 元是病房費自付差額。另有化療前冷凍保存精子 12,000 元、家人抽血配對 520 元。',
     evRemove: '刪除',
     results: '估算結果',
     need: '一開始要準備',
@@ -93,6 +96,8 @@ const T = {
     evOut: 'Cost',
     evIn: 'Income',
     evAdd: 'Add one',
+    receiptsTry: 'Load the 9 receipts from Lu’s first stay',
+    receiptsNote: 'First stay: 54 days. Insurance covered about 688,000 points with no co-pay, yet the family paid NT$187,913 themselves, NT$180,000 of it for the ward room. Plus NT$12,000 to freeze sperm before chemo and NT$520 for a family member’s matching blood test.',
     evRemove: 'Remove',
     results: 'Results',
     need: 'Start with',
@@ -152,6 +157,7 @@ export default function FinancePage({ lang }: { circleId: string; lang: 'zh-TW' 
   const [living, setLiving] = useState('35000');
   const [reserve, setReserve] = useState('50000');
   const [events, setEvents] = useState<Ev[]>([]);
+  const [fromReceipts, setFromReceipts] = useState(false);
 
   const n = (v: string) => (Number.isFinite(Number(v)) ? Number(v) : 0);
   const dayCount = Math.max(1, Math.min(3650, Math.round(n(days)) || 1));
@@ -180,6 +186,13 @@ export default function FinancePage({ lang }: { circleId: string; lang: 'zh-TW' 
   const floor = n(reserve);
   const lineColor = short_ ? c['--wl-alert'] : c['--wl-leaf'];
 
+  const loadReceipts = () => {
+    const c = seed.costs;
+    const list = receiptEvents({ firstAdmission: c.firstAdmission, payments: c.payments.map((p) => ({ ...p, label: lang === 'en' ? p.labelEn : p.label })) });
+    setEvents(list.map((e, i) => ({ id: Date.now() + i, day: String(e.day), amount: String(e.amount), label: e.label, kind: 'out' })));
+    setDays('60');
+    setFromReceipts(true);
+  };
   const addEvent = () => setEvents((list) => [...list, { id: Date.now(), day: '30', amount: '', label: '', kind: 'out' }]);
   const patchEvent = (id: number, patch: Partial<Ev>) => setEvents((list) => list.map((e) => (e.id === id ? { ...e, ...patch } : e)));
 
@@ -280,9 +293,15 @@ export default function FinancePage({ lang }: { circleId: string; lang: 'zh-TW' 
                 </motion.div>
               ))}
             </AnimatePresence>
-            <button className={ui.btnGhost} onClick={addEvent}>
-              <Plus size={16} aria-hidden /> {t.evAdd}
-            </button>
+            <div className={s.evActions}>
+              <button className={ui.btnGhost} onClick={addEvent}>
+                <Plus size={16} aria-hidden /> {t.evAdd}
+              </button>
+              <button className={ui.btnGhost} onClick={loadReceipts}>
+                <Receipt size={16} aria-hidden /> {t.receiptsTry}
+              </button>
+            </div>
+            {fromReceipts && events.length > 0 && <p className={s.hint}>{t.receiptsNote}</p>}
           </div>
         </div>
       </Card>
