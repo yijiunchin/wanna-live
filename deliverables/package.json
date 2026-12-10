@@ -1,0 +1,17 @@
+{
+  "name": "@wannalive/deliverables",
+  "private": true,
+  "type": "module",
+  "description": "競賽交付物的匯出工具（不屬於 pnpm workspace，安裝時用 --ignore-workspace）",
+  "scripts": {
+    "pitch": "node pitch/export.mjs",
+    "boundary": "node export-boundary.mjs",
+    "qr": "qrcode -t png -w 720 -m 2 -d \"#0E1630\" -l \"#FFF8F1\" -o pitch/qr-wannalive.png https://wannalive.yijiun.com",
+    "all": "npm run pitch && npm run boundary"
+  },
+  "devDependencies": {
+    "marked": "^15.0.0",
+    "playwright": "^1.57.0",
+    "qrcode": "^1.5.4"
+  }
+}
