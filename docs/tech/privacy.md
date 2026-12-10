@@ -7,9 +7,9 @@ sidebar:
 
 ## 去識別化規則
 
-示範資料 `packages/care/src/seed/achen.json` 是組員阿辰（化名）的真實病程，已經去識別化。repo 的任何地方都**不得**出現：
+示範資料 `packages/care/src/seed/xiaolu.json` 是組員小盧（化名）的真實病程，已經去識別化。repo 的任何地方都**不得**出現：
 
-- 真實姓名（病人一律稱「阿辰」，英文 `Chen`）
+- 真實姓名（病人一律稱「小盧」，英文 `Lu`）
 - 病歷號
 - 身分證號
 - 生日

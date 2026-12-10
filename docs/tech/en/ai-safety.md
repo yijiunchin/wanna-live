@@ -33,7 +33,7 @@ Workers AI is the default so everyone can use the AI case manager for free. If y
 
 ## Red-flag precheck
 
-Before replying, the system checks the `redFlags` list in `packages/care/src/seed/achen.json`. If a listed symptom comes up, the **first sentence** of the reply tells the user to seek care now or contact the ward.
+Before replying, the system checks the `redFlags` list in `packages/care/src/seed/xiaolu.json`. If a listed symptom comes up, the **first sentence** of the reply tells the user to seek care now or contact the ward.
 
 | Level | Symptom |
 |---|---|
@@ -43,7 +43,7 @@ Before replying, the system checks the `redFlags` list in `packages/care/src/see
 | `er` | Blood in stool or urine, bleeding that won't stop, large bruises |
 | `tell-doctor` | Hand tremor, inflamed gums |
 
-`er` means seek care immediately; `tell-doctor` means tell your doctor. The list comes from Chen's discharge and medication leaflets. It isn't a complete clinical standard.
+`er` means seek care immediately; `tell-doctor` means tell your doctor. The list comes from Lu's discharge and medication leaflets. It isn't a complete clinical standard.
 
 ## No diagnosis, no dose changes
 

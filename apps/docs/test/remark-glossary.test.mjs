@@ -29,7 +29,7 @@ const count = (html, needle) => html.split(needle).length - 1;
 
 describe('remark-glossary', () => {
   it('wraps the first occurrence of a term in an accessible tooltip', async () => {
-    const html = await render('阿辰吃標靶藥。之後還是吃標靶藥。');
+    const html = await render('小盧吃標靶藥。之後還是吃標靶藥。');
     expect(count(html, 'class="wl-term"')).toBe(1);
     expect(html).toContain('tabindex="0"');
     expect(html).toContain('aria-describedby="wl-term-tki"');

@@ -5,7 +5,7 @@ sidebar:
   order: 6
 ---
 
-Chen broke out in hives all over his body twice, both times the day after an injection of long-acting G-CSF. He only spotted the pattern by drawing a timeline by hand. Yet the allergy field on his discharge prescription still read "none; unknown".
+Lu broke out in hives all over his body twice, both times the day after an injection of long-acting G-CSF. He only spotted the pattern by drawing a timeline by hand. Yet the allergy field on his discharge prescription still read "none; unknown".
 
 :::note
 WannaLive is under active development. This page follows the interface contract (`CONTRACT.md`); screens may change.
@@ -18,11 +18,11 @@ WannaLive is under active development. This page follows the interface contract 
 3. Add a short note, such as where it appeared and what medicines you had beforehand.
 4. Attach a photo if it helps, for example of a rash.
 
-The time is saved automatically. After a few entries, the order of events becomes clear, just like Chen's hand-drawn timeline.
+The time is saved automatically. After a few entries, the order of events becomes clear, just like Lu's hand-drawn timeline.
 
 ## Create an allergy summary for your doctor
 
-WannaLive gathers your allergy entries into a one-page summary to show your doctor or to help fill in an allergy field. For Chen, it would list:
+WannaLive gathers your allergy entries into a one-page summary to show your doctor or to help fill in an allergy field. For Lu, it would list:
 
 - An injection of long-acting G-CSF (a pegfilgrastim biosimilar) on 2025-10-04 and again on 2025-12-04.
 - Widespread hives and watery diarrhoea the next day each time, settling after antihistamines.
@@ -32,7 +32,7 @@ The summary only arranges the facts you logged. It doesn't decide the cause. Whe
 ## Get help straight away if
 
 :::danger
-These warning signs come from Chen's discharge leaflets. If any of them happen, don't wait: get medical care now, call 119 in Taiwan (or your local emergency number), or contact your ward.
+These warning signs come from Lu's discharge leaflets. If any of them happen, don't wait: get medical care now, call 119 in Taiwan (or your local emergency number), or contact your ward.
 
 - Fever or chills
 - Shortness of breath or wheezing

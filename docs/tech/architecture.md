@@ -9,7 +9,7 @@ sidebar:
 
 ## 1. 簡介與目標
 
-WannaLive 是口袋裡的 AI 個案管理師，加上一個讓病人、家人、個案管理師、醫師、照顧者與朋友一起參與的照護圈。示範資料來自組員阿辰（化名）的去識別化真實病程。
+WannaLive 是口袋裡的 AI 個案管理師，加上一個讓病人、家人、個案管理師、醫師、照顧者與朋友一起參與的照護圈。示範資料來自組員小盧（化名）的去識別化真實病程。
 
 架構目標：
 
@@ -112,7 +112,7 @@ flowchart TB
 共用套件：
 
 - `packages/brand`：設計 token（`tokens.css`）與 Logo。
-- `packages/care`：角色、可見範圍（`DEFAULT_SCOPES`）與阿辰的去識別化種子資料。
+- `packages/care`：角色、可見範圍（`DEFAULT_SCOPES`）與小盧的去識別化種子資料。
 - `packages/finance`：照護費用模型（`estimateCareCost`）；`reference/` 是舊版 R 模型，作為驗證答案。
 
 ## 6. 執行期視圖
@@ -150,7 +150,7 @@ sequenceDiagram
 
 ### 示範模式登入
 
-`POST /api/demo/login` 帶入角色，以示範帳號登入阿辰的照護圈。示範資料每次登入都重設為同一份種子。
+`POST /api/demo/login` 帶入角色，以示範帳號登入小盧的照護圈。示範資料每次登入都重設為同一份種子。
 
 ## 7. 部署視圖
 

@@ -32,11 +32,11 @@ This page lists the API defined in `CONTRACT.md`. Except for `GET /api/health`, 
 | `POST` | `/api/auth/login` | `{email, password}` | `{user}` |
 | `POST` | `/api/auth/logout` | — | — |
 | `GET` | `/api/auth/me` | — | `{user, circles: [{id, name, role, scopes}]}` |
-| `POST` | `/api/demo/login` | `{role}` | Signs in to Chen's care circle with a demo account |
+| `POST` | `/api/demo/login` | `{role}` | Signs in to Lu's care circle with a demo account |
 
 Valid `role` values: `patient`, `family`, `case_manager`, `doctor`, `caregiver`, `friend`.
 
-Demo data resets to the same seed (`packages/care/src/seed/achen.json`) on every demo login.
+Demo data resets to the same seed (`packages/care/src/seed/xiaolu.json`) on every demo login.
 
 ## Circle overview
 

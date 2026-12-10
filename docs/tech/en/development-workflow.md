@@ -15,7 +15,7 @@ The pnpm workspace includes `apps/*` and `packages/*`, and Turborepo runs the ta
 | `apps/docs` | Docs site (Astro Starlight, served at `/docs`) |
 | `apps/api` | Cloudflare Worker (Hono, D1, R2, Workers AI) |
 | `packages/brand` | Design tokens and logos |
-| `packages/care` | Care domain types and Chen's (pseudonym) de-identified seed data |
+| `packages/care` | Care domain types and Lu's (pseudonym) de-identified seed data |
 | `packages/finance` | Care cost model; `reference/` holds the earlier R model used as reference answers |
 | `docs/` | Markdown sources (`user/`, `tech/`, `glossary.json`) |
 

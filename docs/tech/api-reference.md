@@ -32,11 +32,11 @@ sidebar:
 | `POST` | `/api/auth/login` | `{email, password}` | `{user}` |
 | `POST` | `/api/auth/logout` | — | — |
 | `GET` | `/api/auth/me` | — | `{user, circles: [{id, name, role, scopes}]}` |
-| `POST` | `/api/demo/login` | `{role}` | 以示範帳號登入阿辰的照護圈 |
+| `POST` | `/api/demo/login` | `{role}` | 以示範帳號登入小盧的照護圈 |
 
 `role` 可用值：`patient`、`family`、`case_manager`、`doctor`、`caregiver`、`friend`。
 
-示範模式的資料每次登入都重設成同一份種子（`packages/care/src/seed/achen.json`）。
+示範模式的資料每次登入都重設成同一份種子（`packages/care/src/seed/xiaolu.json`）。
 
 ## 照護圈總覽
 

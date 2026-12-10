@@ -15,7 +15,7 @@ pnpm workspace 包含 `apps/*` 與 `packages/*`，用 Turborepo 協調任務。
 | `apps/docs` | 文件網站（Astro Starlight，部署於 `/docs`） |
 | `apps/api` | Cloudflare Worker（Hono、D1、R2、Workers AI） |
 | `packages/brand` | 設計 token 與 Logo |
-| `packages/care` | 照護領域型別與阿辰（化名）去識別化種子資料 |
+| `packages/care` | 照護領域型別與小盧（化名）去識別化種子資料 |
 | `packages/finance` | 照護費用模型；`reference/` 是舊版 R 模型，作為驗證答案 |
 | `docs/` | Markdown 原稿（`user/`、`tech/`、`glossary.json`） |
 

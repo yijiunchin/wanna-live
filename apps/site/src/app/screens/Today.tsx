@@ -42,7 +42,7 @@ export default function Today() {
   const role = s.role;
   const h = new Date().getHours();
   const greet = t(h < 11 ? 'goodMorning' : h < 18 ? 'goodAfternoon' : 'goodEvening');
-  const alias = lang === 'en' ? (ov.patient?.aliasEn ?? 'Chen') : (ov.patient?.alias ?? '阿辰');
+  const alias = lang === 'en' ? (ov.patient?.aliasEn ?? 'Lu') : (ov.patient?.alias ?? '小盧');
   const dayN = daysSince(ov.patient?.diagnosedOn ?? DIAGNOSED_ON);
   const heroLine: Record<string, string> = {
     patient: t('patientHero'), family: t('familyHero'), friend: t('friendHero'),

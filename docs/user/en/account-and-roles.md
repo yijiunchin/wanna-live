@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-After Chen came home, his mum wanted to check every day that he'd taken his medicines, while his friends just wanted to send encouragement. People care about different things, so WannaLive asks you to choose a role.
+After Lu came home, his mum wanted to check every day that he'd taken his medicines, while his friends just wanted to send encouragement. People care about different things, so WannaLive asks you to choose a role.
 
 :::note
 WannaLive is under active development. This page follows the interface contract (`CONTRACT.md`); screens may change.
@@ -32,7 +32,7 @@ Your session is kept in a secure cookie that scripts on the page can't read. Rem
 
 ## The patient always decides
 
-The table shows defaults only. Only the patient can change, item by item, what each member can see. Chen could let one family member see his blood counts, for example, or hide costs from someone.
+The table shows defaults only. Only the patient can change, item by item, what each member can see. Lu could let one family member see his blood counts, for example, or hide costs from someone.
 
 ## Next steps
 

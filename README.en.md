@@ -5,8 +5,8 @@
 </p>
 
 <p align="center">
-  Chen (a pseudonym) is on our team. Chen had a stem cell transplant on 11 March 2026.<br>
-  During chemotherapy Chen had two whole-body allergic reactions, yet the allergy field on the discharge prescription still read "none; unknown".<br>
+  Lu (a pseudonym) is on our team. Lu had a stem cell transplant on 11 March 2026.<br>
+  During chemotherapy Lu had two whole-body allergic reactions, yet the allergy field on the discharge prescription still read "none; unknown".<br>
   WannaLive is so the next family doesn't have to remember everything on their own.
 </p>
 
@@ -43,7 +43,7 @@ The AI organises, reminds and drafts; the warmth comes from real people. It can 
 | AI case manager | Called "WannaLive case manager". It never pretends to be human and labels every reply as AI-generated and not a substitute for medical judgement. It does not diagnose or change doses; for red-flag symptoms, its first sentence tells you to seek care or call the ward. An assist mode drafts for a human case manager, who confirms before anything is sent. |
 | Free AI, or bring your own key | Uses Cloudflare Workers AI by default at no cost. You can bring your own OpenRouter, Anthropic, OpenAI or Gemini key; it is used for that request only and never written to the database or logs. |
 | Care cost estimate | From the number of days, starting cash, daily drug cost, monthly income and living costs, one-off events and the reserve floor you want to keep, it works out the required starting cash, the largest shortfall and the first day of a shortfall. |
-| Demo mode | Sign in with a demo account to Chen's care circle. Every sign-in resets to the same de-identified seed data. |
+| Demo mode | Sign in with a demo account to Lu's care circle. Every sign-in resets to the same de-identified seed data. |
 
 ## Architecture summary
 
@@ -69,7 +69,7 @@ Text version: every request reaches the same Worker. `/`, `/en/`, `/app/` and `/
 | `apps/docs` | Docs site (Astro Starlight, base `/docs`) |
 | `apps/api` | Cloudflare Worker (Hono, D1, R2, Workers AI) |
 | `packages/brand` | "Sunrise" design tokens and logo |
-| `packages/care` | Care domain types, default role scopes, Chen's seed data |
+| `packages/care` | Care domain types, default role scopes, Lu's seed data |
 | `packages/finance` | Care cost model; `reference/` holds the earlier R actuarial model used as reference answers |
 | `docs/` | Docs source (`user/`, `tech/`, `glossary.json`) |
 
@@ -99,8 +99,8 @@ Docs source lives in `docs/` and is synced into Starlight on every dev or build 
 
 ## Data and model limitations
 
-- The demo data covers one patient: Chen's (a pseudonym) Ph+ ALL treatment. Medicine rules, food restrictions and red-flag symptoms come from the hospital's leaflets and **do not represent other conditions or other hospitals' instructions**.
-- Chen reports that the maintenance targeted drug costs over NT$2,000 a day. This is **not yet backed by a receipt or the NHI drug price**, so the amount field in the seed data is left empty.
+- The demo data covers one patient: Lu's (a pseudonym) Ph+ ALL treatment. Medicine rules, food restrictions and red-flag symptoms come from the hospital's leaflets and **do not represent other conditions or other hospitals' instructions**.
+- Lu reports that the maintenance targeted drug costs over NT$2,000 a day. This is **not yet backed by a receipt or the NHI drug price**, so the amount field in the seed data is left empty.
 - The cost estimate is a cash-flow projection; its results depend on the numbers you enter. The probability weights in the earlier R model are demo settings and have not been calibrated against data from Taiwanese ALL families.
 - AI replies can be wrong, and quality varies between the free default model and any model you bring your own key for.
 

@@ -74,7 +74,7 @@ Commit the `aidlc/` workspace tree — the record (state, the per-clone audit sh
 - `apps/docs`：文件網站（Astro Starlight，部署於 `/docs`）
 - `apps/api`：Cloudflare Worker（Hono、D1、R2、Workers AI）
 - `packages/brand`：設計 token 與 Logo
-- `packages/care`：照護領域型別與阿辰（化名）去識別化種子資料
+- `packages/care`：照護領域型別與小盧（化名）去識別化種子資料
 - `packages/finance`：照護費用模型；`reference/` 是舊版 R 模型，作為驗證答案
 - `docs/`：Markdown 原稿（`user/`、`tech/`、`glossary.json`）
 - `deliverables/`：競賽交付物（簡報、系統邊界文件、影片腳本）
@@ -82,8 +82,8 @@ Commit the `aidlc/` workspace tree — the record (state, the per-clone audit sh
 
 ## 資料與隱私
 
-- 嚴禁把真實姓名、病歷號、身分證號、生日、醫師姓名、電話、QR code 寫進 repo。病人一律稱「阿辰」。
-- 醫療數字必須能追溯到 `packages/care/src/seed/achen.json` 的 `source` 或文件來源；查不到就不寫。
+- 嚴禁把真實姓名、病歷號、身分證號、生日、醫師姓名、電話、QR code 寫進 repo。病人一律稱「小盧」。
+- 醫療數字必須能追溯到 `packages/care/src/seed/xiaolu.json` 的 `source` 或文件來源；查不到就不寫。
 - 祕密（API key、token）只放 Workers secret 或 GitHub Actions secret。
 
 ## 文件規範

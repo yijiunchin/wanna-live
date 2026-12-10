@@ -6,12 +6,12 @@ import type { DB } from '../lib/session';
 import { defaultScopes } from '../lib/scopes';
 import { addDays, taipeiDate, taipeiToIso } from '../lib/time';
 
-export const DEMO_CIRCLE_ID = 'demo-achen';
+export const DEMO_CIRCLE_ID = 'demo-xiaolu';
 export const DEMO_MAX_AGE_MS = 60 * 60_000;
 
 export const DEMO_USERS: Record<Role, { id: string; displayName: string; relation: string }> = {
   patient: { id: 'demo-patient', displayName: `${seed.patient.alias}（示範）`, relation: '本人' },
-  family: { id: 'demo-family', displayName: '阿辰的媽媽（示範）', relation: '媽媽' },
+  family: { id: 'demo-family', displayName: '小盧的媽媽（示範）', relation: '媽媽' },
   case_manager: { id: 'demo-case_manager', displayName: '個管師（示範）', relation: '個案管理師' },
   doctor: { id: 'demo-doctor', displayName: '主治醫師（示範）', relation: '主治醫師' },
   caregiver: { id: 'demo-caregiver', displayName: '照顧服務員（示範）', relation: '照顧服務員' },

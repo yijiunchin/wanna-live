@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-Chen's discharge sheet said "no dietary restrictions", while his drug leaflets listed several. His family didn't know which to follow. WannaLive puts both side by side so you can see them clearly.
+Lu's discharge sheet said "no dietary restrictions", while his drug leaflets listed several. His family didn't know which to follow. WannaLive puts both side by side so you can see them clearly.
 
 :::note
 WannaLive is under active development. This page follows the interface contract (`CONTRACT.md`); screens may change.
@@ -19,9 +19,9 @@ WannaLive suggests a menu for a given day based on the food preferences in your 
 
 Each day has breakfast, lunch, dinner and snacks. For each meal you can note the plan, roughly how much was eaten, and a comment. When appetite drops, everyone in the circle can see it at a glance.
 
-## Restrictions from Chen's leaflets
+## Restrictions from Lu's leaflets
 
-These come from Chen's hospital leaflets and are for reference only:
+These come from Lu's hospital leaflets and are for reference only:
 
 - **Grapefruit and pomelo**: change blood levels of cyclosporine and TKIs.
 - **Raw or undercooked meat and eggs**: infection risk when white cells are low.

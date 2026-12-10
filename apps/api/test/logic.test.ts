@@ -189,7 +189,7 @@ describe('reminders', () => {
   const snap: CircleSnapshot = {
     circleId: 'c',
     patientUserId: 'p',
-    patientName: '阿辰',
+    patientName: '小盧',
     members: [
       { userId: 'p', role: 'patient' },
       { userId: 'f', role: 'family' },
@@ -235,12 +235,12 @@ describe('AI plumbing', () => {
     expect(extractDelta('gemini', { candidates: [{ content: { parts: [{ text: 'g' }] } }] })).toBe('g');
   });
   it('system prompt respects scopes and principles', () => {
-    const p = buildSystemPrompt({ mode: 'patient', role: 'friend', scopes: ['mood', 'wall'], locale: 'zh-TW', patientName: '阿辰', prefs: { tone: 'gentle' }, labs: [{ date: 'x', dayOffset: 0, wbc: 20, hb: 1, plt: 1 }], redFlagHits: [], today: '2026-12-10' });
+    const p = buildSystemPrompt({ mode: 'patient', role: 'friend', scopes: ['mood', 'wall'], locale: 'zh-TW', patientName: '小盧', prefs: { tone: 'gentle' }, labs: [{ date: 'x', dayOffset: 0, wbc: 20, hb: 1, plt: 1 }], redFlagHits: [], today: '2026-12-10' });
     expect(p).toContain('WannaLive 個管師');
     expect(p).toContain('不是真人');
     expect(p).toContain('AI 產生，不取代醫療判斷');
     expect(p).not.toContain('WBC 20');
-    const m = buildSystemPrompt({ mode: 'assist-manager', role: 'case_manager', scopes: DEFAULT_SCOPES.case_manager, locale: 'zh-TW', patientName: '阿辰', prefs: {}, redFlagHits: [], today: '2026-12-10' });
+    const m = buildSystemPrompt({ mode: 'assist-manager', role: 'case_manager', scopes: DEFAULT_SCOPES.case_manager, locale: 'zh-TW', patientName: '小盧', prefs: {}, redFlagHits: [], today: '2026-12-10' });
     expect(m).toContain('給病人的訊息草稿');
   });
 });

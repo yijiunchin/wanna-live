@@ -7,9 +7,9 @@ sidebar:
 
 ## De-identification rules
 
-The demo data in `packages/care/src/seed/achen.json` is the real, de-identified treatment history of a teammate, Chen (a pseudonym). The following must **never** appear anywhere in the repo:
+The demo data in `packages/care/src/seed/xiaolu.json` is the real, de-identified treatment history of a teammate, Lu (a pseudonym). The following must **never** appear anywhere in the repo:
 
-- Real names (the patient is always "阿辰", or `Chen` in English)
+- Real names (the patient is always "小盧", or `Lu` in English)
 - Medical record numbers
 - National ID numbers
 - Birthdays

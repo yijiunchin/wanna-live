@@ -1,16 +1,16 @@
-// 離線示範資料：後端不可用時，在瀏覽器內用 achen.json 模擬 CONTRACT.md 的 API。
+// 離線示範資料：後端不可用時，在瀏覽器內用 xiaolu.json 模擬 CONTRACT.md 的 API。
 // 寫入（心情、留言、服藥紀錄、偏好、成員權限）只存在這台裝置的 localStorage。
 import { seed, DEFAULT_SCOPES, type Role, type Scope } from '@wannalive/care';
 
-export const DEMO_CIRCLE_ID = 'demo-achen';
+export const DEMO_CIRCLE_ID = 'demo-xiaolu';
 export const DIAGNOSED_ON = seed.timeline[0]?.date ?? '2025-08-27';
 
 const STORE_KEY = 'wl-offline-store';
 
 interface DemoMember { userId: string; displayName: string; displayNameEn: string; role: Role; relation: string; relationEn: string }
 const MEMBERS: DemoMember[] = [
-  { userId: 'demo-patient', displayName: '阿辰', displayNameEn: 'Chen', role: 'patient', relation: '本人', relationEn: 'Self' },
-  { userId: 'demo-family', displayName: '阿辰媽媽', displayNameEn: "Chen's mum", role: 'family', relation: '媽媽', relationEn: 'Mother' },
+  { userId: 'demo-patient', displayName: '小盧', displayNameEn: 'Lu', role: 'patient', relation: '本人', relationEn: 'Self' },
+  { userId: 'demo-family', displayName: '小盧媽媽', displayNameEn: "Lu's mum", role: 'family', relation: '媽媽', relationEn: 'Mother' },
   { userId: 'demo-case_manager', displayName: '小安個管師', displayNameEn: 'An (case manager)', role: 'case_manager', relation: '移植個管師', relationEn: 'Transplant case manager' },
   { userId: 'demo-doctor', displayName: '血液科主治醫師', displayNameEn: 'Haematologist', role: 'doctor', relation: '主治醫師', relationEn: 'Attending physician' },
   { userId: 'demo-caregiver', displayName: '阿梅', displayNameEn: 'Mei', role: 'caregiver', relation: '居家照護員', relationEn: 'Home caregiver' },
@@ -33,13 +33,13 @@ function freshStore(): Store {
     scopes: Object.fromEntries(MEMBERS.map((m) => [m.userId, [...DEFAULT_SCOPES[m.role]]])),
     symptoms: [3, 2, 2, 1, 2, 1, 1].map((sev, i) => ({ id: `m${i}`, loggedAt: daysAgo(7 - i, 20), kind: 'mood', severity: sev })),
     wall: [
-      { id: 'w1', authorUserId: 'demo-family', authorName: '阿辰媽媽', authorRole: 'family', kind: 'cheer', deliverOn: null, createdAt: daysAgo(1, 21),
+      { id: 'w1', authorUserId: 'demo-family', authorName: '小盧媽媽', authorRole: 'family', kind: 'cheer', deliverOn: null, createdAt: daysAgo(1, 21),
         body: '今天煮了你愛的南瓜粥，冰箱有一盒。吃不下也沒關係，媽媽在。' },
       { id: 'w2', authorUserId: 'demo-friend', authorName: '阿哲', authorRole: 'friend', kind: 'cheer', deliverOn: null, createdAt: daysAgo(2, 19),
         body: '寢室群組大家都在等你回來打球。慢慢來，我們等得起。' },
-      { id: 'w3', authorUserId: 'demo-patient', authorName: '阿辰', authorRole: 'patient', kind: 'milestone', deliverOn: null, createdAt: daysAgo(4, 10),
+      { id: 'w3', authorUserId: 'demo-patient', authorName: '小盧', authorRole: 'patient', kind: 'milestone', deliverOn: null, createdAt: daysAgo(4, 10),
         body: '移植後第一次回診，醫師說血球很穩。給自己拍拍手。' },
-      { id: 'w4', authorUserId: 'demo-patient', authorName: '阿辰', authorRole: 'patient', kind: 'diary', deliverOn: null, createdAt: daysAgo(6, 22),
+      { id: 'w4', authorUserId: 'demo-patient', authorName: '小盧', authorRole: 'patient', kind: 'diary', deliverOn: null, createdAt: daysAgo(6, 22),
         body: '給剛確診的人：過敏的時間點一定要記下來。我自己畫了一張時序圖，才發現每次都是打長效白血球生長激素的隔天。' },
     ],
     doses: {},
@@ -128,7 +128,7 @@ export async function offlineHandle(method: string, fullPath: string, body: unkn
   if (seg[0] === 'auth') {
     if (seg[1] === 'me') {
       const me = `demo-${role}`;
-      return { user: demoUser(role), circles: [{ id: DEMO_CIRCLE_ID, name: en ? "Chen's care circle" : '阿辰的照護圈', role, scopes: store.scopes[me] ?? DEFAULT_SCOPES[role] }] };
+      return { user: demoUser(role), circles: [{ id: DEMO_CIRCLE_ID, name: en ? "Lu's care circle" : '小盧的照護圈', role, scopes: store.scopes[me] ?? DEFAULT_SCOPES[role] }] };
     }
     if (seg[1] === 'logout') return {};
     return fail(503, 'offline', 'offline');
@@ -161,7 +161,7 @@ export async function offlineHandle(method: string, fullPath: string, body: unkn
         latestLabs: { dayOffset: latest.day, wbc: latest.wbc, hb: latest.hb, plt: latest.plt },
         moodTrend: store.symptoms.filter((x) => x.kind === 'mood').slice(-7).map((x) => ({ date: x.loggedAt, severity: x.severity })),
         wallHighlights: visibleWall(store).slice(0, 3),
-        nudges: [{ kind: 'family-nudge', text: en ? 'Chen has had a quieter few days. A short message could help.' : '阿辰這幾天比較安靜，傳一句話給他吧。' }],
+        nudges: [{ kind: 'family-nudge', text: en ? 'Lu has had a quieter few days. A short message could help.' : '小盧這幾天比較安靜，傳一句話給他吧。' }],
       };
     }
     if (res === 'timeline') {
@@ -210,8 +210,8 @@ function cannedReply(text: string, mode: string, en: boolean): string {
   }
   if (mode === 'assist-manager') {
     return en
-      ? "Summary: Chen is in post-transplant maintenance on ponatinib 15 mg daily. Mood over the past week has improved from “not good” to “okay”. Latest WBC 5,100/µL (D+12).\n\nAsk about:\n1. Any missed cyclosporine doses this week?\n2. Hand tremor or sore gums (tell-doctor signs)?\n3. Has he avoided grapefruit and pomelo?\n\nDraft for Chen:\nHi Chen, your counts look steady. Keep taking cyclosporine every 12 hours at the same times, and skip grapefruit and pomelo for now. If you get a fever or chills, call the ward straight away."
-      : '近況：阿辰在移植後維持期，每天服用 Ponatinib 15mg。這週心情從「不太好」慢慢回到「還不錯」。最近一次白血球 5,100/µL（D+12）。\n\n建議追問：\n1. 這週有沒有漏吃 Cyclosporine？\n2. 有沒有手抖或牙齦發炎（要告訴醫師的徵兆）？\n3. 有沒有避開葡萄柚和柚子？\n\n給阿辰的草稿：\n阿辰你好，最近血球很穩。Cyclosporine 記得每 12 小時固定時間吃，葡萄柚和柚子先不要碰。如果發燒或發冷，直接打電話給病房。';
+      ? "Summary: Lu is in post-transplant maintenance on ponatinib 15 mg daily. Mood over the past week has improved from “not good” to “okay”. Latest WBC 5,100/µL (D+12).\n\nAsk about:\n1. Any missed cyclosporine doses this week?\n2. Hand tremor or sore gums (tell-doctor signs)?\n3. Has he avoided grapefruit and pomelo?\n\nDraft for Lu:\nHi Lu, your counts look steady. Keep taking cyclosporine every 12 hours at the same times, and skip grapefruit and pomelo for now. If you get a fever or chills, call the ward straight away."
+      : '近況：小盧在移植後維持期，每天服用 Ponatinib 15mg。這週心情從「不太好」慢慢回到「還不錯」。最近一次白血球 5,100/µL（D+12）。\n\n建議追問：\n1. 這週有沒有漏吃 Cyclosporine？\n2. 有沒有手抖或牙齦發炎（要告訴醫師的徵兆）？\n3. 有沒有避開葡萄柚和柚子？\n\n給小盧的草稿：\n小盧你好，最近血球很穩。Cyclosporine 記得每 12 小時固定時間吃，葡萄柚和柚子先不要碰。如果發燒或發冷，直接打電話給病房。';
   }
   if (/cyclosporine|忘|漏|missed|forgot/.test(t)) {
     const rule = seed.medicationRules.find((r) => r.id === 'missed-dose')!;

@@ -122,7 +122,7 @@ export interface PlanInput {
   date: string;
   phase: Phase;
   prefs: Preferences;
-  /** 種子禁忌 id，預設取 achen.json nutrition.avoid */
+  /** 種子禁忌 id，預設取 xiaolu.json nutrition.avoid */
   avoidIds?: string[];
 }
 

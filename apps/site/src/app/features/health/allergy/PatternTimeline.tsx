@@ -36,7 +36,7 @@ function daysBetween(a: string, b: string) {
 
 const T = {
   'zh-TW': {
-    title: '阿辰自己找到的規律',
+    title: '小盧自己找到的規律',
     sub: '把兩次過敏攤在同一張時間軸上，答案就跑出來了。',
     round: (n: number) => `第 ${n} 次`,
     injection: '打長效白血球生長激素',
@@ -44,14 +44,14 @@ const T = {
     reaction: '全身過敏',
     relief: '後來',
     pattern: '兩次都一樣：打針後隔天，就起大片蕁麻疹。',
-    drew: '阿辰自己畫出這張圖',
+    drew: '小盧自己畫出這張圖',
     rx: '醫院處方上的過敏欄',
     rxValue: '無；不清楚',
     gap: '病人知道的事，沒有進到病歷裡。WannaLive 把它整理成醫師一眼看得懂的一頁。',
     replay: '重播',
   },
   en: {
-    title: 'The pattern Chen found himself',
+    title: 'The pattern Lu found himself',
     sub: 'Put both reactions on one timeline and the answer appears.',
     round: (n: number) => `Episode ${n}`,
     injection: 'Long-acting G-CSF injection',
@@ -59,7 +59,7 @@ const T = {
     reaction: 'Whole-body allergy',
     relief: 'Then',
     pattern: 'Same both times: the day after the injection, widespread hives.',
-    drew: 'Chen drew this chart by hand',
+    drew: 'Lu drew this chart by hand',
     rx: 'The hospital prescription\'s allergy field',
     rxValue: 'None; unknown',
     gap: 'What the patient knew never reached the record. WannaLive turns it into one page a doctor can read at a glance.',

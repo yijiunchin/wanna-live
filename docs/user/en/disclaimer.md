@@ -17,7 +17,7 @@ The WannaLive case manager is an AI, and every reply is labelled "AI-generated, 
 
 ## Health information is for reference
 
-The medicine rules, food restrictions and warning signs in these docs and in the demo come from the hospital leaflets of Chen (a pseudonym). Everyone's situation is different; follow the instructions from your own care team.
+The medicine rules, food restrictions and warning signs in these docs and in the demo come from the hospital leaflets of Lu (a pseudonym). Everyone's situation is different; follow the instructions from your own care team.
 
 ## Cost estimates aren't financial advice
 

@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-While Chen was in hospital, relatives kept calling separately for updates, and he had to repeat the same news again and again. A care circle fixes that: everyone reads the same information, and the patient only has to say it once.
+While Lu was in hospital, relatives kept calling separately for updates, and he had to repeat the same news again and again. A care circle fixes that: everyone reads the same information, and the patient only has to say it once.
 
 :::note
 WannaLive is under active development. This page follows the interface contract (`CONTRACT.md`); screens may change.

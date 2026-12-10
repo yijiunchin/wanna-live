@@ -9,9 +9,9 @@ sidebar:
 
 The AI case manager uses Cloudflare's Workers AI by default at no cost. If you bring your own key, the AI provider you choose bills you directly.
 
-## Is Chen a real person?
+## Is Lu a real person?
 
-Yes. Chen is a pseudonym for one of our teammates. The demo data comes from records he shared, with his name, medical record number, birth date, doctors' names, phone numbers and QR codes removed, and he agreed to publish it under a pseudonym. We kept the dates so you can see the real pace of treatment.
+Yes. Lu is a pseudonym for one of our teammates. The demo data comes from records he shared, with his name, medical record number, birth date, doctors' names, phone numbers and QR codes removed, and he agreed to publish it under a pseudonym. We kept the dates so you can see the real pace of treatment.
 
 ## Can my family see all my data?
 

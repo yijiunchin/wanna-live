@@ -9,7 +9,7 @@ This page uses [arc42](https://arc42.org/) as a checklist. Sections that don't a
 
 ## 1. Introduction and goals
 
-WannaLive is an AI case manager in your pocket, plus a care circle where the patient, family, case managers, doctors, caregivers and friends take part together. The demo data is the de-identified real treatment history of a teammate, Chen (a pseudonym).
+WannaLive is an AI case manager in your pocket, plus a care circle where the patient, family, case managers, doctors, caregivers and friends take part together. The demo data is the de-identified real treatment history of a teammate, Lu (a pseudonym).
 
 Architecture goals:
 
@@ -112,7 +112,7 @@ Text version:
 Shared packages:
 
 - `packages/brand`: design tokens (`tokens.css`) and logos.
-- `packages/care`: roles, scopes (`DEFAULT_SCOPES`) and Chen's de-identified seed data.
+- `packages/care`: roles, scopes (`DEFAULT_SCOPES`) and Lu's de-identified seed data.
 - `packages/finance`: the care cost model (`estimateCareCost`); `reference/` holds the earlier R model used as reference answers.
 
 ## 6. Runtime view
@@ -150,7 +150,7 @@ See [AI design and safety](/docs/en/tech/ai-safety/).
 
 ### Demo login
 
-`POST /api/demo/login` takes a role and signs you in to Chen's care circle with a demo account. Demo data resets to the same seed on every login.
+`POST /api/demo/login` takes a role and signs you in to Lu's care circle with a demo account. Demo data resets to the same seed on every login.
 
 ## 7. Deployment view
 

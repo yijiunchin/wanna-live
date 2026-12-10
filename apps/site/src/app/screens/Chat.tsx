@@ -12,7 +12,7 @@ import { MOODS } from './Today';
 
 interface Msg extends ChatMessage { offline?: boolean; error?: boolean }
 
-const DRAFT_MARKERS = ['給阿辰的草稿：', '給阿辰的草稿:', 'Draft for Chen:', '草稿：', 'Draft:'];
+const DRAFT_MARKERS = ['給小盧的草稿：', '給小盧的草稿:', 'Draft for Lu:', '草稿：', 'Draft:'];
 function splitDraft(text: string): string {
   for (const m of DRAFT_MARKERS) { const i = text.lastIndexOf(m); if (i >= 0) return text.slice(i + m.length).trim(); }
   return '';
@@ -60,8 +60,8 @@ export default function Chat() {
   };
 
   const briefingPrompt = lang === 'en'
-    ? "Summarise Chen's status this week, list what I should follow up on, and draft a short message for Chen."
-    : '整理阿辰這週的近況，列出我該追問的事，並草擬一段給阿辰的話。';
+    ? "Summarise Lu's status this week, list what I should follow up on, and draft a short message for Lu."
+    : '整理小盧這週的近況，列出我該追問的事，並草擬一段給小盧的話。';
 
   useEffect(() => {
     if (!autoRan.current && path === '/ai/brief' && isCM) { autoRan.current = true; void send(briefingPrompt, 'assist-manager'); }

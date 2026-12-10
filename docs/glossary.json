@@ -44,8 +44,8 @@
       "tyrosine kinase inhibitor",
       "targeted drug"
     ],
-    "explanation_zh": "專門瞄準癌細胞特定變化的藥。阿辰吃的屬於「酪胺酸激酶抑制劑」（TKI），通常是每天固定時間吃的口服藥。",
-    "explanation_en": "A medicine aimed at a specific change in cancer cells. Chen takes a tyrosine kinase inhibitor (TKI), usually a pill taken at the same time every day."
+    "explanation_zh": "專門瞄準癌細胞特定變化的藥。小盧吃的屬於「酪胺酸激酶抑制劑」（TKI），通常是每天固定時間吃的口服藥。",
+    "explanation_en": "A medicine aimed at a specific change in cancer cells. Lu takes a tyrosine kinase inhibitor (TKI), usually a pill taken at the same time every day."
   },
   {
     "id": "chemotherapy",
@@ -174,8 +174,8 @@
       "granulocyte colony-stimulating factor",
       "Pegfilgrastim"
     ],
-    "explanation_zh": "刺激骨髓多製造白血球的針劑，讓化療後的白血球早點回升。阿辰兩次全身過敏，都發生在打長效型的隔天。",
-    "explanation_en": "An injection that prompts the bone marrow to make more white cells so counts recover sooner after chemotherapy. Both of Chen's whole-body allergic reactions came the day after the long-acting form."
+    "explanation_zh": "刺激骨髓多製造白血球的針劑，讓化療後的白血球早點回升。小盧兩次全身過敏，都發生在打長效型的隔天。",
+    "explanation_en": "An injection that prompts the bone marrow to make more white cells so counts recover sooner after chemotherapy. Both of Lu's whole-body allergic reactions came the day after the long-acting form."
   },
   {
     "id": "urticaria",
@@ -334,8 +334,8 @@
       "red flags",
       "red-flag symptom"
     ],
-    "explanation_zh": "需要馬上就醫或聯絡病房的警訊，例如發燒、呼吸急促、流血不止。WannaLive 的清單來自阿辰的醫院衛教資料。",
-    "explanation_en": "Warning signs that mean you should seek care or call the ward right away, such as fever, breathlessness or bleeding that won't stop. WannaLive's list comes from Chen's hospital leaflets."
+    "explanation_zh": "需要馬上就醫或聯絡病房的警訊，例如發燒、呼吸急促、流血不止。WannaLive 的清單來自小盧的醫院衛教資料。",
+    "explanation_en": "Warning signs that mean you should seek care or call the ward right away, such as fever, breathlessness or bleeding that won't stop. WannaLive's list comes from Lu's hospital leaflets."
   },
   {
     "id": "antihistamine",

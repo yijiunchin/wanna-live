@@ -1,4 +1,4 @@
-// 產品網站文案（zh-TW / en）。醫療數字全部取自 packages/care/src/seed/achen.json。
+// 產品網站文案（zh-TW / en）。醫療數字全部取自 packages/care/src/seed/xiaolu.json。
 export type Lang = 'zh-TW' | 'en';
 
 export const GITHUB_URL = 'https://github.com/yijiunchin/wanna-live';
@@ -8,12 +8,12 @@ const zh = {
   meta: {
     title: 'WannaLive｜口袋裡的 AI 個案管理師',
     description:
-      '阿辰在一年內住院三次。WannaLive 幫病人記得吃藥、吃什麼、哪次過敏，也把家人、朋友和醫護連成一個照護圈。AI 負責記得、提醒、翻譯；情感永遠來自真人。',
+      '小盧在一年內住院三次。WannaLive 幫病人記得吃藥、吃什麼、哪次過敏，也把家人、朋友和醫護連成一個照護圈。AI 負責記得、提醒、翻譯；情感永遠來自真人。',
     ogAlt: 'WannaLive：想活下去的每一天，都有人記得。',
   },
   skip: '跳到主要內容',
   nav: { story: '故事', solution: '解法', features: '功能', circle: '照護圈', principle: '原則', tech: '技術' },
-  cta: { start: '開始體驗', docs: '文件', story: '看阿辰的故事', github: 'GitHub 原始碼' },
+  cta: { start: '開始體驗', docs: '文件', story: '看小盧的故事', github: 'GitHub 原始碼' },
   theme: { label: '佈景主題', light: '早晨', dark: '黎明前', system: '跟隨系統' },
   langSwitch: { zh: '中文', en: 'EN', label: '語言' },
   hero: {
@@ -22,13 +22,13 @@ const zh = {
     sub: 'WannaLive 替病人記住每顆藥、每一餐和每一次過敏，再把家人、朋友、個管師和醫師連成一個照護圈。',
     principle: 'AI 負責記得、提醒、翻譯；情感永遠來自真人。',
     short: '分享網址',
-    scroll: '往下看阿辰的一年',
+    scroll: '往下看小盧的一年',
   },
   story: {
     kicker: '真實故事 · 已去識別化',
-    title: '這是阿辰的一年',
+    title: '這是小盧的一年',
     intro:
-      '阿辰是大學生，也是我們的組員。2025 年 8 月確診費城染色體陽性急性淋巴性白血病（Ph+ ALL），一年內住院三次。以下內容取自阿辰提供的病歷與手稿，經本人同意以化名公開。',
+      '小盧是大學生，也是我們的組員。2025 年 8 月確診費城染色體陽性急性淋巴性白血病（Ph+ ALL），一年內住院三次。以下內容取自小盧提供的病歷與手稿，經本人同意以化名公開。',
     timelineLabel: '病程時間軸',
     timeline: [
       { date: '2025-08-27', title: '第一次住院，確診', detail: '簽了一疊研究與基因檢測同意書，確診 Ph+ ALL。', tone: 'alert' },
@@ -43,9 +43,9 @@ const zh = {
     ],
     allergy: {
       kicker: '手畫時序圖',
-      title: '規律是阿辰自己畫出來的',
+      title: '規律是小盧自己畫出來的',
       body:
-        '兩次全身過敏，都發生在打長效白血球生長激素的隔天。阿辰把日期一格一格畫在紙上，才看出這個規律。可是到了出院那天，處方上的過敏欄還是寫著「無；不清楚」。',
+        '兩次全身過敏，都發生在打長效白血球生長激素的隔天。小盧把日期一格一格畫在紙上，才看出這個規律。可是到了出院那天，處方上的過敏欄還是寫著「無；不清楚」。',
       inject: '打長效白血球生長激素',
       react: '全身蕁麻疹、水便',
       rx: '處方箋 · 過敏欄',
@@ -66,7 +66,7 @@ const zh = {
       title: '每天一顆藥，維持生命',
       amount: 'NT$2,000+',
       per: '每天',
-      body: '移植後，阿辰每天吃一顆標靶藥。依阿辰的說法，一顆超過新台幣 2,000 元。',
+      body: '移植後，小盧每天吃一顆標靶藥。依小盧的說法，一顆超過新台幣 2,000 元。',
       note: '當事人陳述，正式金額待收據或健保藥價佐證。',
     },
   },
@@ -113,12 +113,12 @@ const zh = {
     title: '同一個病人，每個人看到自己需要的',
     body: '病人決定誰能看什麼。切換角色看看：',
     list: [
-      { id: 'patient', label: '病人', who: '阿辰', items: ['08:00 Ponatinib 15mg，今天還沒吃', '午餐：清淡少量，避開葡萄柚', '媽媽在留言牆留了一句話給你'] },
-      { id: 'family', label: '家屬', who: '媽媽', items: ['阿辰今天的藥都吃了', '今晚可以視訊，阿辰狀況穩定', '下週回診要空腹 8 小時'] },
+      { id: 'patient', label: '病人', who: '小盧', items: ['08:00 Ponatinib 15mg，今天還沒吃', '午餐：清淡少量，避開葡萄柚', '媽媽在留言牆留了一句話給你'] },
+      { id: 'family', label: '家屬', who: '媽媽', items: ['小盧今天的藥都吃了', '今晚可以視訊，小盧狀況穩定', '下週回診要空腹 8 小時'] },
       { id: 'case_manager', label: '個管師', who: '個案管理師', items: ['AI 草稿：追問 12/05 過敏後的處置', '近 7 天心情分數下降，建議聯絡', '確認後才會送給病人'] },
       { id: 'doctor', label: '醫師', who: '主治醫師', items: ['一頁過敏摘要：2 次，皆在打針隔天', '最新血球：WBC 5,100（D+12）', '目前用藥 8 項'] },
       { id: 'caregiver', label: '照顧者', who: '照顧者', items: ['今天 3 次用藥時間', '晚餐菜單已排好', '注意：發燒、發冷要立即就醫'] },
-      { id: 'friend', label: '朋友', who: '同學', items: ['阿辰這週心情：慢慢變好', '移植那天，你的留言會送到', '看不到病歷，只看得到心情'] },
+      { id: 'friend', label: '朋友', who: '同學', items: ['小盧這週心情：慢慢變好', '移植那天，你的留言會送到', '看不到病歷，只看得到心情'] },
     ],
     note: '畫面為示範資料。',
   },
@@ -126,7 +126,7 @@ const zh = {
     kicker: '情感來自真人',
     quote: ['AI 負責記得、提醒、翻譯；', '情感永遠來自真人。'],
     body:
-      'WannaLive 不會替家人寫話。AI 只負責提醒媽媽「今天移植，可以留言了」，再把那句話在對的時候送到阿辰手上。',
+      'WannaLive 不會替家人寫話。AI 只負責提醒媽媽「今天移植，可以留言了」，再把那句話在對的時候送到小盧手上。',
     wall: [
       { from: '媽媽', when: '移植日 D0', text: '我們都在外面等你。' },
       { from: '同學', when: '出院那天', text: '你的位子我們一直留著。' },
@@ -139,7 +139,7 @@ const zh = {
     title: '我們做什麼，不做什麼',
     items: [
       { title: '不是醫療器材', body: '不診斷、不改劑量。每則 AI 回覆都標示「AI 產生，不取代醫療判斷」。' },
-      { title: '真實資料，已去識別化', body: '示範資料來自阿辰本人提供的病歷，移除姓名、病歷號和醫師姓名，經同意以化名公開。' },
+      { title: '真實資料，已去識別化', body: '示範資料來自小盧本人提供的病歷，移除姓名、病歷號和醫師姓名，經同意以化名公開。' },
       { title: '預設免費模型', body: '預設使用 Cloudflare Workers AI，不用付費也能用。' },
       { title: '金鑰不落地', body: '自備的 API 金鑰只在當次請求使用，不寫進資料庫，也不寫進日誌。' },
       { title: '開源 AGPL-3.0', body: '原始碼全部公開，歡迎檢查、修改和自行部署。' },
@@ -154,7 +154,7 @@ const zh = {
   },
   final: {
     title: '天亮之前，有人陪著。',
-    body: '用阿辰的示範資料，看看照護圈怎麼運作。',
+    body: '用小盧的示範資料，看看照護圈怎麼運作。',
   },
   footer: {
     tagline: '口袋裡的 AI 個案管理師。',
@@ -176,12 +176,12 @@ const en: Dict = {
   meta: {
     title: 'WannaLive | A care manager in your pocket',
     description:
-      'Chen spent three stays in hospital in one year. WannaLive remembers the pills, the meals and the reactions, and brings family, friends and clinicians into one care circle. AI remembers, reminds and translates; the feeling always comes from people.',
+      'Lu spent three stays in hospital in one year. WannaLive remembers the pills, the meals and the reactions, and brings family, friends and clinicians into one care circle. AI remembers, reminds and translates; the feeling always comes from people.',
     ogAlt: 'WannaLive: Every day you choose to live, someone remembers.',
   },
   skip: 'Skip to content',
   nav: { story: 'Story', solution: 'Why', features: 'Features', circle: 'Care circle', principle: 'Principle', tech: 'Tech' },
-  cta: { start: 'Try the demo', docs: 'Docs', story: "Read Chen's story", github: 'Source on GitHub' },
+  cta: { start: 'Try the demo', docs: 'Docs', story: "Read Lu's story", github: 'Source on GitHub' },
   theme: { label: 'Theme', light: 'Morning', dark: 'Before dawn', system: 'System' },
   langSwitch: { zh: '中文', en: 'EN', label: 'Language' },
   hero: {
@@ -190,13 +190,13 @@ const en: Dict = {
     sub: 'WannaLive keeps track of every pill, every meal and every reaction, and brings family, friends, case managers and doctors into one care circle.',
     principle: 'AI remembers, reminds and translates. The feeling always comes from people.',
     short: 'Share',
-    scroll: "Chen's year, below",
+    scroll: "Lu's year, below",
   },
   story: {
     kicker: 'A real story, de-identified',
-    title: "This is Chen's year",
+    title: "This is Lu's year",
     intro:
-      'Chen is a university student and one of our teammates. In August 2025 Chen was diagnosed with Philadelphia chromosome-positive acute lymphoblastic leukaemia (Ph+ ALL) and spent three stays in hospital within a year. Everything below comes from Chen’s own records and notes, shared under a pseudonym with consent.',
+      'Lu is a university student and one of our teammates. In August 2025 Lu was diagnosed with Philadelphia chromosome-positive acute lymphoblastic leukaemia (Ph+ ALL) and spent three stays in hospital within a year. Everything below comes from Lu’s own records and notes, shared under a pseudonym with consent.',
     timelineLabel: 'Journey timeline',
     timeline: [
       { date: '2025-08-27', title: 'First admission, diagnosis', detail: 'A stack of research and genetic-testing consents; diagnosed with Ph+ ALL.', tone: 'alert' },
@@ -211,9 +211,9 @@ const en: Dict = {
     ],
     allergy: {
       kicker: 'Drawn by hand',
-      title: 'Chen found the pattern with a pen',
+      title: 'Lu found the pattern with a pen',
       body:
-        'Both whole-body reactions came the day after a long-acting G-CSF injection. Chen drew the dates out on paper, box by box, and the pattern showed up. On discharge day, the prescription’s allergy field still read “none; unknown”.',
+        'Both whole-body reactions came the day after a long-acting G-CSF injection. Lu drew the dates out on paper, box by box, and the pattern showed up. On discharge day, the prescription’s allergy field still read “none; unknown”.',
       inject: 'Long-acting G-CSF injection',
       react: 'Whole-body hives, diarrhoea',
       rx: 'Prescription · Allergies',
@@ -234,7 +234,7 @@ const en: Dict = {
       title: 'One pill a day, to stay alive',
       amount: 'NT$2,000+',
       per: 'per day',
-      body: 'After the transplant Chen takes one targeted pill a day. By Chen’s account, each pill costs more than NT$2,000.',
+      body: 'After the transplant Lu takes one targeted pill a day. By Lu’s account, each pill costs more than NT$2,000.',
       note: 'As reported by the patient; awaiting a receipt or NHI price to confirm.',
     },
   },
@@ -281,12 +281,12 @@ const en: Dict = {
     title: 'One patient. Everyone sees what they need.',
     body: 'The patient decides who sees what. Switch roles:',
     list: [
-      { id: 'patient', label: 'Patient', who: 'Chen', items: ['08:00 Ponatinib 15mg, not taken yet', 'Lunch: light and small, no grapefruit', 'Mum left you a note on the wall'] },
-      { id: 'family', label: 'Family', who: 'Mum', items: ['Chen has taken today’s meds', 'Good night for a video call: Chen is stable', 'Fast for 8 hours before next week’s visit'] },
+      { id: 'patient', label: 'Patient', who: 'Lu', items: ['08:00 Ponatinib 15mg, not taken yet', 'Lunch: light and small, no grapefruit', 'Mum left you a note on the wall'] },
+      { id: 'family', label: 'Family', who: 'Mum', items: ['Lu has taken today’s meds', 'Good night for a video call: Lu is stable', 'Fast for 8 hours before next week’s visit'] },
       { id: 'case_manager', label: 'Case manager', who: 'Case manager', items: ['AI draft: follow up on the 12/05 reaction', 'Mood down over 7 days, suggest a call', 'Sent to the patient only after you approve'] },
       { id: 'doctor', label: 'Doctor', who: 'Attending', items: ['One-page allergy summary: 2 events, both after injection', 'Latest WBC 5,100 (D+12)', '8 current medicines'] },
       { id: 'caregiver', label: 'Caregiver', who: 'Caregiver', items: ['3 dose times today', 'Dinner plan is ready', 'Fever or chills: seek care now'] },
-      { id: 'friend', label: 'Friend', who: 'Classmate', items: ['Chen’s mood this week: getting better', 'Your note arrives on transplant day', 'No medical records, only mood'] },
+      { id: 'friend', label: 'Friend', who: 'Classmate', items: ['Lu’s mood this week: getting better', 'Your note arrives on transplant day', 'No medical records, only mood'] },
     ],
     note: 'Screens show demo data.',
   },
@@ -294,7 +294,7 @@ const en: Dict = {
     kicker: 'The feeling comes from people',
     quote: ['AI remembers, reminds and translates.', 'The feeling always comes from people.'],
     body:
-      'WannaLive never writes on the family’s behalf. The AI reminds Mum that today is transplant day and a message would help, then delivers her words to Chen at the right moment.',
+      'WannaLive never writes on the family’s behalf. The AI reminds Mum that today is transplant day and a message would help, then delivers her words to Lu at the right moment.',
     wall: [
       { from: 'Mum', when: 'Transplant day, D0', text: 'We’re all right outside, waiting for you.' },
       { from: 'Classmate', when: 'Discharge day', text: 'Your seat is still here.' },
@@ -307,7 +307,7 @@ const en: Dict = {
     title: 'What we do, and what we don’t',
     items: [
       { title: 'Not a medical device', body: 'No diagnosis, no dose changes. Every AI reply is labelled “AI-generated, not medical advice”.' },
-      { title: 'Real data, de-identified', body: 'Demo data comes from Chen’s own records with names, record numbers and clinicians removed, shared under a pseudonym with consent.' },
+      { title: 'Real data, de-identified', body: 'Demo data comes from Lu’s own records with names, record numbers and clinicians removed, shared under a pseudonym with consent.' },
       { title: 'Free models by default', body: 'Runs on Cloudflare Workers AI out of the box. No payment needed.' },
       { title: 'Keys never stored', body: 'A key you bring is used for that one request. It is never written to the database or to logs.' },
       { title: 'Open source, AGPL-3.0', body: 'All the code is public. Read it, change it, host it yourself.' },
@@ -322,7 +322,7 @@ const en: Dict = {
   },
   final: {
     title: 'Someone stays with you until morning.',
-    body: "Open the demo with Chen's data and see how the care circle works.",
+    body: "Open the demo with Lu's data and see how the care circle works.",
   },
   footer: {
     tagline: 'An AI care manager in your pocket.',
@@ -342,7 +342,7 @@ export const dict: Record<Lang, Dict> = { 'zh-TW': zh, en };
 export const t = (lang: Lang) => dict[lang];
 export const homeHref = (lang: Lang) => (lang === 'en' ? '/en/' : '/');
 
-// 重生曲線（移植後白血球），取自 achen.json bloodCounts.series
+// 重生曲線（移植後白血球），取自 xiaolu.json bloodCounts.series
 export const WBC_SERIES = [
   { day: -1, wbc: 5420 },
   { day: 0, wbc: 1080 },

@@ -1,6 +1,6 @@
 ---
 title: 0004 Use de-identified real data under a pseudonym for the demo
-description: Demo mode uses the de-identified real treatment history of a teammate, Chen (a pseudonym), instead of made-up data.
+description: Demo mode uses the de-identified real treatment history of a teammate, Lu (a pseudonym), instead of made-up data.
 sidebar:
   order: 4
 ---
@@ -10,7 +10,7 @@ sidebar:
 
 ## Context and problem statement
 
-Demo mode needs a treatment history. Made-up data is easy but often unrealistic: the timeline is too tidy, the medications too simple, and the real problems don't show. For example, Chen's discharge prescription listed allergies as "none; unknown", yet his own hand-drawn timeline showed that both whole-body allergic reactions came the day after long-acting G-CSF injections. Only real data reveals problems like this.
+Demo mode needs a treatment history. Made-up data is easy but often unrealistic: the timeline is too tidy, the medications too simple, and the real problems don't show. For example, Lu's discharge prescription listed allergies as "none; unknown", yet his own hand-drawn timeline showed that both whole-body allergic reactions came the day after long-acting G-CSF injections. Only real data reveals problems like this.
 
 Medical records are also highly sensitive personal data. What data should the demo use?
 
@@ -31,7 +31,7 @@ Medical records are also highly sensitive personal data. What data should the de
 
 Chosen option 1.
 
-- The data lives in `packages/care/src/seed/achen.json`; the patient is "阿辰" (`Chen` in English).
+- The data lives in `packages/care/src/seed/xiaolu.json`; the patient is "小盧" (`Lu` in English).
 - Names, record numbers, birthdays, doctors' names, phone numbers and QR codes were removed; dates are kept to show the real course of treatment.
 - `_meta.consent` records that the person consented to publishing the de-identified data under a pseudonym; originals are not in the repo.
 - Numbers without a source aren't written. For example, the daily drug cost is `null` in the seed, with only a note of what the person reported.

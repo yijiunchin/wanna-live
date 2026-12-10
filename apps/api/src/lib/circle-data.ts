@@ -50,7 +50,7 @@ export async function circleSnapshot(d: DB, circleId: string): Promise<CircleSna
     circleId,
     patientUserId: circle.patientUserId,
     patientName: (patient?.displayName ?? '病人').replace(/（示範）$/, ''),
-    patientNameEn: circleId === 'demo-achen' ? seed.patient.aliasEn : undefined,
+    patientNameEn: circleId === 'demo-xiaolu' ? seed.patient.aliasEn : undefined,
     members: members.filter((m) => isRole(m.role)).map((m) => ({ userId: m.userId, role: m.role as CircleSnapshot['members'][number]['role'] })),
     meds,
     appointments: await appointmentsOf(d, circleId),

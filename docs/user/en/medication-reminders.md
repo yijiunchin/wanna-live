@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-When Chen left hospital after his transplant, he had eight medicines, including the anti-rejection drug cyclosporine every 12 hours. With that many, the worry is forgetting a dose, or not being sure whether you already took it.
+When Lu left hospital after his transplant, he had eight medicines, including the anti-rejection drug cyclosporine every 12 hours. With that many, the worry is forgetting a dose, or not being sure whether you already took it.
 
 :::note
 WannaLive is under active development. This page follows the interface contract (`CONTRACT.md`); screens may change.
@@ -23,7 +23,7 @@ For each medicine you can record the brand name, generic name, dose, frequency, 
 
 ## If you forget a dose
 
-Here is the rule from Chen's hospital leaflet for cyclosporine, as an example:
+Here is the rule from Lu's hospital leaflet for cyclosporine, as an example:
 
 > Twice-daily: take it if within 6 hours. Once-daily: within 12 hours. Never double up. Tell your doctor after two or more missed doses.
 
@@ -33,7 +33,7 @@ Every person and every medicine is different. Follow the instructions from your 
 
 ## Other rules to keep in mind
 
-Also from Chen's leaflets:
+Also from Lu's leaflets:
 
 - Take cyclosporine at fixed times; never stop or change the dose yourself.
 - Keep dasatinib at least 2 hours apart from magnesium oxide and antacids.

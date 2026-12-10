@@ -1,5 +1,5 @@
 // 依 CONTRACT.md 的型別化 API client。
-// 示範模式下，/api 連不上或回 404／5xx 時，改由瀏覽器內的離線資料（achen.json）回應，確保展示不中斷。
+// 示範模式下，/api 連不上或回 404／5xx 時，改由瀏覽器內的離線資料（xiaolu.json）回應，確保展示不中斷。
 import { DEFAULT_SCOPES, type Role, type Scope } from '@wannalive/care';
 import { offlineHandle, offlineChat } from './offline';
 

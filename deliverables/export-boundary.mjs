@@ -71,7 +71,7 @@ footer { margin-top: 2mm; font-size: calc(var(--fs) * .8); color: var(--muted); 
 <header><h1>${title}</h1>${logo}</header>
 <div class="cols">${bodyHtml}</div>
 <section class="shots"><h2>畫面</h2><div class="grid">${shotHtml}</div></section>
-<footer><span>阿辰為化名；所有示範資料經本人同意並去識別化。</span><span>wannalive.yijiun.com</span></footer>
+<footer><span>小盧為化名；所有示範資料經本人同意並去識別化。</span><span>wannalive.yijiun.com</span></footer>
 </body></html>`;
 
 // 第一段（導言）抽出來放在雙欄之前

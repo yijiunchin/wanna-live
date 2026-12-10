@@ -56,7 +56,7 @@
 - `POST /api/auth/login` `{email,password}` → `{user}`
 - `POST /api/auth/logout`
 - `GET  /api/auth/me` → `{user, circles:[{id,name,role,scopes}]}`
-- `POST /api/demo/login` `{role}` → 以示範帳號登入阿辰的照護圈（示範資料唯讀重設：每次登入都是同一份種子）
+- `POST /api/demo/login` `{role}` → 以示範帳號登入小盧的照護圈（示範資料唯讀重設：每次登入都是同一份種子）
 - `GET  /api/circles/:id/overview` → 今日摘要：`{patient, today:{meds,meals,appointments}, latestLabs, moodTrend, wallHighlights, nudges}`（依呼叫者 scopes 過濾）
 - `GET/POST /api/circles/:id/timeline`
 - `GET/POST /api/circles/:id/medications`；`POST /api/medications/:id/doses` `{scheduledAt,status}`
@@ -82,7 +82,7 @@
 
 ## 種子資料
 
-`packages/care/src/seed/achen.json`：阿辰（化名）的去識別化真實病程。示範模式全部用這份資料；任何地方都不得出現真實姓名、病歷號、醫師姓名。
+`packages/care/src/seed/xiaolu.json`：小盧（化名）的去識別化真實病程。示範模式全部用這份資料；任何地方都不得出現真實姓名、病歷號、醫師姓名。
 
 ## 後端實作後補充（2026-12-10）
 

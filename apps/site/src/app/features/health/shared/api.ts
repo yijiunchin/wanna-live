@@ -1,9 +1,9 @@
 // 健康與費用頁面共用的小型 fetch 工具：同源 /api、帶 cookie，失敗時回傳 null，由呼叫端退回種子資料。
-import achen from '@wannalive/care/seed/achen.json';
+import xiaolu from '@wannalive/care/seed/xiaolu.json';
 
 export type Lang = 'zh-TW' | 'en';
-export type Seed = typeof achen;
-export const seed: Seed = achen;
+export type Seed = typeof xiaolu;
+export const seed: Seed = xiaolu;
 
 const TIMEOUT_MS = 4000;
 

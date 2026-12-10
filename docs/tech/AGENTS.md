@@ -6,7 +6,7 @@
 
 - 只寫 `CONTRACT.md`、程式碼與設定檔裡實際存在的東西：API、欄位、參數、指令、檔案路徑。
 - 規格已寫進 `CONTRACT.md`、但實作還在進行的功能，要標示「依 CONTRACT.md 規格」（英文版寫 "per CONTRACT.md"）。
-- 查不到來源的數字、模型名稱、速率限制、效能指標一律不寫。醫療數字必須能追溯到 `packages/care/src/seed/achen.json`。
+- 查不到來源的數字、模型名稱、速率限制、效能指標一律不寫。醫療數字必須能追溯到 `packages/care/src/seed/xiaolu.json`。
 - `CONTRACT.md` 改了，對應的 API、資料模型與架構文件要一起更新。
 
 ## 風格：Google developer documentation style

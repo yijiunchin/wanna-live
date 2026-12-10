@@ -5,7 +5,7 @@ sidebar:
   order: 9
 ---
 
-After his transplant, Chen takes one targeted pill a day. By his own account it costs more than about NT$2,000 a day; this figure is self-reported and still awaits receipts or official drug prices. The cost comes every single day, so the family's biggest question is: how long will our money last?
+After his transplant, Lu takes one targeted pill a day. By his own account it costs more than about NT$2,000 a day; this figure is self-reported and still awaits receipts or official drug prices. The cost comes every single day, so the family's biggest question is: how long will our money last?
 
 :::note
 WannaLive is under active development. The cost model (`packages/finance`) is specified in the interface contract and is still being built.

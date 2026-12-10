@@ -27,7 +27,7 @@ function CountUp({ to }: { to: number }) {
   return <>{v.toLocaleString()}</>;
 }
 
-/** 移植前後白血球（對數刻度），資料來自 achen.json 的 bloodCounts。 */
+/** 移植前後白血球（對數刻度），資料來自 xiaolu.json 的 bloodCounts。 */
 function WbcCurve() {
   const { lang } = useI18n();
   const reduce = useReducedMotion();

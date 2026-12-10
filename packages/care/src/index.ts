@@ -1,4 +1,4 @@
-import achen from './seed/achen.json' with { type: 'json' };
+import xiaolu from './seed/xiaolu.json' with { type: 'json' };
 
 export type Role = 'patient' | 'family' | 'case_manager' | 'doctor' | 'caregiver' | 'friend';
 export const ROLES: Role[] = ['patient', 'family', 'case_manager', 'doctor', 'caregiver', 'friend'];
@@ -14,5 +14,5 @@ export const DEFAULT_SCOPES: Record<Role, Scope[]> = {
   friend: ['mood', 'wall'],
 };
 
-export const seed = achen;
-export type Seed = typeof achen;
+export const seed = xiaolu;
+export type Seed = typeof xiaolu;

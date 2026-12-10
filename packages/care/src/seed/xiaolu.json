@@ -1,12 +1,12 @@
 {
   "_meta": {
-    "description": "阿辰（化名）的去識別化真實病程資料。數值取自組員本人提供的病歷掃描，已移除姓名、病歷號、生日、醫師姓名、電話、QR code。日期保留以呈現真實病程。",
+    "description": "小盧（化名）的去識別化真實病程資料。數值取自組員本人提供的病歷掃描，已移除姓名、病歷號、生日、醫師姓名、電話、QR code。日期保留以呈現真實病程。",
     "source": "組員本人提供之出院叮囑單、處方、化療同意書、移植血球紀錄表、藥物衛教單、病人自繪過敏時序圖（原件不入 repo）",
     "consent": "當事人同意以化名公開去識別化資料"
   },
   "patient": {
-    "alias": "阿辰",
-    "aliasEn": "Chen",
+    "alias": "小盧",
+    "aliasEn": "Lu",
     "diagnosis": "Ph+ ALL",
     "diagnosisZh": "費城染色體陽性急性淋巴性白血病",
     "diagnosisEn": "Philadelphia chromosome-positive acute lymphoblastic leukemia",
@@ -21,7 +21,7 @@
     { "date": "2025-09-29", "phase": "consolidation", "titleZh": "鞏固化療 Course B", "titleEn": "Consolidation, Course B", "detailZh": "高劑量 Methotrexate、Cytarabine。", "detailEn": "High-dose methotrexate and cytarabine." },
     { "date": "2025-10-05", "phase": "event", "titleZh": "第一次全身過敏", "titleEn": "First whole-body allergic reaction", "detailZh": "打長效白血球生長激素隔天，大片蕁麻疹加水便。", "detailEn": "Widespread hives and watery diarrhoea the day after long-acting G-CSF." },
     { "date": "2025-11-25", "phase": "consolidation", "titleZh": "第二次住院，Course A", "titleEn": "Second admission, Course A", "detailZh": "Cyclophosphamide、Vincristine、Doxorubicin、類固醇。", "detailEn": "Cyclophosphamide, vincristine, doxorubicin, steroids." },
-    { "date": "2025-12-05", "phase": "event", "titleZh": "第二次全身過敏", "titleEn": "Second allergic reaction", "detailZh": "同樣在打長效白血球生長激素隔天發生。阿辰自己畫出時序圖找到規律。", "detailEn": "Again the day after long-acting G-CSF. Chen drew the timeline by hand and found the pattern." },
+    { "date": "2025-12-05", "phase": "event", "titleZh": "第二次全身過敏", "titleEn": "Second allergic reaction", "detailZh": "同樣在打長效白血球生長激素隔天發生。小盧自己畫出時序圖找到規律。", "detailEn": "Again the day after long-acting G-CSF. Lu drew the timeline by hand and found the pattern." },
     { "date": "2026-01-11", "phase": "discharge", "titleZh": "出院", "titleEn": "Discharged", "detailZh": "開始每天服用 Ponatinib；處方過敏欄卻寫「無；不清楚」。", "detailEn": "Started daily ponatinib; the prescription allergy field still read “none; unknown”." },
     { "date": "2026-02-06", "phase": "transplant", "titleZh": "第三次住院，準備移植", "titleEn": "Third admission, transplant prep", "detailZh": "異體幹細胞冷凍保存、移植前調理化療。", "detailEn": "Allogeneic stem-cell cryopreservation and conditioning." },
     { "date": "2026-03-11", "phase": "transplant", "titleZh": "半相合幹細胞移植（D0）", "titleEn": "Haploidentical stem-cell transplant (D0)", "detailZh": "移植室隔離，白血球一度降到 20。", "detailEn": "Isolation room; white cells fell to 20." },

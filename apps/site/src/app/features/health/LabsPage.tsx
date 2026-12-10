@@ -24,7 +24,7 @@ const T = {
   'zh-TW': {
     eyebrow: '血球',
     title: '重生曲線',
-    lead: '移植後的頭兩週，血球先掉到谷底，再一點一點長回來。這是阿辰的真實紀錄。',
+    lead: '移植後的頭兩週，血球先掉到谷底，再一點一點長回來。這是小盧的真實紀錄。',
     statNadir: '白血球最低',
     statNadirSub: 'D+4 到 D+8',
     statBack: 'D+12 長回來',
@@ -61,7 +61,7 @@ const T = {
   en: {
     eyebrow: 'Blood counts',
     title: 'The rebirth curve',
-    lead: 'In the first two weeks after transplant, counts fall to rock bottom and then grow back, bit by bit. This is Chen\'s real record.',
+    lead: 'In the first two weeks after transplant, counts fall to rock bottom and then grow back, bit by bit. This is Lu\'s real record.',
     statNadir: 'Lowest white count',
     statNadirSub: 'D+4 to D+8',
     statBack: 'Back by D+12',
