@@ -332,9 +332,36 @@ html.is-exporting *, html.is-exporting *::before, html.is-exporting *::after {
    DECK UI（舞台外）
    =========================================== */
 .progress { position: fixed; left: 0; top: 0; height: 4px; background: linear-gradient(90deg, #f7b32b, #f26b3a); z-index: 1001; transition: width .5s var(--ease); }
-.deck-controls { font-family: var(--font-en); color: rgba(255,255,255,.5); font-size: 13px; letter-spacing: .2em; opacity: 0; transition: opacity .3s; }
-body:hover .deck-controls { opacity: 1; }
-@media print { .progress { display: none; } }
+/* 檢視列：仿線上簡報的公開檢視。點選或拖曳換頁，滑過進度線預覽目標頁，右下角全螢幕 */
+.deck-viewport { cursor: pointer; }
+.deck-viewport.dragging { cursor: grabbing; }
+.viewer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1002; padding: 28px 20px 14px; display: flex; align-items: center; gap: 14px; font-family: "Noto Sans TC", system-ui, sans-serif; color: #fff; background: linear-gradient(180deg, transparent, rgba(8,12,28,.72)); opacity: 0; transition: opacity .35s ease; user-select: none; -webkit-user-select: none; }
+.viewer.show, .viewer:hover, .viewer.scrubbing { opacity: 1; }
+@media (hover: none) { .viewer { opacity: 1; } }
+.viewer button { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; transition: background .2s; }
+.viewer button:hover { background: rgba(255,255,255,.24); }
+.viewer button:disabled { opacity: .35; cursor: default; background: rgba(255,255,255,.12); }
+.viewer button:focus-visible { outline: 2px solid #f7b32b; outline-offset: 2px; }
+.viewer svg { width: 20px; height: 20px; }
+.viewer .count { flex: none; min-width: 64px; text-align: center; font-size: 15px; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.track { position: relative; flex: 1; height: 28px; cursor: pointer; touch-action: none; }
+.track .rail { position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 4px; background: rgba(255,255,255,.22); transition: height .15s, margin-top .15s; }
+.track:hover .rail, .viewer.scrubbing .rail { height: 6px; margin-top: -3px; }
+.track .fill { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: linear-gradient(90deg, #f7b32b, #f26b3a); transition: width .3s ease; }
+.track .tick { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: rgba(8,12,28,.55); }
+.track .knob { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); transition: left .3s ease, scale .15s; scale: 0; }
+.track:hover .knob, .viewer.scrubbing .knob { scale: 1; }
+.viewer.scrubbing .fill, .viewer.scrubbing .knob { transition: none; }
+.peek { position: absolute; bottom: 36px; width: 256px; margin-left: -128px; pointer-events: none; opacity: 0; translate: 0 6px; transition: opacity .15s, translate .15s; }
+.peek.on { opacity: 1; translate: 0 0; }
+.peek .shot { width: 256px; height: 144px; border-radius: 8px; overflow: hidden; position: relative; background: #0e1630; box-shadow: 0 10px 30px rgba(0,0,0,.5), 0 0 0 2px rgba(255,255,255,.9); }
+.peek .shot > div { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; scale: calc(256 / 1920); }
+.peek .shot .slide { visibility: visible !important; opacity: 1 !important; }
+.peek .shot *, .peek .shot *::before, .peek .shot *::after { transition: none !important; animation: none !important; }
+.peek .cap { margin-top: 8px; text-align: center; font-size: 13px; line-height: 1.3; text-shadow: 0 1px 3px rgba(0,0,0,.8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.viewer .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+html.is-exporting .viewer { display: none; }
+@media print { .progress, .viewer { display: none; } }
 </style>
 </head>
 <body>
@@ -632,7 +659,17 @@ body:hover .deck-controls { opacity: 1; }
 
 </main>
 </div>
-<div class="deck-controls" id="deckControls">← → 換頁</div>
+<nav class="viewer" id="viewer" aria-label="簡報換頁">
+  <button type="button" id="vPrev" aria-label="上一頁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <span class="count" id="vCount" aria-live="polite">1 / 8</span>
+  <button type="button" id="vNext" aria-label="下一頁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="track" id="vTrack" role="slider" tabindex="0" aria-label="頁面" aria-valuemin="1">
+    <div class="rail"><div class="fill" id="vFill"></div></div>
+    <div class="knob" id="vKnob"></div>
+    <div class="peek" id="vPeek" aria-hidden="true"><div class="shot" id="vShot"></div><div class="cap" id="vCap"></div></div>
+  </div>
+  <button type="button" id="vFull" aria-label="全螢幕"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="i-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="i-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" style="display:none"/></svg></button>
+</nav>
 
 <script>
 /* ===========================================
@@ -656,8 +693,9 @@ class SlidePresentation {
     this.lock = false;
     this.setupScale();
     this.setupKeys();
-    this.setupTouch();
+    this.setupPointer();
     this.setupWheel();
+    this.setupViewer();
     const fromHash = parseInt(location.hash.replace('#', ''), 10);
     this.show(Number.isFinite(fromHash) ? fromHash - 1 : 0);
   }
@@ -671,22 +709,102 @@ class SlidePresentation {
   }
   setupKeys() {
     addEventListener('keydown', e => {
+      if (e.target.closest?.('button')) return;
       if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); this.go(1); }
       if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); this.go(-1); }
       if (e.key === 'Home') this.show(0);
       if (e.key === 'End') this.show(this.slides.length - 1);
-      if (e.key === 'f') document.documentElement.requestFullscreen?.();
+      if (e.key === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
     });
   }
-  setupTouch() {
-    let sx = null;
-    addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
-    addEventListener('touchend', e => {
-      if (sx === null) return;
-      const dx = e.changedTouches[0].clientX - sx;
-      if (Math.abs(dx) > 50) this.go(dx < 0 ? 1 : -1);
-      sx = null;
+  setupPointer() {
+    // 點選換頁（左側三分之一回上一頁），拖曳超過 60px 也換頁；滑鼠、觸控、觸控筆共用
+    const vp = document.querySelector('.deck-viewport');
+    let start = null;
+    vp.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || e.target.closest('a, button, input, textarea')) return;
+      start = { x: e.clientX, y: e.clientY, moved: false };
     });
+    addEventListener('pointermove', e => {
+      if (!start) return;
+      if (Math.abs(e.clientX - start.x) > 10) { start.moved = true; vp.classList.add('dragging'); }
+    });
+    const end = e => {
+      if (!start) return;
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      vp.classList.remove('dragging');
+      if (e.type === 'pointerup') {
+        if (start.moved) { if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) this.go(dx < 0 ? 1 : -1); }
+        else if (!getSelection().toString()) this.go(e.clientX < innerWidth * 0.3 ? -1 : 1);
+      }
+      start = null;
+    };
+    addEventListener('pointerup', end);
+    addEventListener('pointercancel', end);
+    vp.addEventListener('dragstart', e => e.preventDefault());
+  }
+  setupViewer() {
+    const $ = id => document.getElementById(id);
+    const bar = $('viewer'), track = $('vTrack'), peek = $('vPeek'), shot = $('vShot'), cap = $('vCap');
+    const n = this.slides.length;
+    this.ui = { count: $('vCount'), fill: $('vFill'), knob: $('vKnob'), prev: $('vPrev'), next: $('vNext'), track };
+    track.setAttribute('aria-valuemax', n);
+    for (let k = 1; k < n; k++) { const t = document.createElement('i'); t.className = 'tick'; t.style.left = (k / n * 100) + '%'; track.querySelector('.rail').append(t); }
+    $('vPrev').addEventListener('click', () => this.go(-1));
+    $('vNext').addEventListener('click', () => this.go(1));
+    // 進度線分成 n 段，游標落在哪一段就是哪一頁
+    const at = x => { const r = track.getBoundingClientRect(); return Math.max(0, Math.min(n - 1, Math.floor((x - r.left) / r.width * n))); };
+    let thumbs = null;
+    const buildThumbs = () => thumbs ??= this.slides.map(sl => {
+      const wrap = document.createElement('div');
+      const c = sl.cloneNode(true);
+      c.classList.add('active', 'visible');
+      c.removeAttribute('id');
+      wrap.append(c);
+      return wrap;
+    });
+    let shown = -1;
+    const preview = x => {
+      const k = at(x), r = track.getBoundingClientRect();
+      const left = Math.max(128, Math.min(r.width - 128, x - r.left));
+      peek.style.left = left + 'px';
+      if (k !== shown) {
+        shown = k;
+        shot.replaceChildren(buildThumbs()[k]);
+        cap.textContent = `${k + 1}　${this.slides[k].dataset.title ?? ''}`;
+      }
+      peek.classList.add('on');
+    };
+    track.addEventListener('pointermove', e => preview(e.clientX));
+    track.addEventListener('pointerleave', () => { if (!bar.classList.contains('scrubbing')) peek.classList.remove('on'); });
+    track.addEventListener('pointerdown', e => {
+      track.setPointerCapture(e.pointerId);
+      bar.classList.add('scrubbing');
+      preview(e.clientX); this.show(at(e.clientX));
+      const move = ev => { preview(ev.clientX); const k = at(ev.clientX); if (k !== this.current) this.show(k); };
+      const up = () => {
+        bar.classList.remove('scrubbing'); peek.classList.remove('on');
+        track.removeEventListener('pointermove', move); track.removeEventListener('pointerup', up); track.removeEventListener('pointercancel', up);
+      };
+      track.addEventListener('pointermove', move); track.addEventListener('pointerup', up); track.addEventListener('pointercancel', up);
+    });
+    track.addEventListener('keydown', e => e.stopPropagation() || (['ArrowRight', 'ArrowUp'].includes(e.key) ? this.go(1) : ['ArrowLeft', 'ArrowDown'].includes(e.key) ? this.go(-1) : null));
+    // 全螢幕：不支援的瀏覽器（例如 iPhone Safari）隱藏按鈕
+    const full = $('vFull'), root = document.documentElement;
+    if (!root.requestFullscreen) full.hidden = true;
+    full.addEventListener('click', () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen());
+    document.addEventListener('fullscreenchange', () => {
+      const on = !!document.fullscreenElement;
+      full.setAttribute('aria-label', on ? '離開全螢幕' : '全螢幕');
+      full.querySelector('.i-in').style.display = on ? 'none' : '';
+      full.querySelector('.i-out').style.display = on ? '' : 'none';
+    });
+    // 滑鼠一動就顯示檢視列，靜止 2.5 秒後收起
+    let idle;
+    const wake = () => { bar.classList.add('show'); clearTimeout(idle); idle = setTimeout(() => bar.classList.remove('show'), 2500); };
+    addEventListener('pointermove', e => { if (e.pointerType === 'mouse') wake(); });
+    bar.addEventListener('focusin', wake);
+    wake();
   }
   setupWheel() {
     addEventListener('wheel', e => {
@@ -708,6 +826,16 @@ class SlidePresentation {
     requestAnimationFrame(() => requestAnimationFrame(() => cur.classList.add('visible')));
     this.progress.style.width = ((this.current + 1) / this.slides.length * 100) + '%';
     history.replaceState(null, '', '#' + (this.current + 1));
+    if (this.ui) {
+      const n = this.slides.length, pct = (this.current + 0.5) / n * 100;
+      this.ui.count.textContent = `${this.current + 1} / ${n}`;
+      this.ui.fill.style.width = pct + '%';
+      this.ui.knob.style.left = pct + '%';
+      this.ui.prev.disabled = this.current === 0;
+      this.ui.next.disabled = this.current === n - 1;
+      this.ui.track.setAttribute('aria-valuenow', this.current + 1);
+      this.ui.track.setAttribute('aria-valuetext', `第 ${this.current + 1} 頁：${this.slides[this.current].dataset.title ?? ''}`);
+    }
   }
 }
 window.deck = new SlidePresentation();
