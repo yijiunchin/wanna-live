@@ -147,7 +147,7 @@ function Shell() {
         <ul>
           {nav.map((n) => <NavLink key={n.path} item={n} active={activeFor(n.path)} variant="rail" />)}
         </ul>
-        <div className="wl-rail-foot"><HeaderControls showSettings /></div>
+        <div className="wl-rail-foot"><HeaderControls showSettings showGuide={false} /></div>
       </nav>
 
       <div className="wl-main-col">
