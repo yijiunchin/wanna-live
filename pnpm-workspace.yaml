@@ -6,3 +6,14 @@ allowBuilds:
   sharp: true
   workerd: true
   lefthook: false
+minimumReleaseAgeExclude:
+  - "@astrojs/internal-helpers@0.14.0"
+  - "@astrojs/markdown-satteri@0.5.0"
+  - "@astrojs/runtime@0.1.4"
+  - "@astrojs/vite-plugin-astro@0.1.5"
+  - astro@7.5.0
+# 間接相依的安全修補版本（pnpm audit）。都只在建置或開發時用到。
+overrides:
+  css-what: ^8.1.0
+  katex: ^0.18.2
+  "@esbuild-kit/core-utils>esbuild": ^0.25.0

@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig, passthroughImageService } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { unified } from '@astrojs/markdown-remark';
 import remarkGlossary from './src/plugins/remark-glossary.mjs';
 import remarkMermaid from './src/plugins/remark-mermaid.mjs';
 import { sync } from './scripts/sync-content.mjs';
@@ -15,7 +16,7 @@ export default defineConfig({
   // 文件只用 SVG，不需要 sharp 做影像最佳化。
   image: { service: passthroughImageService() },
   markdown: {
-    remarkPlugins: [remarkMermaid, remarkGlossary],
+    processor: unified({ remarkPlugins: [remarkMermaid, remarkGlossary] }),
   },
   vite: { ssr: { noExternal: ['@wannalive/brand'] } },
   integrations: [
@@ -28,19 +29,19 @@ export default defineConfig({
         root: { label: '繁體中文', lang: 'zh-TW' },
         en: { label: 'English', lang: 'en' },
       },
-      social: { github: 'https://github.com/yijiunchin/wanna-live' },
+      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/yijiunchin/wanna-live' }],
       customCss: ['@wannalive/brand/tokens.css', './src/styles/brand.css'],
       components: { Head: './src/components/Head.astro', ThemeSelect: './src/components/ThemeSelect.astro', SocialIcons: './src/components/SocialIcons.astro' },
       sidebar: [
         {
           label: '使用者指南',
           translations: { en: 'User guide' },
-          autogenerate: { directory: 'user' },
+          items: [{ autogenerate: { directory: 'user' } }],
         },
         {
           label: '技術文件',
           translations: { en: 'Technical docs' },
-          autogenerate: { directory: 'tech' },
+          items: [{ autogenerate: { directory: 'tech' } }],
         },
       ],
       lastUpdated: false,

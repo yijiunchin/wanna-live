@@ -107,7 +107,9 @@ describe('給醫師的一頁摘要', () => {
       ]),
     );
     fakeApi((r) => (r.path === `/circles/${C}/allergy-summary` ? { json: { zh: '', markdown: '照護圈整理的過敏摘要' } } : { network: true }));
-    const print = vi.spyOn(window, 'print').mockImplementation(() => {});
+    // 新版 happy-dom 沒有實作 window.print，直接放一個假的
+    const print = vi.fn();
+    vi.stubGlobal('print', print);
     renderWithLang(<AllergyPage circleId={C} lang="zh-TW" />);
     fireEvent.click(screen.getByRole('button', { name: /產生給醫師的一頁摘要/ }));
 
