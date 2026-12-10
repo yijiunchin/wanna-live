@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/marketing.css';
+import Header from '../components/marketing/Header.astro';
+import Footer from '../components/marketing/Footer.astro';
+import { dict } from '../components/marketing/i18n';
+const zh = dict['zh-TW'].notFound;
+const en = dict.en.notFound;
+---
+<Base title="404｜WannaLive" lang="zh-TW" noindex>
+  <Header lang="zh-TW" />
+  <main id="main" class="nf">
+    <svg class="scene" viewBox="0 0 400 200" aria-hidden="true">
+      <defs><clipPath id="nf-clip"><rect width="400" height="140" /></clipPath></defs>
+      <g clip-path="url(#nf-clip)"><circle class="sun" cx="200" cy="140" r="60" /></g>
+      <path class="beat" pathLength="1" d="M10 140 H150 L170 120 L190 160 L205 70 L220 140 H390" />
+    </svg>
+    <h1 class="h2">{zh.title}</h1>
+    <p class="lead">{zh.body}</p>
+    <p class="lead en" lang="en">{en.title}. {en.body}</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="/">{zh.home}</a>
+      <a class="btn btn-ghost" href="/en/" lang="en">{en.home}</a>
+      <a class="btn btn-ghost" href="/app/">{dict['zh-TW'].cta.start}</a>
+    </div>
+  </main>
+  <Footer lang="zh-TW" withFinal={false} />
+</Base>
+<style>
+  .nf { min-height: 70svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 48px 20px 96px; background: var(--wl-horizon); }
+  .nf .lead { margin: 0 auto 8px; }
+  .en { font-size: 0.95rem; }
+  .scene { width: min(420px, 90vw); }
+  .sun { fill: var(--wl-gold); transform: translateY(70px); animation: peek 3s var(--wl-ease) .4s forwards; }
+  .beat { fill: none; stroke: var(--wl-sunrise); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.8s var(--wl-ease) forwards; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 20px; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes peek { to { transform: translateY(40px); } }
+  @media (prefers-reduced-motion: reduce) { .sun { animation: none; transform: translateY(40px); } .beat { animation: none; stroke-dashoffset: 0; } }
+</style>

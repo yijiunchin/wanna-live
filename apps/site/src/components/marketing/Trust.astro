@@ -1,0 +1,97 @@
+---
+import { t, GITHUB_URL, type Lang } from './i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const all = t(lang);
+const d = all.trust;
+const tech = all.tech;
+---
+<section id="trust" class="section trust" aria-labelledby="trust-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker">{d.kicker}</span>
+      <h2 id="trust-title" class="h2">{d.title}</h2>
+    </div>
+    <ul class="list">
+      {d.items.map((it, i) => (
+        <li class="item reveal" style={`--i:${i}`}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m7.5 12.5 3 3 6-6.5" pathLength="1" /></svg>
+          <div><h3>{it.title}</h3><p>{it.body}</p></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section id="tech" class="section tech" aria-labelledby="tech-title">
+  <div class="wrap tech-grid">
+    <div class="reveal">
+      <span class="kicker">{tech.kicker}</span>
+      <h2 id="tech-title" class="h2">{tech.title}</h2>
+      <p class="lead">{tech.body}</p>
+      <div class="links">
+        <a class="btn btn-ghost" href="/docs/">{tech.docs}<span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href={GITHUB_URL} rel="noopener">{all.cta.github}</a>
+      </div>
+    </div>
+    <div class="diagram reveal" style="--i:1" aria-hidden="true">
+      <pre><code><span class="c">// wannalive.yijiun.com</span>
+<span class="k">Worker</span> <span class="s">"wannalive"</span>
+ ├─ <span class="p">/</span>, <span class="p">/en/</span>    → Astro
+ ├─ <span class="p">/app/</span>       → React SPA
+ ├─ <span class="p">/docs/</span>      → Starlight
+ └─ <span class="p">/api/*</span>      → Hono
+      ├─ <span class="k">D1</span>   wannalive-db
+      ├─ <span class="k">R2</span>   wannalive-uploads
+      └─ <span class="k">AI</span>   Workers AI</code></pre>
+    </div>
+  </div>
+  <div class="marquee" aria-label={tech.stack.join(', ')}>
+    <div class="track">
+      {[0, 1].map((k) => (
+        <ul aria-hidden={k === 1 ? 'true' : undefined}>
+          {tech.stack.map((s) => <li><span class="spark" />{s}</li>)}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .trust { background: var(--wl-surface); }
+  .list { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 14px; }
+  @media (min-width: 700px) { .list { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .list { grid-template-columns: repeat(3, 1fr); } }
+  .item { display: flex; gap: 16px; padding: 22px; border-radius: var(--wl-radius-lg); background: var(--wl-bg-elevated); border: 1px solid var(--wl-border); }
+  .item svg { flex: none; width: 30px; height: 30px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .item circle { stroke: color-mix(in srgb, var(--wl-leaf) 40%, transparent); fill: color-mix(in srgb, var(--wl-leaf) 10%, transparent); }
+  .item path { stroke: var(--wl-leaf); stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 700ms var(--wl-ease) .4s; }
+  .in.item path { stroke-dashoffset: 0; }
+  .item h3 { margin: 2px 0 4px; font-size: 1.05rem; }
+  .item p { margin: 0; color: var(--wl-text-muted); font-size: 0.94rem; }
+
+  .tech { background: var(--wl-bg); padding-bottom: clamp(56px, 8vw, 96px); overflow: hidden; }
+  .tech-grid { display: grid; gap: 36px; align-items: center; }
+  @media (min-width: 960px) { .tech-grid { grid-template-columns: 1fr 1fr; gap: 64px; } }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .diagram pre { margin: 0; padding: 26px 28px; border-radius: var(--wl-radius-lg); background: var(--wl-text); color: var(--wl-bg); font: 600 clamp(0.78rem, 1.6vw, 0.95rem) / 1.75 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-x: auto; box-shadow: var(--wl-shadow); }
+  .diagram .c { opacity: .55; }
+  .diagram .k { color: var(--wl-gold); }
+  .diagram .s { color: var(--wl-rose); }
+  .diagram .p { color: var(--wl-sunrise); }
+  :global(:root[data-theme="dark"]) .diagram pre { background: var(--wl-bg-elevated); color: var(--wl-text); border: 1px solid var(--wl-border); }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .diagram pre { background: var(--wl-bg-elevated); color: var(--wl-text); border: 1px solid var(--wl-border); } }
+
+  .marquee { margin-top: 56px; border-block: 1px solid var(--wl-border); padding-block: 18px; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .track { display: flex; width: max-content; animation: scroll 32s linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  .track ul { list-style: none; display: flex; gap: 44px; margin: 0; padding: 0 22px; }
+  .track li { display: inline-flex; align-items: center; gap: 12px; font-family: var(--wl-font-display); font-weight: 650; font-size: clamp(1.2rem, 2.4vw, 1.7rem); white-space: nowrap; color: var(--wl-text); }
+  .spark { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(var(--wl-gold), var(--wl-sunrise)); }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; flex-wrap: wrap; width: auto; }
+    .track ul[aria-hidden] { display: none; }
+    .track ul { flex-wrap: wrap; gap: 16px 28px; }
+    .item path { stroke-dashoffset: 0; }
+  }
+</style>

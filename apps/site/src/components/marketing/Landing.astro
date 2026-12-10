@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/marketing.css';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Story from './Story.astro';
+import Problem from './Problem.astro';
+import Features from './Features.astro';
+import Roles from './Roles.astro';
+import Human from './Human.astro';
+import Trust from './Trust.astro';
+import Footer from './Footer.astro';
+import { t, type Lang } from './i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const path = lang === 'en' ? '/en/' : '/';
+const alternatePath = lang === 'en' ? '/' : '/en/';
+---
+<Base title={d.meta.title} description={d.meta.description} lang={lang} path={path} alternatePath={alternatePath} ogAlt={d.meta.ogAlt}>
+  <script is:inline slot="head">document.documentElement.classList.add('js');</script>
+  <div class="mk-root">
+    <Header lang={lang} />
+    <main id="main">
+      <Hero lang={lang} />
+      <Story lang={lang} />
+      <Problem lang={lang} />
+      <Features lang={lang} />
+      <Roles lang={lang} />
+      <Human lang={lang} />
+      <Trust lang={lang} />
+    </main>
+    <Footer lang={lang} />
+  </div>
+</Base>
+<script>
+  import { initReveal } from './reveal';
+  initReveal();
+</script>

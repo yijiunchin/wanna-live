@@ -1,0 +1,54 @@
+---
+import Logo from './Logo.astro';
+import { t, GITHUB_URL, type Lang } from './i18n';
+interface Props { lang: Lang; withFinal?: boolean }
+const { lang, withFinal = true } = Astro.props;
+const all = t(lang);
+const d = all.footer;
+---
+{withFinal && (
+  <section class="final" aria-labelledby="final-title">
+    <div class="glow" aria-hidden="true" />
+    <div class="wrap inner reveal">
+      <Logo withText={false} size={64} animated />
+      <h2 id="final-title" class="h2">{all.final.title}</h2>
+      <p class="lead">{all.final.body}</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="/app/">{all.cta.start}<span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/docs/">{all.cta.docs}</a>
+      </div>
+    </div>
+  </section>
+)}
+<footer class="ft">
+  <div class="wrap grid">
+    <div>
+      <Logo />
+      <p class="muted tag">{d.tagline}</p>
+    </div>
+    <nav class="links" aria-label="Footer">
+      <a href="/app/">{d.links.app}</a>
+      <a href="/docs/">{d.links.docs}</a>
+      <a href={GITHUB_URL} rel="noopener">{d.links.github}</a>
+      <a href={lang === 'en' ? '/' : '/en/'} lang={lang === 'en' ? 'zh-TW' : 'en'}>{lang === 'en' ? '中文' : 'English'}</a>
+    </nav>
+    <p class="disc">{d.disclaimer}</p>
+    <p class="fine bottom">© 2026 WannaLive · {d.license}</p>
+  </div>
+</footer>
+<style>
+  .final { position: relative; overflow: hidden; padding-block: clamp(96px, 14vw, 180px); text-align: center; background: var(--wl-horizon); }
+  .glow { position: absolute; inset: auto -20% -50% -20%; height: 110%; background: var(--wl-glow); pointer-events: none; }
+  .inner { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .inner .lead { margin-inline: auto; }
+  .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px; }
+  .ft { padding-block: 56px 36px; border-top: 1px solid var(--wl-border); background: var(--wl-bg); }
+  .grid { display: grid; gap: 22px; }
+  @media (min-width: 800px) { .grid { grid-template-columns: 1fr auto; } .disc, .bottom { grid-column: 1 / -1; } }
+  .tag { margin: 8px 0 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
+  .links a { color: var(--wl-text); text-decoration: none; font-weight: 600; }
+  .links a:hover { color: var(--wl-sunrise-strong); }
+  .disc { margin: 0; padding: 16px 18px; border-radius: var(--wl-radius); background: var(--wl-surface); color: var(--wl-text-muted); font-size: 0.88rem; border-left: 3px solid var(--wl-alert); }
+  .bottom { margin: 0; }
+</style>

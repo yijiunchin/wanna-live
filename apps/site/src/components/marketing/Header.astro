@@ -1,0 +1,95 @@
+---
+import Logo from './Logo.astro';
+import { t, homeHref, type Lang } from './i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const home = homeHref(lang);
+const nav = [
+  ['story', d.nav.story],
+  ['solution', d.nav.solution],
+  ['features', d.nav.features],
+  ['circle', d.nav.circle],
+  ['tech', d.nav.tech],
+] as const;
+---
+<a class="skip" href="#main">{d.skip}</a>
+<header class="hdr" data-hdr>
+  <div class="wrap bar">
+    <a href={home} class="brand" aria-label="WannaLive"><Logo /></a>
+    <nav class="nav" aria-label="Primary">
+      {nav.map(([id, label]) => <a href={`${home}#${id}`}>{label}</a>)}
+      <a href="/docs/">{d.cta.docs}</a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label={d.langSwitch.label}>
+        <a href="/" lang="zh-TW" aria-current={lang === 'zh-TW' ? 'true' : undefined} data-lang="zh-TW">{d.langSwitch.zh}</a>
+        <a href="/en/" lang="en" aria-current={lang === 'en' ? 'true' : undefined} data-lang="en">{d.langSwitch.en}</a>
+      </div>
+      <button class="theme" type="button" data-theme-toggle
+        data-l-light={d.theme.light} data-l-dark={d.theme.dark} data-l-system={d.theme.system} data-l-label={d.theme.label}
+        aria-label={`${d.theme.label}: ${d.theme.system}`} title={`${d.theme.label}: ${d.theme.system}`}>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" /></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+        <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 1 0 16Z" class="fill" /></svg>
+      </button>
+      <a class="btn btn-primary cta" href="/app/">{d.cta.start}</a>
+    </div>
+  </div>
+</header>
+<script>
+  const KEY = 'wl-theme';
+  const order = ['system', 'light', 'dark'] as const;
+  type Mode = (typeof order)[number];
+  const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const read = (): Mode => {
+    try { const v = localStorage.getItem(KEY); return v === 'light' || v === 'dark' ? v : 'system'; } catch { return 'system'; }
+  };
+  const labelFor = (m: Mode) => (m === 'light' ? btn?.dataset.lLight : m === 'dark' ? btn?.dataset.lDark : btn?.dataset.lSystem);
+  const apply = (m: Mode) => {
+    const root = document.documentElement;
+    if (m === 'system') { delete root.dataset.theme; try { localStorage.removeItem(KEY); } catch {} }
+    else { root.dataset.theme = m; try { localStorage.setItem(KEY, m); } catch {} }
+    if (btn) {
+      btn.dataset.mode = m;
+      const label = `${btn.dataset.lLabel}: ${labelFor(m)}`;
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    }
+  };
+  apply(read());
+  btn?.addEventListener('click', () => apply(order[(order.indexOf(read()) + 1) % order.length]));
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach((a) =>
+    a.addEventListener('click', () => { try { localStorage.setItem('wl-lang', a.dataset.lang === 'en' ? 'en' : 'zh-TW'); } catch {} }),
+  );
+  const hdr = document.querySelector('[data-hdr]');
+  const onScroll = () => hdr?.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; transition: background 300ms var(--wl-ease), border-color 300ms; border-bottom: 1px solid transparent; }
+  .hdr.scrolled { background: color-mix(in srgb, var(--wl-bg) 80%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom-color: color-mix(in srgb, var(--wl-border) 70%, transparent); }
+  .bar { display: flex; align-items: center; gap: 12px; min-height: 68px; }
+  .brand { text-decoration: none; display: inline-flex; }
+  .brand :global(.word) { display: none; }
+  @media (min-width: 440px) { .brand :global(.word) { display: inline; } }
+  .nav { display: none; gap: 2px; margin-inline: auto; }
+  .nav a { color: var(--wl-text-muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 8px 12px; border-radius: 999px; transition: color 200ms, background 200ms; }
+  .nav a:hover { color: var(--wl-text); background: var(--wl-surface); }
+  @media (min-width: 1040px) { .nav { display: flex; } }
+  .tools { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  @media (min-width: 1040px) { .tools { margin-left: 0; } }
+  .lang { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--wl-border); background: var(--wl-bg-elevated); }
+  .lang a { font-size: 0.82rem; font-weight: 700; padding: 6px 10px; border-radius: 999px; color: var(--wl-text-muted); text-decoration: none; min-width: 40px; text-align: center; }
+  .lang a[aria-current] { background: var(--wl-surface); color: var(--wl-text); }
+  .theme { width: 42px; height: 42px; flex: none; border-radius: 999px; border: 1px solid var(--wl-border); background: var(--wl-bg-elevated); color: var(--wl-text); display: grid; place-items: center; cursor: pointer; transition: transform 300ms var(--wl-ease), border-color 200ms; }
+  .theme:hover { border-color: var(--wl-sunrise); transform: rotate(-20deg); }
+  .theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; grid-area: 1 / 1; opacity: 0; transform: scale(.6) rotate(-40deg); transition: opacity 300ms, transform 400ms var(--wl-ease); }
+  .theme .fill { fill: currentColor; stroke: none; }
+  .theme[data-mode="light"] .i-sun, .theme[data-mode="dark"] .i-moon, .theme[data-mode="system"] .i-auto, .theme:not([data-mode]) .i-auto { opacity: 1; transform: none; }
+  .theme .i-sun { color: var(--wl-sunrise); }
+  .theme .i-moon { color: var(--wl-gold); }
+  .cta { min-height: 42px; padding: 0 16px; font-size: 0.92rem; }
+  @media (max-width: 380px) { .cta { padding: 0 12px; } }
+</style>

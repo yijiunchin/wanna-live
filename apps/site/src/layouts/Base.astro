@@ -1,23 +1,65 @@
 ---
 import '@wannalive/brand/tokens.css';
 import '../styles/global.css';
-interface Props { title: string; description?: string; lang?: 'zh-TW' | 'en' }
-const { title, description = '口袋裡的 AI 個案管理師，把病人、家屬、醫護串成一個照護圈。', lang = 'zh-TW' } = Astro.props;
+interface Props {
+  title: string;
+  description?: string;
+  lang?: 'zh-TW' | 'en';
+  /** 目前頁面的路徑（例如 `/`、`/en/`），用於 canonical 與 hreflang */
+  path?: string;
+  /** 對應語言版本的路徑 */
+  alternatePath?: string;
+  ogAlt?: string;
+  noindex?: boolean;
+}
+const {
+  title,
+  description = '口袋裡的 AI 個案管理師，把病人、家屬、醫護串成一個照護圈。',
+  lang = 'zh-TW',
+  path,
+  alternatePath,
+  ogAlt = 'WannaLive',
+  noindex = false,
+} = Astro.props;
+const site = Astro.site ?? new URL('https://wannalive.yijiun.com');
+const canonical = path ? new URL(path, site).href : undefined;
+const ogImage = new URL('/og.png', site).href;
+const zhPath = lang === 'en' ? alternatePath : path;
+const enPath = lang === 'en' ? path : alternatePath;
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {zhPath && <link rel="alternate" hreflang="zh-TW" href={new URL(zhPath, site).href} />}
+    {enPath && <link rel="alternate" hreflang="en" href={new URL(enPath, site).href} />}
+    {zhPath && <link rel="alternate" hreflang="x-default" href={new URL(zhPath, site).href} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WannaLive" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta name="theme-color" content="#F26B3A" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'zh_TW'} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#fff8f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1630" media="(prefers-color-scheme: dark)" />
     <script is:inline>
-      (() => { const t = localStorage.getItem('wl-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; })();
+      (() => { try { const t = localStorage.getItem('wl-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
     </script>
+    <slot name="head" />
   </head>
   <body>
     <slot />

@@ -1,0 +1,71 @@
+---
+import { t, type Lang } from './i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang).features;
+// 線條圖示（24×24），每個都有自己的 hover 微動畫
+const icons: Record<string, string> = {
+  pill: '<path d="m10.5 20.5-7-7a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z"/><path d="m8.5 8.5 7 7"/>',
+  bowl: '<path d="M3.5 11h17a8.5 8.5 0 0 1-17 0Z"/><path class="steam" d="M9 7.5c0-1.2 1-1.3 1-2.5M13 7.5c0-1.2 1-1.3 1-2.5"/>',
+  note: '<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path class="lines" d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/>',
+  route: '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path class="trail" d="M8 17.5c6 0 0-7 6-11.5"/>',
+  coin: '<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7"/><path d="M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>',
+  chat: '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5Z"/><path class="dots" d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>',
+  clip: '<rect x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="M9 4.5V3.5h6v1"/><path class="check" d="m8.5 13 2.5 2.5 4.5-5"/>',
+  heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/>',
+};
+---
+<section id="features" class="section features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker">{d.kicker}</span>
+      <h2 id="features-title" class="h2">{d.title}</h2>
+    </div>
+    <ul class="grid">
+      {d.items.map((f, i) => (
+        <li class:list={['feat reveal', `ic-${f.icon}`, { rose: f.icon === 'heart' }]} style={`--i:${i % 4}`}>
+          <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[f.icon]} /></span>
+          <h3>{f.title}</h3>
+          <p>{f.body}</p>
+          <span class="tag">{f.tag}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .features { background: var(--wl-bg); }
+  .head { max-width: 760px; }
+  .grid { list-style: none; padding: 0; margin: 44px 0 0; display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+  .feat { --c: var(--wl-sunrise); position: relative; display: flex; flex-direction: column; padding: 24px; border-radius: var(--wl-radius-lg); background: var(--wl-bg-elevated); border: 1px solid var(--wl-border); overflow: hidden; transition: transform 400ms var(--wl-ease), box-shadow 400ms var(--wl-ease), border-color 400ms; }
+  .feat::after { content: ""; position: absolute; inset: auto -30% -60% -30%; height: 90%; background: radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--c) 28%, transparent), transparent 60%); opacity: 0; transition: opacity 500ms var(--wl-ease); pointer-events: none; }
+  .feat:hover { transform: translateY(-6px); box-shadow: var(--wl-shadow); border-color: color-mix(in srgb, var(--c) 45%, var(--wl-border)); }
+  .feat:hover::after { opacity: 1; }
+  .feat.rose { --c: var(--wl-rose); }
+  .ic-note, .ic-route { --c: var(--wl-sky); }
+  .ic-clip, .ic-coin { --c: var(--wl-leaf); }
+  .icon { width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); margin-bottom: 16px; }
+  .icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+  .feat h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .feat p { margin: 0 0 18px; color: var(--wl-text-muted); font-size: 0.95rem; flex: 1; }
+  .tag { align-self: flex-start; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); }
+
+  /* 微動畫 */
+  .icon svg :global(*) { transform-box: fill-box; transform-origin: center; }
+  .ic-pill:hover .icon svg { animation: wobble 700ms var(--wl-ease); }
+  .ic-bowl:hover .icon :global(.steam) { animation: steam 1.2s ease-in-out infinite; }
+  .ic-note:hover .icon :global(.lines) { stroke-dasharray: 8; animation: write 900ms var(--wl-ease); }
+  .ic-route:hover .icon :global(.trail) { stroke-dasharray: 20; animation: write 1s var(--wl-ease); }
+  .ic-coin:hover .icon svg { animation: flip 900ms var(--wl-ease); }
+  .ic-chat:hover .icon :global(.dots) { animation: blink 900ms steps(3) infinite; }
+  .ic-clip:hover .icon :global(.check) { stroke-dasharray: 12; animation: write 600ms var(--wl-ease); }
+  .ic-heart:hover .icon svg { animation: beat 900ms ease-in-out infinite; }
+  @keyframes wobble { 30% { transform: rotate(-18deg); } 60% { transform: rotate(10deg); } }
+  @keyframes steam { 50% { transform: translateY(-2px); opacity: .4; } }
+  @keyframes write { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
+  @keyframes flip { 50% { transform: scaleX(-1); } }
+  @keyframes blink { 50% { opacity: .2; } }
+  @keyframes beat { 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } 60% { transform: scale(1); } }
+</style>

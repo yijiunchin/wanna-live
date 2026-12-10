@@ -1,0 +1,58 @@
+---
+import { t, type Lang } from './i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang).problem;
+---
+<section id="solution" class="section problem" aria-labelledby="problem-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker">{d.kicker}</span>
+      <h2 id="problem-title" class="h2">{d.title}</h2>
+    </div>
+    <div class="rows">
+      {d.items.map((it, i) => (
+        <div class="row reveal" style={`--i:${i}`}>
+          <div class="side bad">
+            <span class="badge" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{it.problem}</h3>
+            <p>{it.problemBody}</p>
+            <div class="scraps" aria-hidden="true"><i /><i /><i /></div>
+          </div>
+          <svg class="link" viewBox="0 0 80 40" aria-hidden="true"><path d="M4 20 C24 4 44 36 64 20" pathLength="1" /><path d="M56 12 L68 20 L56 28" pathLength="1" /></svg>
+          <div class="side good">
+            <span class="sunlet" aria-hidden="true" />
+            <h3>{it.solution}</h3>
+            <p>{it.solutionBody}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .head { max-width: 820px; }
+  .rows { display: grid; gap: 22px; margin-top: 44px; }
+  .row { display: grid; gap: 10px; align-items: stretch; }
+  @media (min-width: 900px) { .row { grid-template-columns: 1fr 80px 1fr; gap: 0; } }
+  .side { position: relative; padding: 26px 26px 24px; border-radius: var(--wl-radius-lg); overflow: hidden; }
+  .side h3 { margin: 0 0 8px; font-size: 1.2rem; line-height: 1.35; }
+  .side p { margin: 0; color: var(--wl-text-muted); }
+  .bad { background: var(--wl-surface); border: 1px dashed var(--wl-border); }
+  .badge { display: inline-block; font-family: var(--wl-font-display); font-weight: 700; font-size: 0.9rem; color: var(--wl-text-muted); margin-bottom: 8px; }
+  .scraps { position: absolute; right: 18px; top: 18px; width: 54px; height: 40px; }
+  .scraps i { position: absolute; inset: 0; border-radius: 6px; background: var(--wl-bg-elevated); border: 1px solid var(--wl-border); transition: transform 600ms var(--wl-ease); }
+  .scraps i:nth-child(1) { transform: rotate(-12deg) translate(-6px, 2px); }
+  .scraps i:nth-child(2) { transform: rotate(8deg) translate(6px, -2px); }
+  .scraps i:nth-child(3) { transform: rotate(-2deg); }
+  .row:hover .scraps i { transform: none; }
+  .good { background: var(--wl-bg-elevated); border: 1px solid color-mix(in srgb, var(--wl-sunrise) 35%, var(--wl-border)); box-shadow: var(--wl-shadow); }
+  .good::before { content: ""; position: absolute; inset: auto -40% -70% -40%; height: 120%; background: var(--wl-glow); opacity: .6; pointer-events: none; }
+  .good h3 { color: var(--wl-sunrise-strong); }
+  .sunlet { display: block; width: 26px; height: 13px; border-radius: 26px 26px 0 0; background: linear-gradient(var(--wl-gold), var(--wl-sunrise)); margin-bottom: 12px; box-shadow: 0 2px 0 0 var(--wl-sunrise); }
+  .link { width: 80px; height: 40px; justify-self: center; align-self: center; transform: rotate(90deg); }
+  @media (min-width: 900px) { .link { transform: none; } }
+  .link path { fill: none; stroke: var(--wl-sunrise); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 900ms var(--wl-ease) .5s; }
+  .in .link path { stroke-dashoffset: 0; }
+  @media (prefers-reduced-motion: reduce) { .link path { stroke-dashoffset: 0; } }
+</style>

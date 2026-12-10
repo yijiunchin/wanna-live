@@ -1,0 +1,45 @@
+---
+import { t, type Lang } from './i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang).human;
+---
+<section id="principle" class="section human" aria-labelledby="human-title">
+  <div class="wrap layout">
+    <div class="reveal">
+      <span class="kicker">{d.kicker}</span>
+      <h2 id="human-title" class="quote">
+        {d.quote.map((q, i) => <span style={`--d:${i * 0.2}s`}>{q}</span>)}
+      </h2>
+      <p class="lead">{d.body}</p>
+    </div>
+    <div class="wall" aria-label={d.wallNote}>
+      {d.wall.map((m, i) => (
+        <figure class="note reveal" style={`--i:${i}; --r:${[-2.5, 1.8, -1][i]}deg`}>
+          <figcaption><span class="heart" aria-hidden="true">♥</span><strong>{m.from}</strong><span class="when">{m.when}</span></figcaption>
+          <blockquote>{m.text}</blockquote>
+        </figure>
+      ))}
+      <p class="fine">{d.wallNote}</p>
+    </div>
+  </div>
+</section>
+<style>
+  .human { background: radial-gradient(120% 80% at 80% 10%, color-mix(in srgb, var(--wl-rose) 16%, transparent), transparent 60%), var(--wl-bg); }
+  .kicker { color: var(--wl-rose); }
+  .layout { display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 960px) { .layout { grid-template-columns: 1.15fr 0.85fr; gap: 80px; } }
+  .quote { font-family: var(--wl-font-display); font-weight: 700; font-size: clamp(1.9rem, 4.2vw, 3.1rem); line-height: 1.18; letter-spacing: -0.01em; margin: 16px 0 22px; text-wrap: balance; }
+  .quote span { display: block; }
+  .quote span + span { color: var(--wl-rose); }
+  .wall { display: grid; gap: 16px; }
+  .note { margin: 0; padding: 20px 22px; border-radius: var(--wl-radius-lg); background: var(--wl-bg-elevated); border: 1px solid color-mix(in srgb, var(--wl-rose) 30%, var(--wl-border)); box-shadow: var(--wl-shadow); rotate: var(--r); transition: rotate 500ms var(--wl-ease), translate 500ms var(--wl-ease); }
+  .note:nth-of-type(2) { margin-left: clamp(0px, 6vw, 56px); }
+  .note:hover { rotate: 0deg; translate: 0 -4px; }
+  .in.note { animation: float 6s ease-in-out infinite; animation-delay: calc(var(--i) * -2s); }
+  figcaption { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; }
+  .heart { color: var(--wl-rose); }
+  .when { margin-left: auto; font-size: 0.78rem; font-weight: 700; color: var(--wl-rose); padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, var(--wl-rose) 12%, transparent); }
+  blockquote { margin: 10px 0 0; font-size: 1.15rem; font-weight: 600; }
+  @keyframes float { 50% { translate: 0 -6px; } }
+</style>

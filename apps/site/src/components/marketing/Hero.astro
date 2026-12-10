@@ -1,0 +1,146 @@
+---
+import { t, type Lang } from './i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+// 心跳線：與 Logo 同一個形狀（H20 L25 30 L30 50 L35 18 L40 40 H60），放大到 1440 寬的場景
+const beat = 'M-20 420 H560 L620 380 L680 470 L720 250 L760 420 H1460';
+const stars = Array.from({ length: 46 }, (_, i) => {
+  const x = (i * 263.7) % 1440;
+  const y = ((i * 97.3) % 300) + 12;
+  const r = (i % 5 === 0 ? 1.8 : i % 3 === 0 ? 1.3 : 0.9);
+  return { x, y, r, delay: (i % 9) * 0.45 };
+});
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <radialGradient id="hero-sun" cx="50%" cy="35%" r="65%">
+          <stop offset="0" style="stop-color: var(--wl-gold)" />
+          <stop offset="0.7" style="stop-color: var(--wl-sunrise)" />
+          <stop offset="1" style="stop-color: var(--wl-sunrise-strong)" />
+        </radialGradient>
+        <radialGradient id="hero-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" style="stop-color: var(--wl-gold); stop-opacity: .55" />
+          <stop offset="0.45" style="stop-color: var(--wl-sunrise); stop-opacity: .22" />
+          <stop offset="1" style="stop-color: var(--wl-sunrise); stop-opacity: 0" />
+        </radialGradient>
+        <linearGradient id="hero-ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color: var(--wl-surface)" />
+          <stop offset="1" style="stop-color: var(--wl-bg)" />
+        </linearGradient>
+        <linearGradient id="hero-beat" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" style="stop-color: var(--wl-sunrise); stop-opacity: 0" />
+          <stop offset="0.25" style="stop-color: var(--wl-sunrise)" />
+          <stop offset="0.75" style="stop-color: var(--wl-sunrise)" />
+          <stop offset="1" style="stop-color: var(--wl-sunrise); stop-opacity: 0" />
+        </linearGradient>
+        <clipPath id="hero-above"><rect x="0" y="0" width="1440" height="420" /></clipPath>
+        <filter id="hero-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" /></filter>
+      </defs>
+      <g class="stars">
+        {stars.map((s) => <circle cx={s.x} cy={s.y} r={s.r} style={`animation-delay:${s.delay}s`} />)}
+      </g>
+      <g clip-path="url(#hero-above)">
+        <g class="sunrise">
+          <circle class="glow" cx="720" cy="420" r="420" fill="url(#hero-glow)" />
+          <g class="rays">
+            {Array.from({ length: 12 }, (_, i) => (
+              <rect x="717" y="196" width="6" height="56" rx="3" transform={`rotate(${i * 30} 720 420)`} />
+            ))}
+          </g>
+          <circle class="sun" cx="720" cy="420" r="118" fill="url(#hero-sun)" />
+        </g>
+      </g>
+      <rect x="0" y="420" width="1440" height="140" fill="url(#hero-ground)" />
+      <path class="beat-glow" d={beat} pathLength="1" filter="url(#hero-soft)" />
+      <path class="beat" d={beat} pathLength="1" stroke="url(#hero-beat)" />
+      <path class="pulse" d={beat} pathLength="1" />
+    </svg>
+  </div>
+
+  <div class="wrap copy">
+    <p class="eyebrow"><span class="dot" />{d.hero.eyebrow}</p>
+    <h1 id="hero-title" class="title">
+      {d.hero.title.map((line, i) => <span class="line" style={`--d:${0.25 + i * 0.25}s`}>{line}</span>)}
+    </h1>
+    <p class="sub">{d.hero.sub}</p>
+    <p class="principle">{d.hero.principle}</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="/app/">{d.cta.start}<span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#story">{d.cta.story}</a>
+    </div>
+    <p class="short"><span>{d.hero.short}</span> <a href="/">wannalive.yijiun.com</a></p>
+  </div>
+  <a class="scroll" href="#story"><span>{d.hero.scroll}</span><i aria-hidden="true" /></a>
+</section>
+
+<style>
+  .hero { position: relative; isolation: isolate; min-height: max(640px, 100svh); margin-top: -68px; padding-top: 68px; display: flex; flex-direction: column; overflow: hidden; background: var(--wl-horizon); }
+  .scene { position: absolute; inset: auto 0 0 0; height: clamp(250px, 38vh, 420px); z-index: -1; pointer-events: none; }
+  .scene { -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%); mask-image: linear-gradient(180deg, transparent, #000 22%); }
+  .scene svg { width: 100%; height: 100%; display: block; }
+
+  .copy { position: relative; text-align: center; padding-top: clamp(28px, 7vh, 96px); padding-bottom: clamp(220px, 34vh, 380px); display: flex; flex-direction: column; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 7px 14px 7px 12px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; color: var(--wl-sunrise-strong); background: color-mix(in srgb, var(--wl-bg-elevated) 70%, transparent); border: 1px solid color-mix(in srgb, var(--wl-sunrise) 30%, transparent); backdrop-filter: blur(8px); animation: fade-up 900ms var(--wl-ease) both; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wl-sunrise); box-shadow: 0 0 0 0 var(--wl-sunrise); animation: ping 2.4s var(--wl-ease) infinite; }
+  .title { font-family: var(--wl-font-display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; margin: 0; font-size: clamp(2.3rem, 7.4vw, 5.4rem); text-wrap: balance; }
+  :global(html[lang="en"]) .title { font-size: clamp(2.2rem, 6.6vw, 5rem); }
+  .line { display: block; animation: fade-up 1100ms var(--wl-ease) both; animation-delay: var(--d); }
+  .line + .line { background: linear-gradient(100deg, var(--wl-sunrise-strong), var(--wl-sunrise) 45%, var(--wl-gold)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.06em; }
+  .sub { max-width: 34em; margin: 22px auto 0; font-size: clamp(1.02rem, 1.8vw, 1.22rem); color: var(--wl-text-muted); animation: fade-up 1100ms var(--wl-ease) .7s both; text-wrap: pretty; }
+  .principle { margin: 10px 0 0; font-weight: 700; color: var(--wl-rose); animation: fade-up 1100ms var(--wl-ease) .85s both; }
+  .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; animation: fade-up 1100ms var(--wl-ease) 1s both; }
+  .short { margin: 18px 0 0; font-size: 0.85rem; color: var(--wl-text-muted); animation: fade-up 1100ms var(--wl-ease) 1.15s both; }
+  .short a { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 700; color: var(--wl-text); text-decoration: none; padding: 3px 10px; border-radius: 8px; background: color-mix(in srgb, var(--wl-bg-elevated) 75%, transparent); border: 1px dashed var(--wl-border); letter-spacing: 0.02em; }
+
+  .scroll { position: absolute; left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 18px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--wl-text-muted); text-decoration: none; animation: fade-up 1s var(--wl-ease) 2.4s both; }
+  @media (max-width: 700px) { .scroll { display: none; } }
+  .scroll i { width: 22px; height: 34px; border-radius: 12px; border: 1.5px solid currentColor; position: relative; }
+  .scroll i::after { content: ""; position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--wl-sunrise); animation: wheel 1.8s var(--wl-ease) infinite; }
+
+  /* 場景動畫 */
+  .beat, .beat-glow, .pulse { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .beat { stroke-width: 5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.2s cubic-bezier(.65,0,.35,1) .15s forwards; }
+  .beat-glow { stroke: var(--wl-sunrise); stroke-width: 10; opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.2s cubic-bezier(.65,0,.35,1) .15s forwards, glow-half 1.2s ease 2.2s forwards; }
+  .pulse { stroke: var(--wl-gold); stroke-width: 6; stroke-dasharray: 0.04 0.96; stroke-dashoffset: 0.04; opacity: 0; animation: travel 4.2s linear 2.6s infinite; }
+  .sunrise { transform: translateY(330px); animation: rise 2.8s var(--wl-ease) 1s forwards; }
+  .glow { opacity: 0; animation: glow-in 2.4s ease 1.4s forwards; }
+  .rays { fill: var(--wl-gold); opacity: 0; transform-origin: 720px 420px; animation: glow-in 2s ease 2.6s forwards, spin 90s linear 2.6s infinite; }
+  .rays rect { opacity: .16; }
+  .stars { fill: var(--wl-text); opacity: 0; transition: opacity 600ms; }
+  .stars circle { animation: twinkle 3.6s ease-in-out infinite; }
+  :global(:root[data-theme="dark"]) .stars { opacity: .8; }
+  :global(:root[data-theme="dark"]) .rays rect { opacity: .08; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .stars { opacity: .8; }
+    :global(:root:not([data-theme="light"])) .rays rect { opacity: .08; }
+  }
+  /* 黎明前：太陽只露出一半，像在地平線下發光 */
+  :global(:root[data-theme="dark"]) .sunrise { animation-name: dawn; }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .sunrise { animation-name: dawn; } }
+
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes rise { to { transform: translateY(0); } }
+  @keyframes dawn { to { transform: translateY(70px); } }
+  @keyframes glow-in { to { opacity: 1; } }
+  @keyframes glow-half { to { opacity: .55; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes travel { 0% { stroke-dashoffset: 0.04; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { stroke-dashoffset: -0.96; opacity: 0; } }
+  @keyframes twinkle { 50% { opacity: .25; } }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--wl-sunrise) 60%, transparent); } 80%, 100% { box-shadow: 0 0 0 10px transparent; } }
+  @keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(10px); opacity: 0; } 100% { opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .beat, .beat-glow { stroke-dashoffset: 0; animation: none; }
+    .beat-glow { opacity: 1; }
+    .pulse, .stars circle, .dot, .scroll i::after { animation: none; }
+    .sunrise { animation: none; transform: none; }
+    :global(:root[data-theme="dark"]) .sunrise { transform: translateY(70px); }
+    .glow, .rays { animation: none; opacity: 1; }
+    .eyebrow, .line, .sub, .principle, .ctas, .short, .scroll { animation: none; }
+  }
+  @media (min-width: 900px) { .scene { height: clamp(300px, 40vh, 460px); } }
+</style>

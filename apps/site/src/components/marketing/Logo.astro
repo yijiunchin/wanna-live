@@ -1,0 +1,29 @@
+---
+// 品牌 Logo（心跳線成為地平線，太陽從後方升起）。顏色用 --wl-* 變數，深色模式自動切換。
+interface Props { withText?: boolean; size?: number; animated?: boolean }
+const { withText = true, size = 34, animated = false } = Astro.props;
+const id = `lg${Math.random().toString(36).slice(2, 7)}`;
+---
+<span class:list={['logo', { animated }]}>
+  <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true">
+    <defs>
+      <linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style="stop-color: var(--wl-gold)" />
+        <stop offset="1" style="stop-color: var(--wl-sunrise)" />
+      </linearGradient>
+      <clipPath id={`${id}c`}><rect x="0" y="0" width="64" height="40" /></clipPath>
+    </defs>
+    <g clip-path={`url(#${id}c)`}><circle class="sun" cx="32" cy="40" r="17" fill={`url(#${id}s)`} /></g>
+    <path class="beat" d="M4 40 H20 L25 30 L30 50 L35 18 L40 40 H60" pathLength="1" fill="none" stroke="var(--wl-sunrise)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  {withText && <span class="word">Wanna<b>Live</b></span>}
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--wl-text); }
+  .word { font-family: var(--wl-font-display); font-weight: 650; font-size: 1.32rem; letter-spacing: -0.01em; }
+  .word b { color: var(--wl-sunrise); font-weight: 650; }
+  .animated .beat { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s var(--wl-ease) .2s forwards; }
+  .animated .sun { transform-box: fill-box; transform-origin: center; transform: translateY(70%); animation: rise 1.4s var(--wl-ease) .6s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes rise { to { transform: none; } }
+</style>
