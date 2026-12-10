@@ -7,12 +7,16 @@ export const seed: Seed = xiaolu;
 
 const TIMEOUT_MS = 4000;
 
+/** 登入已失效（例如在別的視窗登出）：通知 App 回到登入頁，不要默默改顯示種子資料。 */
+function signedOut() { window.dispatchEvent(new CustomEvent('wl-unauthorized')); }
+
 export async function apiGet<T = unknown>(path: string): Promise<T | null> {
   try {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
     const res = await fetch(`/api${path}`, { credentials: 'include', headers: { Accept: 'application/json' }, signal: ctrl.signal });
     clearTimeout(timer);
+    if (res.status === 401) signedOut();
     if (!res.ok) return null;
     const type = res.headers.get('content-type') ?? '';
     if (!type.includes('json')) return null;
@@ -30,6 +34,7 @@ export async function apiPost<T = unknown>(path: string, body: unknown): Promise
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(body),
     });
+    if (res.status === 401) signedOut();
     if (!res.ok) return null;
     const type = res.headers.get('content-type') ?? '';
     return type.includes('json') ? ((await res.json()) as T) : ({} as T);
