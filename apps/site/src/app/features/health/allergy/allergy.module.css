@@ -165,13 +165,32 @@
 }
 
 @media print {
-  :global(body *) { visibility: hidden !important; }
-  .sheet, .sheet * { visibility: visible !important; }
+  /* 只留摘要本身：其他內容用 display:none 拿掉（visibility:hidden 仍會佔高度，多印出空白頁），
+     摘要的外層容器去掉間距、高度、定位與動畫位移。 */
+  :global(html), :global(body) { height: auto !important; min-height: 0 !important; background: Canvas !important; }
+  :global(body *):not(:has(.sheet)):not(.sheet):not(.sheet *) { display: none !important; }
+  :global(body *):has(.sheet) {
+    display: block !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    box-shadow: none !important;
+    background: none !important;
+  }
   .sheet {
-    position: absolute;
-    left: 0;
-    top: 0;
+    position: static;
+    margin: 0;
+    padding: 0;
     width: 100%;
+    transform: none !important;
+    opacity: 1 !important;
     box-shadow: none;
     border: 0;
     background: Canvas;
