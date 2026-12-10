@@ -55,6 +55,11 @@ async function main() {
   await mkdir(dist, { recursive: true });
   await writeFile(join(dist, 'index.html'), html);
   await copyFile(join(here, 'qr-wannalive.png'), join(dist, 'qr-wannalive.png'));
+  // 線上版：同一份填好的動態簡報部署在 wannalive.yijiun.com/deck/。
+  const deck = join(here, '..', '..', 'apps', 'site', 'public', 'deck');
+  await mkdir(deck, { recursive: true });
+  await writeFile(join(deck, 'index.html'), html);
+  await copyFile(join(here, 'qr-wannalive.png'), join(deck, 'qr-wannalive.png'));
 
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });

@@ -13,7 +13,7 @@ const zh = {
   },
   skip: '跳到主要內容',
   nav: { story: '故事', solution: '解法', features: '功能', circle: '照護圈', principle: '原則', tech: '技術' },
-  cta: { start: '開始體驗', docs: '文件', story: '看小盧的故事', github: 'GitHub 原始碼' },
+  cta: { start: '開始體驗', docs: '文件', story: '看小盧的故事', deck: '看簡報', github: 'GitHub 原始碼' },
   theme: { label: '佈景主題', light: '早晨', dark: '黎明前', system: '跟隨系統' },
   langSwitch: { zh: '中文', en: 'EN', label: '語言' },
   hero: {
@@ -205,7 +205,7 @@ const en: Dict = {
   },
   skip: 'Skip to content',
   nav: { story: 'Story', solution: 'Why', features: 'Features', circle: 'Care circle', principle: 'Principle', tech: 'Tech' },
-  cta: { start: 'Try the demo', docs: 'Docs', story: "Read Lu's story", github: 'Source on GitHub' },
+  cta: { start: 'Try the demo', docs: 'Docs', story: "Read Lu's story", deck: 'View the pitch deck', github: 'Source on GitHub' },
   theme: { label: 'Theme', light: 'Morning', dark: 'Before dawn', system: 'System' },
   langSwitch: { zh: '中文', en: 'EN', label: 'Language' },
   hero: {

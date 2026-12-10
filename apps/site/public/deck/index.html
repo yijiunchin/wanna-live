@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WannaLive｜想活下去的每一天，都有人記得</title>
+<!--
+  WannaLive 競賽簡報（8 頁，1920×1080 固定舞台）
+  - 品牌「日出 Sunrise」：色值對應 packages/brand/tokens.css 的 --wl-*。
+    簡報是獨立的單一 HTML 檔，不經過 App 的建置流程，所以在 :root 以同名變數鏡像一份。
+  - 佔位符：121、費用模型 33、後端 API 28、文件名詞提示 13、前端 47，全部通過；push 到 main 後由 GitHub Actions 自動檢查並部署、TypeScript 費用模型逐項對照舊版 R 模型輸出與手算案例：12 個情境的期初需備金額、P90／P95／ES95 準備金全部相符、、<div class="team-card"><div class="name">盧立辰（北大）</div><div class="role">病友經驗與精算模型</div><div class="work">提供病友經驗與去識別化病歷資料、建立原版 R／Excel 精算模型、驗證需求與照護流程</div></div><div class="team-card"><div class="name">秦翊竣 yijiun（臺科）</div><div class="role">產品、設計與技術</div><div class="work">產品定位與品牌設計、系統架構與 Cloudflare 部署、AI 協作開發與整合</div></div>。
+    填法見 deliverables/pitch/placeholders.example.json 與 export.mjs。
+  - 操作：←／→、空白鍵、PageUp／PageDown、滑鼠滾輪、手機左右滑；Home／End 跳到首尾。
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* ===========================================
+   THEME：日出 Sunrise（鏡像 packages/brand/tokens.css）
+   =========================================== */
+:root {
+  --wl-bg: #fff8f1;
+  --wl-bg-elevated: #ffffff;
+  --wl-surface: #fff1e4;
+  --wl-text: #2a1e17;
+  --wl-text-muted: #7a6a5f;
+  --wl-border: #f0dccb;
+  --wl-sunrise: #f26b3a;
+  --wl-sunrise-strong: #d9531f;
+  --wl-gold: #f7b32b;
+  --wl-rose: #e8577e;
+  --wl-sky: #5b7fd6;
+  --wl-leaf: #2f9e7a;
+  --wl-alert: #d64545;
+  /* 黎明前 */
+  --night: #0e1630;
+  --night-elevated: #17213f;
+  --night-surface: #1d2950;
+  --night-text: #f5ede6;
+  --night-muted: #a9b0c8;
+  --night-border: #2a3763;
+  --night-sunrise: #ff8a5b;
+  --night-gold: #ffc857;
+  --night-rose: #ff7a9c;
+  --night-alert: #ff6b6b;
+
+  --font-zh: "Noto Sans TC", "PingFang TC", "Heiti TC", sans-serif;
+  --font-zh-display: "Noto Serif TC", "Songti TC", "PingFang TC", serif;
+  --font-en: "Fraunces", Georgia, serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --stage-bg: #050914;
+  --slide-bg: var(--night);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===========================================
+   FIXED 16:9 STAGE（viewport-base.css 全文）
+   =========================================== */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--slide-bg, #fff); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: block; visibility: hidden; opacity: 0; pointer-events: none; background: var(--slide-bg, #fff); }
+.slide.active, .slide.visible { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+img, video, canvas, svg { max-width: 100%; max-height: 100%; }
+.deck-controls { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 1000; }
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+  .deck-viewport { position: static; overflow: visible; background: #fff; }
+  .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+  .slide { position: relative; display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; width: 1920px; height: 1080px; break-after: page; page-break-after: always; }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  .deck-controls { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+}
+
+/* ===========================================
+   BASE TYPOGRAPHY
+   =========================================== */
+body { font-family: var(--font-zh); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.slide { font-family: var(--font-zh); color: var(--wl-text); }
+.en { font-family: var(--font-en); font-style: italic; font-weight: 400; letter-spacing: 0.005em; }
+.kicker { font-family: var(--font-en); font-size: 22px; letter-spacing: 0.22em; text-transform: uppercase; font-style: normal; font-weight: 500; }
+h1, h2 { font-family: var(--font-zh-display); font-weight: 900; letter-spacing: 0.02em; line-height: 1.18; }
+h2 { font-size: 68px; }
+.subtitle { font-size: 30px; margin-top: 14px; }
+.num { font-family: var(--font-en); font-style: normal; font-variant-numeric: lining-nums tabular-nums; }
+
+/* 三種天色：夜（黎明前）、破曉、早晨 */
+.slide.night { --slide-bg: var(--night); background: radial-gradient(1400px 700px at 50% 120%, rgba(255,138,91,.22), transparent 60%), var(--night); color: var(--night-text); }
+.slide.dawn { background: linear-gradient(180deg, #0a1026 0%, #1b2552 55%, #3a2a4f 85%, #6b3a4a 100%); color: var(--night-text); }
+.slide.morning { background: radial-gradient(1200px 520px at 88% -10%, rgba(247,179,43,.28), transparent 60%), linear-gradient(180deg, #ffe9d4 0%, var(--wl-bg) 42%); color: var(--wl-text); }
+.slide.sunrise { background: radial-gradient(1500px 900px at 50% 125%, rgba(247,179,43,.75), rgba(242,107,58,.35) 40%, transparent 70%), linear-gradient(180deg, #fff3e6 0%, #ffd9b8 100%); color: var(--wl-text); }
+
+/* 頁面框架：左上品牌、右上頁碼、左下英文章節名 */
+.chrome { position: absolute; left: 96px; right: 96px; top: 56px; display: flex; justify-content: space-between; align-items: center; font-size: 20px; z-index: 5; }
+.chrome .brand { display: flex; align-items: center; gap: 12px; font-family: var(--font-en); font-weight: 600; font-size: 24px; letter-spacing: .01em; }
+.chrome .brand svg { width: 40px; height: 40px; }
+.chrome .page { font-family: var(--font-en); letter-spacing: .2em; opacity: .7; }
+.night .chrome, .dawn .chrome { color: var(--night-muted); }
+.morning .chrome, .sunrise .chrome { color: var(--wl-text-muted); }
+.brand b { color: var(--wl-sunrise); font-weight: 600; }
+.content { position: absolute; left: 96px; right: 96px; top: 132px; bottom: 72px; }
+
+/* ===========================================
+   ANIMATIONS：進場時依序浮現
+   =========================================== */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.slide.visible .reveal { opacity: 1; transform: none; }
+.d1 { transition-delay: .15s !important; } .d2 { transition-delay: .3s !important; } .d3 { transition-delay: .45s !important; }
+.d4 { transition-delay: .6s !important; } .d5 { transition-delay: .75s !important; } .d6 { transition-delay: .9s !important; }
+.d7 { transition-delay: 1.05s !important; } .d8 { transition-delay: 1.2s !important; } .d9 { transition-delay: 1.35s !important; }
+.d10 { transition-delay: 1.5s !important; } .d11 { transition-delay: 1.7s !important; } .d12 { transition-delay: 1.9s !important; }
+
+/* 匯出 PDF 時：所有動畫直接停在最終狀態 */
+html.is-exporting *, html.is-exporting *::before, html.is-exporting *::after {
+  transition: none !important; animation-delay: 0s !important; animation-duration: 0s !important;
+}
+
+/* ===========================================
+   SLIDE 1：封面，太陽從心跳線升起
+   =========================================== */
+.cover-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #0a1026 0%, #1b2552 52%, #3a2a4f 70%, #0e1630 70.5%); }
+.cover-dawn { position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, #1b2552 0%, #6b3a4a 40%, #f26b3a 64%, #f7b32b 70%, #0e1630 70.5%); transition: opacity 3.2s ease 2.2s; }
+.slide.visible .cover-dawn { opacity: .92; }
+.stars span { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: .7; transition: opacity 2.4s ease 2.4s; }
+.slide.visible .stars span { opacity: .08; }
+.cover-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; max-width: none; max-height: none; }
+.sun { transform: translateY(330px); transition: transform 3.4s var(--ease) 1.7s; }
+.slide.visible .sun { transform: translateY(0); }
+.sun-glow { opacity: 0; transition: opacity 3s ease 2.2s; }
+.slide.visible .sun-glow { opacity: 1; }
+.pulse { stroke-dasharray: 2600; stroke-dashoffset: 2600; transition: stroke-dashoffset 1.9s cubic-bezier(.6,.05,.3,1) .25s; }
+.slide.visible .pulse { stroke-dashoffset: 0; }
+.cover-text { position: absolute; left: 0; right: 0; top: 190px; text-align: center; color: var(--night-text); z-index: 3; }
+.cover-text h1 { font-size: 104px; letter-spacing: .06em; text-shadow: 0 6px 40px rgba(10,16,38,.55); }
+.cover-text .en { display: block; font-size: 40px; margin-top: 22px; color: #ffe0c2; }
+.cover-foot { position: absolute; left: 0; right: 0; top: 790px; text-align: center; color: var(--night-text); z-index: 3; }
+.cover-foot .wordmark { font-family: var(--font-en); font-size: 64px; font-weight: 600; letter-spacing: .01em; }
+.cover-foot .wordmark b { color: var(--night-sunrise); font-weight: 600; }
+.cover-foot p { font-size: 32px; margin-top: 10px; color: var(--night-text); }
+.cover-foot p .en { font-size: 26px; color: var(--night-muted); margin-left: 12px; }
+.cover-foot .url { margin-top: 20px; font-family: var(--font-en); font-size: 24px; letter-spacing: .12em; color: var(--night-gold); }
+
+/* ===========================================
+   SLIDE 2：小盧的一年
+   =========================================== */
+.s2 h2 { font-size: 64px; }
+.s2 .subtitle { color: var(--night-gold); }
+.consent { position: absolute; right: 0; top: 104px; font-size: 20px; color: var(--night-muted); border: 1px solid var(--night-border); border-radius: 999px; padding: 8px 20px; }
+.timeline { position: absolute; left: 0; right: 0; top: 196px; height: 300px; }
+.timeline .axis { position: absolute; left: 0; right: 0; top: 150px; height: 3px; background: linear-gradient(90deg, var(--night-border), var(--night-sunrise) 92%, var(--night-gold)); transform-origin: left; transform: scaleX(0); transition: transform 2.2s var(--ease) .3s; }
+.slide.visible .timeline .axis { transform: scaleX(1); }
+.tnode { position: absolute; width: 0; top: 150px; }
+.tnode .dot { position: absolute; left: -9px; top: -8px; width: 18px; height: 18px; border-radius: 50%; background: var(--night); border: 3px solid var(--night-muted); }
+.tnode.hot .dot { border-color: var(--night-rose); background: var(--night-rose); box-shadow: 0 0 0 8px rgba(255,122,156,.18); }
+.tnode.alert .dot { border-color: var(--night-alert); background: var(--night-alert); box-shadow: 0 0 0 8px rgba(255,107,107,.2); }
+.tnode.sun .dot { border-color: var(--night-gold); background: var(--night-gold); box-shadow: 0 0 0 10px rgba(255,200,87,.22); }
+.tnode .lbl { position: absolute; left: -10px; width: 260px; font-size: 21px; line-height: 1.38; color: var(--night-text); }
+.tnode .lbl .dt { display: block; font-family: var(--font-en); font-size: 18px; color: var(--night-muted); letter-spacing: .06em; margin-bottom: 4px; }
+.tnode.up .lbl { bottom: 26px; }
+.tnode.down .lbl { top: 26px; }
+.tnode.up::before, .tnode.down::before { content: ""; position: absolute; left: -1px; width: 2px; background: var(--night-border); }
+.tnode.up::before { bottom: 10px; height: 14px; } .tnode.down::before { top: 10px; height: 14px; }
+.tnode.hot .lbl { color: #ffd0dc; } .tnode.alert .lbl { color: #ffc2c2; } .tnode.sun .lbl { color: var(--night-gold); }
+
+.s2-cards { position: absolute; left: 0; right: 0; top: 520px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; }
+.sketch { position: relative; background: #fbf3e6; color: #2a1e17; border-radius: 6px; padding: 30px 36px 28px; transform: rotate(-1.2deg); box-shadow: 0 24px 60px -20px rgba(0,0,0,.6); background-image: repeating-linear-gradient(180deg, transparent 0 41px, rgba(91,127,214,.16) 41px 42px); }
+.sketch .tape { position: absolute; top: -14px; left: 46%; width: 120px; height: 30px; background: rgba(247,179,43,.55); transform: rotate(3deg); }
+.sketch h3 { font-family: var(--font-zh-display); font-size: 28px; font-weight: 700; }
+.sketch h3 .en { font-size: 20px; color: var(--wl-text-muted); margin-left: 10px; }
+.sketch .rows { margin-top: 14px; display: grid; gap: 8px; }
+.sketch .row { display: grid; grid-template-columns: 290px 48px 1fr; align-items: center; font-size: 22px; font-family: var(--font-zh-display); font-weight: 500; }
+.sketch .row .arrow { color: var(--wl-sunrise); font-size: 30px; text-align: center; }
+.sketch .row .rash { color: #b8304f; }
+.sketch .ring { position: absolute; right: 20px; top: 52px; width: 210px; height: 120px; }
+.sketch .verdict { margin-top: 16px; padding-top: 14px; border-top: 2px dashed rgba(42,30,23,.25); font-size: 23px; display: flex; gap: 16px; align-items: baseline; }
+.stamp { display: inline-block; font-family: var(--font-zh-display); font-weight: 900; color: var(--wl-alert); border: 4px solid var(--wl-alert); border-radius: 8px; padding: 2px 14px; transform: rotate(-3deg); font-size: 28px; opacity: 0; scale: 1.6; transition: opacity .35s ease 1.9s, scale .5s cubic-bezier(.3,1.6,.5,1) 1.9s; }
+.slide.visible .stamp { opacity: 1; scale: 1; }
+.contra { background: var(--night-elevated); border: 1px solid var(--night-border); border-radius: 24px; padding: 30px 34px; }
+.contra h3 { font-size: 26px; font-weight: 700; color: var(--night-text); }
+.contra h3 .en { font-size: 20px; color: var(--night-muted); margin-left: 10px; font-weight: 400; }
+.vs { display: grid; grid-template-columns: 1fr 56px 1.25fr; align-items: stretch; margin-top: 18px; }
+.vs .doc { background: rgba(255,255,255,.04); border-radius: 14px; padding: 16px 20px; font-size: 21px; line-height: 1.5; color: var(--night-muted); }
+.vs .doc strong { display: block; color: var(--night-text); font-size: 25px; margin-top: 6px; }
+.vs .doc ul { list-style: none; margin-top: 6px; color: var(--night-text); font-size: 22px; }
+.vs .doc li::before { content: "✕"; color: var(--night-alert); margin-right: 10px; font-size: 18px; }
+.vs .mid { display: flex; align-items: center; justify-content: center; font-family: var(--font-en); font-size: 26px; color: var(--night-sunrise); }
+.s2-foot { position: absolute; left: 0; right: 0; bottom: 0; font-size: 22px; color: var(--night-muted); }
+.s2-foot b { color: var(--night-gold); font-weight: 500; }
+
+/* ===========================================
+   SLIDE 3：問題與使用者
+   =========================================== */
+.s3 .subtitle { color: #ffe0c2; }
+.users { position: absolute; left: 0; right: 0; top: 220px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+.user { background: rgba(23,33,63,.72); border: 1px solid var(--night-border); border-radius: 24px; padding: 30px 26px 28px; min-height: 470px; display: flex; flex-direction: column; backdrop-filter: blur(4px); }
+.user .ico { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,138,91,.16); color: var(--night-sunrise); }
+.user .ico svg { width: 34px; height: 34px; }
+.user h3 { font-size: 32px; margin-top: 18px; font-weight: 700; }
+.user h3 .en { display: block; font-size: 20px; color: var(--night-muted); font-weight: 400; margin-top: 2px; }
+.user .pain { font-size: 23px; line-height: 1.6; margin-top: 16px; color: var(--night-text); flex: 1; }
+.user .gets { font-size: 20px; line-height: 1.5; color: var(--night-gold); border-top: 1px dashed var(--night-border); padding-top: 14px; }
+.user.patient { border-color: rgba(255,138,91,.6); background: linear-gradient(180deg, rgba(255,138,91,.14), rgba(23,33,63,.72) 60%); }
+.insight { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; align-items: center; gap: 24px; font-size: 32px; font-family: var(--font-zh-display); font-weight: 700; color: var(--night-text); }
+.insight .bar { width: 10px; height: 64px; border-radius: 6px; background: linear-gradient(180deg, var(--night-gold), var(--night-sunrise)); }
+.insight .en { font-size: 24px; color: var(--night-muted); font-weight: 400; display: block; margin-top: 4px; }
+
+/* ===========================================
+   SLIDE 4：產品與操作流程
+   =========================================== */
+.s4 .subtitle, .s5 .subtitle, .s6 .subtitle, .s8 .subtitle { color: var(--wl-sunrise-strong); }
+.s4-grid { position: absolute; left: 0; right: 0; top: 200px; bottom: 0; display: grid; grid-template-columns: 760px 1fr; gap: 56px; }
+.circle-wrap { position: relative; width: 760px; height: 660px; } .s4 .tags { display: none; } .member .scope, .member .chip { white-space: nowrap; }
+.orbit { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 2px dashed rgba(242,107,58,.35); transform: translate(-50%, -50%); }
+.orbit.o1 { width: 520px; height: 520px; animation: spin 80s linear infinite; }
+@keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.core { position: absolute; left: 50%; top: 50%; width: 200px; height: 200px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 50% 70%, var(--wl-gold), var(--wl-sunrise) 75%); box-shadow: 0 0 0 18px rgba(247,179,43,.18), 0 0 90px 20px rgba(242,107,58,.35); display: grid; place-items: center; text-align: center; color: #fff; }
+.core b { font-family: var(--font-zh-display); font-size: 44px; display: block; }
+.core small { font-size: 18px; opacity: .92; }
+.member { position: absolute; width: 210px; transform: translate(-50%, -50%); text-align: center; }
+.member .chip { display: inline-block; background: var(--wl-bg-elevated); border: 2px solid var(--wl-border); border-radius: 999px; padding: 10px 24px; font-size: 26px; font-weight: 700; box-shadow: var(--wl-shadow, 0 10px 30px -12px rgba(150,70,20,.25)); }
+.member .chip .en { font-size: 16px; color: var(--wl-text-muted); margin-left: 6px; font-weight: 400; }
+.member .scope { margin-top: 8px; font-size: 18px; color: var(--wl-text-muted); line-height: 1.4; }
+.member.ai .chip { border-color: var(--wl-sky); color: var(--wl-sky); }
+.circle-note { position: absolute; left: 0; right: 0; bottom: -4px; text-align: center; font-size: 21px; color: var(--wl-text-muted); }
+.flow { display: grid; gap: 18px; align-content: start; }
+.step { display: grid; grid-template-columns: 88px 1fr; gap: 22px; align-items: start; background: var(--wl-bg-elevated); border: 1px solid var(--wl-border); border-radius: 24px; padding: 24px 30px; box-shadow: 0 10px 30px -18px rgba(150,70,20,.35); }
+.step .n { width: 88px; height: 88px; border-radius: 22px; display: grid; place-items: center; font-family: var(--font-zh-display); font-weight: 900; font-size: 36px; color: #fff; background: linear-gradient(160deg, var(--wl-gold), var(--wl-sunrise)); }
+.step.rose .n { background: linear-gradient(160deg, #f59ab3, var(--wl-rose)); }
+.step h3 { font-size: 30px; font-weight: 700; }
+.step h3 .en { font-size: 20px; color: var(--wl-text-muted); margin-left: 10px; font-weight: 400; }
+.step p { font-size: 22px; line-height: 1.55; margin-top: 6px; color: #4a3a30; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.tag { font-size: 18px; padding: 4px 14px; border-radius: 999px; background: var(--wl-surface); color: var(--wl-sunrise-strong); border: 1px solid var(--wl-border); }
+
+/* ===========================================
+   SLIDE 5：AI 原則與技術架構
+   =========================================== */
+.s5-grid { position: absolute; left: 0; right: 0; top: 50px; bottom: 0; display: grid; grid-template-columns: 700px 1fr; gap: 56px; }
+.principle { display: flex; flex-direction: column; }
+.principle blockquote { font-family: var(--font-zh-display); font-weight: 900; font-size: 58px; line-height: 1.32; letter-spacing: .02em; margin-top: 18px; }
+.principle blockquote .ai { color: var(--wl-sky); }
+.principle blockquote .human { color: var(--wl-rose); }
+.principle .en.big { font-size: 28px; color: var(--wl-text-muted); margin-top: 16px; }
+.guards { list-style: none; margin-top: 34px; display: grid; gap: 14px; }
+.guards li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; font-size: 23px; line-height: 1.5; }
+.guards li::before { content: ""; width: 26px; height: 26px; margin-top: 4px; border-radius: 8px; background: var(--wl-leaf); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/contain no-repeat; }
+.guards li.red::before { background: var(--wl-alert); }
+.arch { position: relative; background: var(--night); color: var(--night-text); border-radius: 32px; padding: 34px 40px; box-shadow: 0 30px 70px -30px rgba(14,22,48,.7); overflow: hidden; }
+.arch::after { content: ""; position: absolute; left: 0; right: 0; bottom: -200px; height: 380px; background: radial-gradient(closest-side, rgba(255,138,91,.35), transparent); pointer-events: none; }
+.arch h3 { font-size: 26px; font-weight: 700; } .arch h3 .en { font-size: 19px; color: var(--night-muted); margin-left: 10px; font-weight: 400; }
+.arch svg { display: block; width: 100%; height: auto; margin-top: 10px; }
+.arch .boxtxt { font-family: var(--font-zh); }
+.flowline { stroke-dasharray: 8 8; animation: dash 1.2s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -32; } }
+.stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; position: relative; z-index: 1; }
+.stack span { font-size: 18px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--night-border); color: var(--night-muted); }
+.stack span b { color: var(--night-text); font-weight: 500; }
+
+/* ===========================================
+   SLIDE 6：驗證
+   =========================================== */
+.s6-grid { position: absolute; left: 0; right: 0; top: 240px; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto 1fr; gap: 26px; }
+.ev { background: var(--wl-bg-elevated); border: 1px solid var(--wl-border); border-radius: 26px; padding: 28px 28px 26px; box-shadow: 0 10px 30px -18px rgba(150,70,20,.35); display: flex; flex-direction: column; }
+.ev .big { font-family: var(--font-en); font-weight: 600; font-size: 64px; line-height: 1; color: var(--wl-sunrise); font-style: normal; word-break: break-word; }
+.ev .big.zh { font-family: var(--font-zh-display); font-size: 46px; font-weight: 900; }
+.ev h3 { font-size: 26px; font-weight: 700; margin-top: 14px; }
+.ev h3 .en { display: block; font-size: 18px; color: var(--wl-text-muted); font-weight: 400; }
+.ev p { font-size: 20px; line-height: 1.55; color: #4a3a30; margin-top: 10px; }
+.ev.alertc .big { color: var(--wl-alert); }
+.ev.leaf .big { color: var(--wl-leaf); }
+.ta { grid-column: 1 / -1; background: var(--wl-surface); border: 1px solid var(--wl-border); border-radius: 26px; padding: 26px 34px; display: grid; grid-template-columns: 290px 1fr; gap: 30px; }
+.ta h3 { font-size: 28px; font-weight: 700; line-height: 1.35; } .ta h3 .en { display: block; font-size: 19px; color: var(--wl-text-muted); font-weight: 400; margin-top: 6px; }
+.ta-rows { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.ta-row { background: var(--wl-bg-elevated); border-radius: 18px; padding: 16px 20px; font-size: 20px; line-height: 1.5; }
+.ta-row .q { color: var(--wl-text-muted); font-size: 18px; }
+.ta-row .a { margin-top: 6px; font-weight: 500; }
+.ta-row .a::before { content: "→ "; color: var(--wl-sunrise); }
+.feedback { grid-column: 1 / -1; font-size: 22px; color: var(--wl-text-muted); }
+
+/* ===========================================
+   SLIDE 7：邊界與下一步
+   =========================================== */
+.s7 .subtitle { color: var(--night-gold); }
+.s7-grid { position: absolute; left: 0; right: 0; top: 240px; bottom: 0; display: grid; grid-template-columns: 1.25fr 1fr; gap: 44px; }
+.panel { border-radius: 28px; padding: 32px 38px; }
+.panel.limits { background: var(--night-elevated); border: 1px solid var(--night-border); }
+.panel.next { background: linear-gradient(170deg, rgba(255,138,91,.18), rgba(23,33,63,.6)); border: 1px solid rgba(255,138,91,.4); }
+.panel h3 { font-size: 30px; font-weight: 700; } .panel h3 .en { font-size: 20px; color: var(--night-muted); margin-left: 10px; font-weight: 400; }
+.lim { list-style: none; margin-top: 18px; display: grid; gap: 14px; }
+.lim li { display: grid; grid-template-columns: 210px 1fr; gap: 18px; font-size: 22px; line-height: 1.5; padding-bottom: 14px; border-bottom: 1px solid var(--night-border); }
+.lim li:last-child { border-bottom: 0; padding-bottom: 0; }
+.lim li b { color: var(--night-gold); font-weight: 700; }
+.lim li span { color: var(--night-text); }
+.nx { list-style: none; margin-top: 18px; counter-reset: nx; display: grid; gap: 16px; }
+.nx li { counter-increment: nx; display: grid; grid-template-columns: 52px 1fr; gap: 14px; font-size: 23px; line-height: 1.5; }
+.nx li::before { content: counter(nx); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-en); font-size: 22px; background: var(--night-sunrise); color: var(--night); font-weight: 600; }
+.nx li small { display: block; font-size: 19px; color: var(--night-muted); }
+
+/* ===========================================
+   SLIDE 8：團隊分工與網址
+   =========================================== */
+.s8-grid { position: absolute; left: 0; right: 0; top: 230px; bottom: 0; display: grid; grid-template-columns: 1fr 470px; gap: 56px; }
+.team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-content: start; font-size: 24px; }
+.team-card { background: rgba(255,255,255,.82); border: 1px solid var(--wl-border); border-radius: 22px; padding: 22px 26px; box-shadow: 0 10px 30px -18px rgba(150,70,20,.35); }
+.team-card .name { font-family: var(--font-zh-display); font-size: 32px; font-weight: 900; }
+.team-card .role { font-size: 21px; color: var(--wl-sunrise-strong); margin-top: 2px; font-weight: 500; }
+.team-card .work { font-size: 20px; line-height: 1.55; color: #4a3a30; margin-top: 8px; }
+.team-grid .placeholder { grid-column: 1 / -1; border: 3px dashed var(--wl-sunrise); border-radius: 22px; padding: 40px; font-family: var(--font-en); font-size: 40px; color: var(--wl-sunrise-strong); text-align: center; background: rgba(255,255,255,.5); }
+.aidlc { margin-top: 22px; font-size: 21px; color: var(--wl-text-muted); line-height: 1.55; }
+.aidlc b { color: var(--wl-text); font-weight: 500; }
+.qr-card { background: var(--wl-bg); border-radius: 32px; padding: 34px; text-align: center; box-shadow: 0 30px 70px -30px rgba(150,70,20,.6); align-self: start; }
+.qr-card img { width: 320px; height: 320px; image-rendering: pixelated; border-radius: 12px; }
+.qr-card .url { font-family: var(--font-en); font-size: 32px; font-weight: 600; margin-top: 16px; color: var(--wl-text); }
+.qr-card p { font-size: 20px; color: var(--wl-text-muted); margin-top: 8px; line-height: 1.5; }
+.closing { position: absolute; left: 96px; right: 96px; bottom: 64px; display: flex; align-items: baseline; gap: 26px; }
+.closing .line { font-family: var(--font-zh-display); font-weight: 900; font-size: 44px; color: var(--wl-text); }
+.closing .en { font-size: 26px; color: var(--wl-sunrise-strong); }
+
+/* ===========================================
+   DECK UI（舞台外）
+   =========================================== */
+.progress { position: fixed; left: 0; top: 0; height: 4px; background: linear-gradient(90deg, #f7b32b, #f26b3a); z-index: 1001; transition: width .5s var(--ease); }
+.deck-controls { font-family: var(--font-en); color: rgba(255,255,255,.5); font-size: 13px; letter-spacing: .2em; opacity: 0; transition: opacity .3s; }
+body:hover .deck-controls { opacity: 1; }
+@media print { .progress { display: none; } }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- ============ SLIDE 1：封面 ============ -->
+<section class="slide s1 night" data-title="封面">
+  <div class="cover-sky"></div>
+  <div class="cover-dawn"></div>
+  <div class="stars" aria-hidden="true">
+    <span style="left:212px;top:118px"></span><span style="left:430px;top:260px"></span><span style="left:640px;top:90px"></span>
+    <span style="left:812px;top:200px"></span><span style="left:1090px;top:70px"></span><span style="left:1260px;top:240px"></span>
+    <span style="left:1480px;top:120px"></span><span style="left:1700px;top:300px"></span><span style="left:1810px;top:80px"></span>
+    <span style="left:320px;top:420px"></span><span style="left:1580px;top:450px"></span><span style="left:980px;top:150px"></span>
+  </div>
+  <svg class="cover-svg" viewBox="0 0 1920 1080" aria-hidden="true">
+    <defs>
+      <linearGradient id="sunFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7B32B"/><stop offset="1" stop-color="#F26B3A"/></linearGradient>
+      <radialGradient id="sunGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFC857" stop-opacity=".55"/><stop offset="1" stop-color="#F26B3A" stop-opacity="0"/></radialGradient>
+      <clipPath id="aboveHorizon"><rect x="0" y="0" width="1920" height="760"/></clipPath>
+    </defs>
+    <g clip-path="url(#aboveHorizon)">
+      <circle class="sun-glow" cx="960" cy="760" r="620" fill="url(#sunGlow)"/>
+      <g class="sun"><circle cx="960" cy="760" r="230" fill="url(#sunFill)"/></g>
+    </g>
+    <!-- 心跳線最後拉平，成為地平線 -->
+    <path class="pulse" d="M0 760 H700 L760 690 L830 815 L900 520 L960 760 H1920" fill="none" stroke="#FF8A5B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="chrome"><span class="brand" style="color:#f5ede6"></span><span class="page">01 / 08</span></div>
+  <div class="cover-text">
+    <h1 class="reveal d2">想活下去的每一天，<br>都有人記得。</h1>
+    <span class="en reveal d4">Every day you want to live, someone remembers.</span>
+  </div>
+  <div class="cover-foot">
+    <div class="wordmark reveal d10">Wanna<b>Live</b></div>
+    <p class="reveal d11">口袋裡的 AI 個案管理師，加上一圈真人<span class="en">An AI case manager in your pocket, and the people around you</span></p>
+    <div class="url reveal d12">wannalive.yijiun.com</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 2：小盧的一年 ============ -->
+<section class="slide s2 night" data-title="小盧的一年">
+  <div class="chrome"><span class="brand"></span><span class="page">02 / 08</span></div>
+  <div class="content">
+    <h2 class="reveal">小盧的一年：三次住院、兩次過敏</h2>
+    <p class="subtitle en reveal d1">One year, three hospital stays, and the same reaction twice.</p>
+    <span class="consent reveal d2">小盧是我們的組員｜本人同意，資料已去識別化</span>
+
+    <div class="timeline">
+      <div class="axis"></div>
+      <div class="tnode down reveal d2" style="left:0px"><i class="dot"></i><div class="lbl"><span class="dt">2025.08.27</span>確診 Ph+ ALL<br>第一次住院</div></div>
+      <div class="tnode up hot reveal d3" style="left:180px"><i class="dot"></i><div class="lbl"><span class="dt">2025.10.05</span>打長效白血球生長激素隔天：全身蕁麻疹、水便</div></div>
+      <div class="tnode down reveal d4" style="left:360px"><i class="dot"></i><div class="lbl"><span class="dt">2025.11.25</span>第二次住院</div></div>
+      <div class="tnode up hot reveal d5" style="left:540px"><i class="dot"></i><div class="lbl"><span class="dt">2025.12.05</span>同一種針，隔天又一次</div></div>
+      <div class="tnode down alert reveal d6" style="left:720px"><i class="dot"></i><div class="lbl"><span class="dt">2026.01.11</span>出院，處方過敏欄：<br>「無；不清楚」</div></div>
+      <div class="tnode up reveal d7" style="left:900px"><i class="dot"></i><div class="lbl"><span class="dt">2026.02.06</span>第三次住院，<br>準備移植</div></div>
+      <div class="tnode down reveal d8" style="left:1080px"><i class="dot"></i><div class="lbl"><span class="dt">2026.03.11｜D0</span>全合幹細胞移植，白血球最低到 <span class="num">20</span></div></div>
+      <div class="tnode up sun reveal d9" style="left:1260px"><i class="dot"></i><div class="lbl"><span class="dt">D+12</span>白血球回到 <span class="num">5,100</span></div></div>
+      <div class="tnode down reveal d10" style="left:1440px"><i class="dot"></i><div class="lbl"><span class="dt">2026.03.31</span>出院帶 <span class="num">8</span> 種藥<br>Cyclosporine 每 <span class="num">12</span> 小時</div></div>
+      <div class="tnode up sun reveal d11" style="left:1620px"><i class="dot"></i><div class="lbl" style="left:-150px"><span class="dt">現在 Now</span>每天一顆標靶藥，<br>一顆 <span class="num">NT$2,009</span>，全額自費</div></div>
+    </div>
+
+    <div class="s2-cards">
+      <div class="sketch reveal d6">
+        <span class="tape"></span>
+        <h3>小盧自己畫的時序圖<span class="en">Drawn by hand</span></h3>
+        <div class="rows">
+          <div class="row"><span>10/04 打長效生長激素</span><span class="arrow">→</span><span class="rash">10/05 頸到大腿蕁麻疹、水便 5 次</span></div>
+          <div class="row"><span>12/04 打同一種針</span><span class="arrow">→</span><span class="rash">12/05 臉、頸、大腿蕁麻疹、水便</span></div>
+        </div>
+        <div class="verdict"><span>兩次都在打針隔天。可是兩個月後的處方</span><span class="stamp">過敏欄：無；不清楚</span></div>
+      </div>
+      <div class="contra reveal d8">
+        <h3>同一次出院，兩份說法<span class="en">Two papers, two answers</span></h3>
+        <div class="vs">
+          <div class="doc">出院叮囑單<strong>「飲食無特殊限制」</strong></div>
+          <div class="mid">vs</div>
+          <div class="doc">藥物衛教單
+            <ul><li>葡萄柚、柚子</li><li>生食、沒煮熟的肉和蛋</li><li>酒精與菸</li><li>中草藥、保健食品</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="s2-foot reveal d12">資訊其實都有，散在紙本、手機相簿和小盧的記憶裡。<b>把規律找出來的，是小盧自己。</b></p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 3：問題與使用者 ============ -->
+<section class="slide s3 dawn" data-title="問題與使用者">
+  <div class="chrome"><span class="brand"></span><span class="page">03 / 08</span></div>
+  <div class="content">
+    <h2 class="reveal">每個人都想幫忙，手上卻只有一塊拼圖</h2>
+    <p class="subtitle en reveal d1">Everyone in the circle holds one piece. Nobody holds the whole picture.</p>
+    <div class="users">
+      <article class="user patient reveal d2">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+        <h3>病人<span class="en">Patient</span></h3>
+        <p class="pain">出院帶回 8 種藥，Cyclosporine 每 12 小時一顆。漏吃了能不能補？身體出狀況，還得自己記下時間。</p>
+        <p class="gets">用藥提醒、漏吃小幫手、症狀日誌</p>
+      </article>
+      <article class="user reveal d3">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
+        <h3>家屬<span class="en">Family</span></h3>
+        <p class="pain">想幫忙，卻不知道今天該做什麼。病人住院時，也不確定能帶什麼吃的。</p>
+        <p class="gets">今日待辦、住院營養計畫與提醒</p>
+      </article>
+      <article class="user reveal d4">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></div>
+        <h3>個案管理師<span class="en">Case manager</span></h3>
+        <p class="pain">要掌握病人近況，常常只能靠電話和紙本拼湊，追問的事很容易漏掉。</p>
+        <p class="gets">輔助模式：AI 整理近況、草擬建議，真人確認才送出</p>
+      </article>
+      <article class="user reveal d5">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg></div>
+        <h3>醫師<span class="en">Doctor</span></h3>
+        <p class="pain">門診時間短，很難從零散的描述裡，看出「打針隔天就過敏」這種規律。</p>
+        <p class="gets">一頁過敏摘要與病程時間軸</p>
+      </article>
+      <article class="user reveal d6">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M9 10h6"/></svg></div>
+        <h3>照顧者與朋友<span class="en">Caregivers &amp; friends</span></h3>
+        <p class="pain">想替病人打氣，又怕打擾，不知道什麼時候開口最好。</p>
+        <p class="gets">留言牆：在指定的日子或時刻送到病人眼前</p>
+      </article>
+    </div>
+    <div class="insight reveal d8"><span class="bar"></span><div>我們的使用者是一位病人，和圍在病人身邊的一整圈人。<span class="en">Our user is one patient and the whole circle of people around them.</span></div></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 4：產品與操作流程 ============ -->
+<section class="slide s4 morning" data-title="核心功能與操作流程">
+  <div class="chrome"><span class="brand"></span><span class="page">04 / 08</span></div>
+  <div class="content">
+    <h2 class="reveal">口袋裡的 AI 個案管理師，加上一圈真人</h2>
+    <p class="subtitle en reveal d1">A pocket case manager, wrapped in a circle of real people.</p>
+    <div class="s4-grid">
+      <div class="circle-wrap reveal d2">
+        <div class="orbit o1"></div>
+        <div class="core"><div><b>小盧</b><small>病人決定誰看什麼</small></div></div>
+        <div class="member" style="left:380px;top:36px"><span class="chip">家屬<span class="en">Family</span></span><div class="scope">用藥、營養、過敏、心情、費用</div></div>
+        <div class="member" style="left:650px;top:190px"><span class="chip">個管師<span class="en">Case mgr</span></span><div class="scope">近況、檢驗、用藥、營養</div></div>
+        <div class="member" style="left:630px;top:470px"><span class="chip">醫師<span class="en">Doctor</span></span><div class="scope">時間軸、用藥、檢驗、過敏</div></div>
+        <div class="member" style="left:130px;top:470px"><span class="chip">照顧者<span class="en">Caregiver</span></span><div class="scope">用藥、營養、過敏</div></div>
+        <div class="member" style="left:110px;top:190px"><span class="chip">朋友<span class="en">Friends</span></span><div class="scope">只看心情與留言牆</div></div>
+        <div class="member ai" style="left:380px;top:620px"><span class="chip">WannaLive 個管師（AI）</span></div>
+      </div>
+      <div class="flow">
+        <div class="step reveal d3"><span class="n">記</span><div><h3>記下來<span class="en">Capture</span></h3><p>用藥打卡、症狀與過敏日誌（可附照片）、這餐吃了幾成。</p><div class="tags"><span class="tag">用藥打卡</span><span class="tag">症狀日誌</span><span class="tag">餐點紀錄</span></div></div></div>
+        <div class="step reveal d4"><span class="n">提</span><div><h3>提醒你<span class="en">Remind</span></h3><p>按時吃藥；漏吃時照衛教單的規則一步步引導；住院期間的營養計畫與餐點提醒。</p><div class="tags"><span class="tag">漏吃小幫手</span><span class="tag">住院營養模式</span></div></div></div>
+        <div class="step reveal d5"><span class="n">理</span><div><h3>整理好<span class="en">Make sense</span></h3><p>病程時間軸、找出過敏規律，產生給醫師的一頁摘要；治療費用估算。</p><div class="tags"><span class="tag">時間軸</span><span class="tag">一頁醫師摘要</span><span class="tag">費用估算</span></div></div></div>
+        <div class="step rose reveal d6"><span class="n">送</span><div><h3>送到人手上<span class="en">Deliver</span></h3><p>留言牆在對的日子，把家人朋友的話送到病人眼前；個管師輔助模式先起草，真人確認才送出。</p><div class="tags"><span class="tag">留言牆</span><span class="tag">個管師輔助模式</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 5：AI 原則與技術架構 ============ -->
+<section class="slide s5 morning" data-title="AI 應用與技術架構">
+  <div class="chrome"><span class="brand"></span><span class="page">05 / 08</span></div>
+  <div class="content">
+    <div class="s5-grid">
+      <div class="principle">
+        <span class="kicker reveal" style="color:var(--wl-sunrise-strong)">Our AI principle</span>
+        <blockquote class="reveal d1"><span class="ai">AI 負責記得、<br>提醒、翻譯；</span><br><span class="human">情感永遠<br>來自真人。</span></blockquote>
+        <p class="en big reveal d2">AI remembers, reminds and translates. The feelings come from people.</p>
+        <ul class="guards">
+          <li class="reveal d3">不診斷、不改劑量；每則回覆標示「AI 產生，不取代醫療判斷」</li>
+          <li class="red reveal d4">遇到紅旗症狀（發燒、喘、出血、癲癇），第一句就請你就醫或聯絡病房</li>
+          <li class="reveal d5">個管師輔助模式只起草，由真人個管師確認後才送出</li>
+          <li class="reveal d6">AI 可以提醒家人聯絡病人，但不代替家人寫話</li>
+        </ul>
+      </div>
+      <div class="arch reveal d3">
+        <h3>一個 Worker 撐起整個產品<span class="en">One Cloudflare Worker, end to end</span></h3>
+        <svg viewBox="0 0 1000 560" aria-label="WannaLive 架構圖">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#FF8A5B"/></marker>
+          </defs>
+          <style>
+            .bx { fill: #1d2950; stroke: #2a3763; stroke-width: 2; }
+            .bx.hot { stroke: #FF8A5B; }
+            .bx.gold { stroke: #FFC857; }
+            .t1 { font: 700 26px "Noto Sans TC","PingFang TC",sans-serif; fill: #f5ede6; }
+            .t2 { font: 400 19px "Noto Sans TC","PingFang TC",sans-serif; fill: #a9b0c8; }
+            .ln { stroke: #FF8A5B; stroke-width: 2.5; fill: none; }
+          </style>
+          <!-- 使用者端 -->
+          <rect class="bx" x="20" y="20" width="960" height="96" rx="18"/>
+          <text class="t1" x="44" y="60">瀏覽器／手機</text>
+          <text class="t2" x="44" y="92">Astro 產品網站 + React App ・ 中英切換 ・ 淺色早晨／深色黎明前</text>
+          <!-- Worker -->
+          <rect class="bx hot" x="20" y="176" width="960" height="120" rx="18"/>
+          <text class="t1" x="44" y="218">Cloudflare Worker「wannalive」</text>
+          <text class="t2" x="44" y="252">Hono /api ・ 依角色權限（scopes）過濾資料 ・ 紅旗症狀清單</text>
+          <text class="t2" x="44" y="280">同一個 Worker 也提供網站、App 與 /docs 靜態檔</text>
+          <!-- 下層三個 -->
+          <rect class="bx" x="20" y="360" width="290" height="120" rx="18"/>
+          <text class="t1" x="44" y="404">D1</text><text class="t2" x="44" y="438">照護圈、用藥、症狀、</text><text class="t2" x="44" y="464">餐點、留言牆</text>
+          <rect class="bx" x="355" y="360" width="290" height="120" rx="18"/>
+          <text class="t1" x="379" y="404">R2</text><text class="t2" x="379" y="438">症狀照片</text>
+          <rect class="bx gold" x="690" y="360" width="290" height="120" rx="18"/>
+          <text class="t1" x="714" y="404">Workers AI</text><text class="t2" x="714" y="438">預設免費模型</text><text class="t2" x="714" y="464">BYOK：自備金鑰可換模型</text>
+          <path class="ln flowline" d="M500 116 V176" marker-end="url(#ah)"/>
+          <path class="ln flowline" d="M165 296 V360" marker-end="url(#ah)"/>
+          <path class="ln flowline" d="M500 296 V360" marker-end="url(#ah)"/>
+          <path class="ln flowline" d="M835 296 V360" marker-end="url(#ah)"/>
+          <text class="t2" x="20" y="530">BYOK 金鑰只用在當次請求，不寫進資料庫，也不進日誌。</text>
+        </svg>
+        <div class="stack">
+          <span><b>TypeScript</b> monorepo</span><span><b>packages/care</b> 照護領域與種子</span><span><b>packages/finance</b> 費用模型</span><span><b>GitHub Actions</b> CI/CD</span><span><b>Conventional Commits</b> 並行分支開發</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 6：驗證 ============ -->
+<section class="slide s6 morning" data-title="測試結果與使用者回饋">
+  <div class="chrome"><span class="brand"></span><span class="page">06 / 08</span></div>
+  <div class="content">
+    <h2 class="reveal">我們怎麼確認它是對的</h2>
+    <p class="subtitle en reveal d1">Evidence you can rerun, not just a demo that looks right.</p>
+    <div class="s6-grid">
+      <div class="ev reveal d2"><span class="big num">121</span><h3>個自動化測試通過<span class="en">automated tests passing</span></h3><p>費用模型 33、後端 API 28、文件名詞提示 13、前端 47，全部通過；push 到 main 後由 GitHub Actions 自動檢查並部署。每個 PR 都要通過 CI 的 typecheck、test、build 才能合併。</p></div>
+      <div class="ev leaf reveal d3"><span class="big zh">對帳</span><h3>費用模型交叉驗證<span class="en">Cross-checked against R</span></h3><p>TypeScript 費用模型逐項對照舊版 R 模型輸出與手算案例：12 個情境的期初需備金額、P90／P95／ES95 準備金全部相符</p></div>
+      <div class="ev reveal d4"><span class="big zh">小盧</span><h3>去識別化真實病程<span class="en">De-identified, with consent</span></h3><p>示範只用化名小盧。姓名、病歷號、生日、醫師姓名、電話、QR code 全部移除，原件不進 repo。</p></div>
+      <div class="ev alertc reveal d5"><span class="big zh">紅旗</span><h3>危險症狀優先<span class="en">Red flags come first</span></h3><p>發燒、呼吸急促、癲癇、出血不止等症狀寫成固定清單。只要對到，回覆第一句就是請使用者就醫或聯絡病房。</p></div>
+      <div class="ta reveal d6">
+        <h3>助教給的建議，<br>我們怎麼回應<span class="en">Mentor feedback → what we built</span></h3>
+        <div class="ta-rows">
+          <div class="ta-row"><div class="q">住院時的營養規劃與提醒</div><div class="a">住院營養模式：依禁忌與階段排一日菜單，到點提醒</div></div>
+          <div class="ta-row"><div class="q">做成個人的個案管理師</div><div class="a">WannaLive 個管師 + 真人個管師的輔助模式</div></div>
+          <div class="ta-row"><div class="q">模型取代不了的情感</div><div class="a">留言牆：AI 只負責在對的時刻送出真人寫的話</div></div>
+          <div class="ta-row"><div class="q">當個 UX 大師</div><div class="a">一個畫面只做一件事；字級、深色模式、中英切換</div></div>
+        </div>
+      </div>
+      <p class="feedback reveal d7"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 7：邊界與下一步 ============ -->
+<section class="slide s7 night" data-title="目前限制與下一步">
+  <div class="chrome"><span class="brand"></span><span class="page">07 / 08</span></div>
+  <div class="content">
+    <h2 class="reveal">展示作品，也說清楚它的邊界</h2>
+    <p class="subtitle en reveal d1">What WannaLive is not, and what comes next.</p>
+    <div class="s7-grid">
+      <div class="panel limits reveal d2">
+        <h3>目前限制<span class="en">Current limits</span></h3>
+        <ul class="lim">
+          <li><b>不是醫療器材</b><span>不診斷、不改劑量。給醫師的摘要是整理，不是判讀。</span></li>
+          <li><b>AI 會出錯</b><span>免費模型可能答錯。紅旗症狀另有固定清單把關，每則回覆都標示 AI 產生。</span></li>
+          <li><b>營養是規則式</b><span>菜單依衛教單的禁忌與原則組合，還沒有營養師審閱。</span></li>
+          <li><b>只有一份示範資料</b><span>目前只用小盧一人的病程，還沒有在其他病人身上試過。</span></li>
+          <li><b>費用只有一份收據</b><span>標靶藥每顆 NT$2,009 來自小盧的自費清單（21 顆 42,189 元）。其他人的藥與給付條件可能不同。</span></li>
+          <li><b>示範環境</b><span>示範登入每次都重設成同一份種子資料。請不要在示範帳號輸入真實個資。</span></li>
+        </ul>
+      </div>
+      <div class="panel next reveal d4">
+        <h3>下一步<span class="en">Next</span></h3>
+        <ol class="nx">
+          <li><div>請真人個管師試用輔助模式<small>看草稿能不能真的省下追問時間</small></div></li>
+          <li><div>讓病人與家屬做可用性測試<small>從小盧以外的照護圈收集回饋</small></div></li>
+          <li><div>請營養師審閱住院營養規則</div></li>
+          <li><div>補上藥價收據或健保藥價，再更新費用估算</div></li>
+          <li><div>讓使用者匯出、刪除自己的資料</div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 8：團隊分工與網址 ============ -->
+<section class="slide s8 sunrise" data-title="團隊成員與分工">
+  <div class="chrome"><span class="brand"></span><span class="page">08 / 08</span></div>
+  <div class="content">
+    <h2 class="reveal">團隊與分工</h2>
+    <p class="subtitle en reveal d1">Who built what.</p>
+    <div class="s8-grid">
+      <div>
+        <div class="team-grid reveal d2"><div class="team-card"><div class="name">盧立辰（北大）</div><div class="role">病友經驗與精算模型</div><div class="work">提供病友經驗與去識別化病歷資料、建立原版 R／Excel 精算模型、驗證需求與照護流程</div></div><div class="team-card"><div class="name">秦翊竣 yijiun（臺科）</div><div class="role">產品、設計與技術</div><div class="work">產品定位與品牌設計、系統架構與 Cloudflare 部署、AI 協作開發與整合</div></div></div>
+        <p class="aidlc reveal d4">需求訪談、跨模組契約 <b>CONTRACT.md</b> 與每一次提交都留在 repo，可以逐條追溯。</p>
+      </div>
+      <div class="qr-card reveal d3">
+        <img src="qr-wannalive.png" alt="https://wannalive.yijiun.com 的 QR code">
+        <div class="url">wannalive.yijiun.com</div>
+        <p>掃描後點「示範登入」，<br>就能用小盧的照護圈試用。</p>
+      </div>
+    </div>
+  </div>
+  <div class="closing reveal d6"><span class="line">想活下去的每一天，都有人記得。</span><span class="en">Thank you, Lu, for trusting us with this year.</span></div>
+</section>
+
+</main>
+</div>
+<div class="deck-controls" id="deckControls">← → 換頁</div>
+
+<script>
+/* ===========================================
+   品牌 Logo：注入每一頁左上角（與 packages/brand/logo-mark.svg 相同的圖形）
+   =========================================== */
+const LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD66E"/><stop offset="1" stop-color="#F59E2A"/></linearGradient><clipPath id="lc"><rect width="64" height="44"/></clipPath></defs><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15" fill="#0E1630" stroke="#2E3B6B" stroke-width="1.5"/><circle cx="36" cy="38" r="15" fill="url(#lg)" clip-path="url(#lc)"/><path d="M6 44H14L18 37L22 50L26 30L30 44H58" fill="none" stroke="#0E1630" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 44H14L18 37L22 50L26 30L30 44H58" fill="none" stroke="#FFF8F1" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+document.querySelectorAll('.chrome .brand').forEach((el, i) => {
+  el.innerHTML = LOGO + '<span>Wanna<b>Live</b></span>';
+  if (i === 0) el.style.visibility = 'hidden'; // 封面已有大字標，左上不重複
+});
+
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   =========================================== */
+class SlidePresentation {
+  constructor() {
+    this.slides = [...document.querySelectorAll('.slide')];
+    this.stage = document.getElementById('deckStage');
+    this.progress = document.getElementById('progress');
+    this.current = 0;
+    this.lock = false;
+    this.setupScale();
+    this.setupKeys();
+    this.setupTouch();
+    this.setupWheel();
+    const fromHash = parseInt(location.hash.replace('#', ''), 10);
+    this.show(Number.isFinite(fromHash) ? fromHash - 1 : 0);
+  }
+  setupScale() {
+    const scale = () => {
+      const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+      const x = (innerWidth - 1920 * f) / 2, y = (innerHeight - 1080 * f) / 2;
+      this.stage.style.transform = `translate(${x}px, ${y}px) scale(${f})`;
+    };
+    scale(); addEventListener('resize', scale);
+  }
+  setupKeys() {
+    addEventListener('keydown', e => {
+      if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); this.go(1); }
+      if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); this.go(-1); }
+      if (e.key === 'Home') this.show(0);
+      if (e.key === 'End') this.show(this.slides.length - 1);
+      if (e.key === 'f') document.documentElement.requestFullscreen?.();
+    });
+  }
+  setupTouch() {
+    let sx = null;
+    addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    addEventListener('touchend', e => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 50) this.go(dx < 0 ? 1 : -1);
+      sx = null;
+    });
+  }
+  setupWheel() {
+    addEventListener('wheel', e => {
+      if (this.lock || Math.abs(e.deltaY) < 30) return;
+      this.lock = true; this.go(e.deltaY > 0 ? 1 : -1);
+      setTimeout(() => { this.lock = false; }, 900);
+    }, { passive: true });
+  }
+  go(d) { this.show(this.current + d); }
+  show(i) {
+    this.current = Math.max(0, Math.min(i, this.slides.length - 1));
+    this.slides.forEach((s, k) => {
+      const on = k === this.current;
+      s.classList.toggle('active', on);
+      // 先移除再加回 visible，讓每次進場都重播動畫
+      if (!on) s.classList.remove('visible');
+    });
+    const cur = this.slides[this.current];
+    requestAnimationFrame(() => requestAnimationFrame(() => cur.classList.add('visible')));
+    this.progress.style.width = ((this.current + 1) / this.slides.length * 100) + '%';
+    history.replaceState(null, '', '#' + (this.current + 1));
+  }
+}
+window.deck = new SlidePresentation();
+</script>
+</body>
+</html>

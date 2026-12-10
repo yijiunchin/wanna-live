@@ -116,7 +116,7 @@ describe('docs/glossary.json', () => {
 
   it('covers the required terms', () => {
     const surfaces = new Set(real.flatMap((e) => [e.term_zh, e.term_en, ...e.aliases]));
-    for (const t of ['個案管理師', '照護圈', 'Ph+ ALL', '急性淋巴性白血病', '標靶藥', 'TKI', '化療', '誘導化療', '鞏固化療', '造血幹細胞移植', '半相合移植', '植入', '白血球', '嗜中性白血球', '血紅素', '血小板', '白血球生長激素', 'G-CSF', '蕁麻疹', '抗排斥藥', '低菌飲食', '部分負擔', '期初需備金額', '保留餘額', '去識別化', 'Workers AI', 'BYOK', 'SSE', 'D1', 'R2']) {
+    for (const t of ['個案管理師', '照護圈', 'Ph+ ALL', '急性淋巴性白血病', '標靶藥', 'TKI', '化療', '誘導化療', '鞏固化療', '造血幹細胞移植', '全合移植', '植入', '白血球', '嗜中性白血球', '血紅素', '血小板', '白血球生長激素', 'G-CSF', '蕁麻疹', '抗排斥藥', '低菌飲食', '部分負擔', '期初需備金額', '保留餘額', '去識別化', 'Workers AI', 'BYOK', 'SSE', 'D1', 'R2']) {
       expect(surfaces.has(t), t).toBe(true);
     }
   });
