@@ -419,3 +419,4 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* 中文標題只在標點或預留斷點換行 */
 :lang(zh-TW) :is(h1, h2, h3) { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+.wl-icon-btn[aria-current="page"] { color: var(--wl-sunrise-strong); border-color: var(--wl-sunrise); }

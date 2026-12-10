@@ -104,7 +104,7 @@ const NAV: NavItem[] = [
   { path: '/circle', key: 'nav_circle', icon: Users },
   { path: '/more', key: 'nav_more', icon: Grid2x2 },
 ];
-const MORE_PATHS = ['/more', '/labs', '/allergy', '/finance', '/wall', '/settings'];
+const MORE_PATHS = ['/more', '/labs', '/allergy', '/finance', '/wall'];
 
 function Shell() {
   const { t } = useI18n();
@@ -128,7 +128,7 @@ function Shell() {
         <ul>
           {nav.map((n) => <NavLink key={n.path} item={n} active={activeFor(n.path)} variant="rail" />)}
         </ul>
-        <div className="wl-rail-foot"><HeaderControls /></div>
+        <div className="wl-rail-foot"><HeaderControls showSettings /></div>
       </nav>
 
       <div className="wl-main-col">
@@ -136,7 +136,7 @@ function Shell() {
           <a className="wl-top-brand" href={href('/today')} aria-label="WannaLive">
             <Logo size={30} /><span>WannaLive</span>
           </a>
-          <HeaderControls />
+          <HeaderControls showSettings />
         </header>
         {offline && isDemo() && (
           <div className="wl-offline" role="status"><CloudOff size={16} aria-hidden="true" />{t('offlineBanner')}</div>

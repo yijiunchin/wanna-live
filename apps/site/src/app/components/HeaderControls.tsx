@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Languages, Monitor, Moon, Sun } from 'lucide-react';
+import { Languages, Monitor, Moon, Settings, Sun } from 'lucide-react';
+import { href, useHashPath } from '../lib/router';
 import { useI18n } from '../i18n';
 import { applyTheme, initialTheme, type ThemePref } from '../lib/prefs';
 
@@ -18,7 +19,8 @@ export function useThemePref(): ThemePref {
   return theme;
 }
 
-export default function HeaderControls() {
+export default function HeaderControls({ showSettings = false }: { showSettings?: boolean }) {
+  const path = useHashPath();
   const { t, lang, setLang } = useI18n();
   const theme = useThemePref();
   const next: Record<ThemePref, ThemePref> = { system: 'light', light: 'dark', dark: 'system' };
@@ -32,6 +34,12 @@ export default function HeaderControls() {
       <button className="wl-icon-btn" title={themeName} aria-label={`${t('themeLabel')}: ${themeName}`} onClick={() => setThemeEverywhere(next[theme])}>
         <ThemeIcon size={18} aria-hidden="true" />
       </button>
+      {showSettings && (
+        <a className="wl-icon-btn" href={href('/settings')} title={t('nav_settings')} aria-label={t('nav_settings')}
+          aria-current={path.startsWith('/settings') ? 'page' : undefined}>
+          <Settings size={18} aria-hidden="true" />
+        </a>
+      )}
     </div>
   );
 }

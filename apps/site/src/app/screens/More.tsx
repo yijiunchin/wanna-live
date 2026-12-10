@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react';
-import { ChevronRight, FlaskConical, Lock, MessageCircleHeart, Settings, ShieldAlert, Wallet, type LucideIcon } from 'lucide-react';
+import { ChevronRight, FlaskConical, Lock, MessageCircleHeart, ShieldAlert, Wallet, type LucideIcon } from 'lucide-react';
 import type { Scope } from '@wannalive/care';
 import { useI18n, type DictKey } from '../i18n';
 import { href } from '../lib/router';
@@ -11,7 +11,6 @@ const ITEMS: { path: string; key: DictKey; desc: DictKey; icon: LucideIcon; tone
   { path: '/allergy', key: 'nav_allergy', desc: 'more_allergy', icon: ShieldAlert, tone: 'var(--wl-alert)', scope: 'allergy' },
   { path: '/finance', key: 'nav_finance', desc: 'more_finance', icon: Wallet, tone: 'var(--wl-gold)', scope: 'finance' },
   { path: '/wall', key: 'nav_wall', desc: 'more_wall', icon: MessageCircleHeart, tone: 'var(--wl-rose)', scope: 'wall' },
-  { path: '/settings', key: 'nav_settings', desc: 'more_settings', icon: Settings, tone: 'var(--wl-leaf)' },
 ];
 
 export default function More() {
