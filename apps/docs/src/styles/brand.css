@@ -160,6 +160,7 @@ h1#_top {
   outline-offset: 2px;
 }
 .wl-term__tip {
+  display: none;
   position: absolute;
   z-index: 20;
   inset-inline-start: 0;
@@ -190,6 +191,7 @@ h1#_top {
 }
 .wl-term:hover .wl-term__tip,
 .wl-term:focus .wl-term__tip {
+  display: block;
   visibility: visible;
   opacity: 1;
   transform: none;
@@ -197,6 +199,7 @@ h1#_top {
   pointer-events: auto;
 }
 .wl-term.wl-term--dismissed .wl-term__tip {
+  display: none;
   visibility: hidden;
   opacity: 0;
 }
@@ -206,3 +209,16 @@ h1#_top {
     display: none;
   }
 }
+
+/* RWD：小螢幕的名詞提示改成貼齊畫面底部的卡片，不會超出視窗 */
+@media (max-width: 40rem) {
+  .wl-term__tip {
+    position: fixed;
+    inset: auto 1rem 1rem 1rem;
+    top: auto;
+    width: auto;
+    max-width: none;
+  }
+}
+/* 首頁光暈不撐開水平捲動 */
+html, body { overflow-x: clip; }
