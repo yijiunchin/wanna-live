@@ -66,7 +66,7 @@ export default function LongTermChart({ lang }: { lang: 'zh-TW' | 'en' }) {
       <SectionTitle icon={<CalendarRange size={18} />} hint={t.hint}>
         {t.title}
       </SectionTitle>
-      <div className={s.stats}>
+      <div className={`${s.stats} ${s.ltStats}`}>
         <div className={s.stat}>
           <span className={`${s.statNum} ${s.alert}`}>{first.wbc.toLocaleString()}</span>
           <span className={s.statLabel}>{t.dx}</span>
@@ -94,7 +94,7 @@ export default function LongTermChart({ lang }: { lang: 'zh-TW' | 'en' }) {
             {STAYS.map((x) => (
               <ReferenceArea key={x.from} yAxisId="log" x1={ts(x.from)} x2={ts(x.to)} fill={c['--wl-text-muted']} fillOpacity={0.1} />
             ))}
-            <ReferenceLine yAxisId="log" x={D0} stroke={c['--wl-gold']} strokeWidth={2} label={{ value: t.d0, position: 'insideTopRight', fill: c['--wl-text-muted'], fontSize: 11 }} />
+            <ReferenceLine yAxisId="log" x={D0} stroke={c['--wl-gold']} strokeWidth={2} label={{ value: t.d0, position: 'insideTopLeft', fill: c['--wl-text-muted'], fontSize: 11 }} />
             {FIRST_CLEAR && (
               <ReferenceLine yAxisId="log" x={ts(FIRST_CLEAR.date)} stroke={c['--wl-leaf']} strokeDasharray="4 4" />
             )}
