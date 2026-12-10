@@ -117,3 +117,60 @@
 .avoidIcon { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: var(--wl-alert); background: color-mix(in srgb, var(--wl-alert) 12%, transparent); }
 
 .principles { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+
+/* 可編輯菜單 */
+.resetAll { margin: -4px 0 10px; font-size: 0.84rem; min-height: 36px; }
+.tagCustom { background: color-mix(in srgb, var(--wl-leaf) 16%, transparent); color: var(--wl-leaf); }
+.editBtn {
+  appearance: none; font: inherit; font-size: 0.8rem; font-weight: 700;
+  margin-left: auto;
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 36px; padding: 4px 10px;
+  border-radius: 999px; border: 1px solid var(--wl-border);
+  background: var(--wl-bg-elevated); color: var(--wl-text); cursor: pointer;
+}
+.dishes { list-style: none; margin: 8px 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.dish {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.95rem; padding: 4px 10px; border-radius: 999px;
+  background: var(--wl-bg-elevated); border: 1px solid var(--wl-border);
+}
+.dishBad { border-color: var(--wl-alert); color: var(--wl-alert); background: color-mix(in srgb, var(--wl-alert) 8%, var(--wl-bg-elevated)); }
+.dishX {
+  appearance: none; border: 0; background: transparent; color: inherit; cursor: pointer;
+  width: 24px; height: 24px; margin-right: -6px; border-radius: 50%;
+  display: grid; place-items: center;
+}
+.warnLine { display: flex; align-items: center; gap: 4px; margin: -4px 0 10px; font-size: 0.84rem; color: var(--wl-alert); font-weight: 700; }
+.editor { display: grid; gap: 12px; margin: 8px 0 12px; }
+.editorMain { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.addForm { display: flex; gap: 8px; }
+.addForm input { min-width: 0; flex: 1; }
+.addForm button { flex: none; }
+.warnBox {
+  padding: 10px 12px; border-radius: 12px;
+  border: 1px solid var(--wl-alert);
+  background: color-mix(in srgb, var(--wl-alert) 8%, var(--wl-bg));
+  color: var(--wl-text); font-size: 0.88rem;
+}
+.warnBox strong { display: flex; align-items: center; gap: 4px; color: var(--wl-alert); }
+.warnBox p { margin: 4px 0 0; }
+.suggest {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 10px 12px; border-radius: 12px;
+  background: color-mix(in srgb, var(--wl-leaf) 8%, var(--wl-bg-elevated));
+  border: 1px dashed color-mix(in srgb, var(--wl-leaf) 50%, var(--wl-border));
+}
+.suggestTitle { display: flex; align-items: center; gap: 4px; color: var(--wl-leaf); font-size: 0.9rem; }
+.recs { display: flex; flex-wrap: wrap; gap: 6px; }
+.rec {
+  appearance: none; font: inherit; font-size: 0.85rem;
+  display: inline-flex; align-items: center; gap: 3px;
+  min-height: 36px; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--wl-border); background: var(--wl-bg); color: var(--wl-text); cursor: pointer;
+}
+.editorActions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (min-width: 640px) {
+  .editor { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+  .editorActions { grid-column: 1 / -1; }
+}

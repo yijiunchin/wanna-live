@@ -7,6 +7,7 @@ import { applyFont, initialFont, type FontPref, type ThemePref } from '../lib/pr
 import { useSession } from '../lib/session';
 import { Card, Page, PageHeader, RoleAvatar, Segmented, Switch, rise } from '../components/ui';
 import AiProviderSettings from '../components/AiProvider';
+import { StageSettingsCard } from '../components/StageSetup';
 import { setThemeEverywhere, useThemePref } from '../components/HeaderControls';
 
 const DEFAULTS: Required<Pick<Preferences, 'diet' | 'wakeTime' | 'sleepTime' | 'aiTone' | 'notifications'>> = {
@@ -78,6 +79,8 @@ export default function Settings() {
         </div>
         <button className="wl-btn wl-btn-ghost" onClick={s.logout}><LogOut size={16} aria-hidden="true" />{t('logout')}</button>
       </motion.div>
+
+      <StageSettingsCard />
 
       <div className="wl-grid">
         <Card aria-labelledby="sd-h" tone="var(--wl-sunrise)">

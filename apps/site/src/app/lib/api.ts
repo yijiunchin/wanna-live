@@ -128,6 +128,8 @@ export const api = {
   overview: (cid: string) => request<RawOverview>('GET', `/circles/${cid}/overview`).then(adaptOverview),
   timeline: (cid: string) => request<unknown>('GET', `/circles/${cid}/timeline`).then(unwrap<TimelineEvent[]>('events')).then(unwrap<TimelineEvent[]>('timeline'))
     .then((evs) => evs.map(withSeedTimelineEn)),
+  addTimelineEvent: (cid: string, b: { date: string; phase: string; title: string; detail?: string }) =>
+    request<unknown>('POST', `/circles/${cid}/timeline`, b),
   schedule: (cid: string, date: string) =>
     request<unknown>('GET', `/circles/${cid}/schedule?date=${date}`).then((d) => {
       const sc = Array.isArray(d) ? { date, items: d as ScheduleItem[] } : (d as Schedule);

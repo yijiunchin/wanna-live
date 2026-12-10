@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
 import { ClipboardList, HandHeart, HeartPulse, Home, Smile, Stethoscope, X, type LucideIcon } from 'lucide-react';
 import type { Role } from '@wannalive/care';
+import DocLink from './DocLink';
 import { useI18n } from '../i18n';
 
 export function Logo({ size = 36 }: { size?: number }) {
@@ -63,6 +64,7 @@ export function PageHeader({ title, lead, eyebrow, action }: { title: string; le
         {eyebrow && <p className="wl-eyebrow">{eyebrow}</p>}
         <h1>{title}</h1>
         {lead && <p className="wl-lead">{lead}</p>}
+        <DocLink />
       </div>
       {action}
     </motion.header>

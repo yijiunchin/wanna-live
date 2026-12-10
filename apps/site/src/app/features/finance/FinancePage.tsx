@@ -7,6 +7,7 @@ import { Card, Page, PageHero, SectionTitle, ui } from '../health/shared/ui';
 import { useThemeColors } from '../health/shared/useThemeColors';
 import { runEstimate } from './lib/estimate';
 import { receiptEvents } from './lib/receipts';
+import ReferenceBadge from '../../components/ReferenceBadge';
 import s from './finance.module.css';
 
 interface Ev {
@@ -301,6 +302,7 @@ export default function FinancePage({ lang }: { circleId: string; lang: 'zh-TW' 
                 <Receipt size={16} aria-hidden /> {t.receiptsTry}
               </button>
             </div>
+            <ReferenceBadge show={fromReceipts && events.length > 0} />
             {fromReceipts && events.length > 0 && <p className={s.hint}>{t.receiptsNote}</p>}
           </div>
         </div>

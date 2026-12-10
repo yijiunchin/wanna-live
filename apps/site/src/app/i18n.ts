@@ -65,6 +65,8 @@ const zh = {
   roleDesc_friend: '我想給他打氣，不打擾就好',
 
   // nav
+  docLink: '使用說明',
+  newTab: '另開新分頁',
   nav_today: '今天',
   nav_journey: '病程',
   nav_meds: '用藥',
@@ -73,6 +75,7 @@ const zh = {
   nav_circle: '照護圈',
   nav_more: '更多',
   nav_labs: '檢驗數值',
+  nav_history: '歷史回顧',
   nav_allergy: '過敏摘要',
   nav_finance: '照護費用',
   nav_wall: '留言牆',
@@ -270,6 +273,7 @@ const zh = {
   // more
   moreTitle: '更多',
   more_labs: '血球與檢驗數值的變化',
+  more_history: '調閱過去某一天或某段療程的狀況',
   more_allergy: '給醫師看的一頁過敏摘要',
   more_finance: '估算接下來的照護費用',
   more_wall: '大家寫給小盧的話',
@@ -338,6 +342,8 @@ const en: Record<DictKey, string> = {
   roleDesc_caregiver: 'I handle daily meds and meals',
   roleDesc_friend: 'I want to cheer him on, quietly',
 
+  docLink: 'How it works',
+  newTab: 'opens in a new tab',
   nav_today: 'Today',
   nav_journey: 'Journey',
   nav_meds: 'Meds',
@@ -346,6 +352,7 @@ const en: Record<DictKey, string> = {
   nav_circle: 'Circle',
   nav_more: 'More',
   nav_labs: 'Labs',
+  nav_history: 'Look back',
   nav_allergy: 'Allergy',
   nav_finance: 'Costs',
   nav_wall: 'Wall',
@@ -536,6 +543,7 @@ const en: Record<DictKey, string> = {
 
   moreTitle: 'More',
   more_labs: 'Blood counts over time',
+  more_history: 'See any past day or stage of treatment',
   more_allergy: 'One-page allergy summary for doctors',
   more_finance: 'Estimate upcoming care costs',
   more_wall: 'What everyone wrote to Lu',

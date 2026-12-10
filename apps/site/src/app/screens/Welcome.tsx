@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
 import { ROLES, type Role } from '@wannalive/care';
 import { roleKey, useI18n, type DictKey } from '../i18n';
 import { api, ApiError } from '../lib/api';
+import { markStagePending } from '../lib/stage';
 import HeaderControls from '../components/HeaderControls';
 import { Logo, RoleAvatar, ROLE_TONE, Segmented, rise, stagger } from '../components/ui';
 
@@ -25,7 +26,7 @@ export default function Welcome({ onAuthed }: { onAuthed: () => void }) {
     setBusy('form'); setErr('');
     try {
       if (tab === 'login') await api.login({ email: form.email, password: form.password });
-      else await api.register({ ...form, locale: lang });
+      else { await api.register({ ...form, locale: lang }); markStagePending(); }
       onAuthed();
     } catch (x) {
       const net = x instanceof ApiError && (x.status === 0 || x.status >= 500 || x.status === 404);

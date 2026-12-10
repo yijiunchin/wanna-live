@@ -15,6 +15,17 @@ WannaLive is under active development. This page follows the interface contract 
 
 WannaLive suggests a menu for a given day based on the food preferences in your settings, known restrictions and your current treatment phase.
 
+## Make the menu your own
+
+Each meal has an "Edit menu" button:
+
+1. Type what you plan to eat or have eaten. You can add several dishes at once, separated by commas.
+2. Suggested dishes for that meal appear beside the box; tap one to add it.
+3. If you type something on the "avoid for now" list, such as sashimi, raw milk or bubble tea, you'll see a warning with the reason and safer alternatives.
+4. Save. To go back to the suggested menu, tap reset.
+
+The suggested breakfast, lunch and dinner each include a high-protein supplement. Custom menus are stored on this device only. The Today page also shows the dishes for each meal time.
+
 ## Log each meal
 
 Each day has breakfast, lunch, dinner and snacks. For each meal you can note the plan, roughly how much was eaten, and a comment. When appetite drops, everyone in the circle can see it at a glance.

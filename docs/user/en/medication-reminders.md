@@ -11,6 +11,14 @@ When Lu left hospital after his transplant, he had eight medicines, including th
 WannaLive is under active development. This page follows the interface contract (`CONTRACT.md`); screens may change.
 :::
 
+## Today's suggested medicines
+
+At the top of the medicines page, "Lu's suggested medicines for today" lists the oral medicines due today, based on the latest outpatient prescription, and the last day each prescription covers. On day 471 since diagnosis (2026-12-10), Lu takes Iclusig 15mg, Baktar 400mg and Valtrex 500mg every day.
+
+- Tap "Sync to my medicine list" to add any of them that aren't on your list yet.
+- If your list has a medicine that today's prescription doesn't, you'll see a note. Ask your doctor or pharmacist before stopping anything.
+- To see what was taken on a past day, open "Look back" under "More".
+
 ## Add a medicine
 
 For each medicine you can record the brand name, generic name, dose, frequency, times of day, start date, number of days and notes. WannaLive turns these into a daily schedule alongside meals and appointments.

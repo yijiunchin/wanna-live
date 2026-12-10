@@ -7,6 +7,7 @@ import { Card, OfflineNote, Page, PageHero, SectionTitle, SourceTag, ui } from '
 import { useThemeColors } from './shared/useThemeColors';
 import s from './labs/labs.module.css';
 import LongTermChart from './labs/LongTermChart';
+import ReferenceBadge from '../../components/ReferenceBadge';
 
 interface Point {
   day: number;
@@ -207,6 +208,7 @@ export default function LabsPage({ circleId, lang }: { circleId: string; lang: '
       </PageHero>
 
       <OfflineNote lang={lang} show={offline} />
+      <ReferenceBadge show={empty} />
       {empty && (
         <p className={ui.hint} role="status">
           {lang === 'zh-TW' ? '照護圈還沒有檢驗紀錄。下面先用小盧的示範曲線說明怎麼看，你可以在下方加入自己的數值。' : 'No lab results in this circle yet. The curve below is Lu’s demo data; add your own values below.'}
@@ -342,6 +344,7 @@ export default function LabsPage({ circleId, lang }: { circleId: string; lang: '
         )}
       </Card>
 
+      <ReferenceBadge />
       <LongTermChart lang={lang} extra={later} />
 
       <Card aria-label={t.whatTitle}>

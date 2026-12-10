@@ -4,6 +4,7 @@ import { FileText, NotebookPen, Printer, Siren, Sparkles, X } from 'lucide-react
 import { apiGet, apiPost, loadLocal, num, pickArray, saveLocal, seed, type Lang } from './shared/api';
 import { Card, OfflineNote, Page, PageHero, SectionTitle, ui } from './shared/ui';
 import { PatternTimeline, episodes } from './allergy/PatternTimeline';
+import ReferenceBadge from '../../components/ReferenceBadge';
 import s from './allergy/allergy.module.css';
 
 interface Entry {
@@ -193,6 +194,7 @@ export default function AllergyPage({ circleId, lang }: { circleId: string; lang
     <Page>
       <PageHero icon={<NotebookPen size={26} />} eyebrow={t.eyebrow} title={t.title} lead={t.lead} tone="rose" />
 
+      <ReferenceBadge />
       <PatternTimeline lang={lang} />
 
       <div className={s.summaryCta}>

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   AlarmClock, ArrowRight, Bot, CalendarClock, Check, FlaskConical, HeartHandshake, MessageCircleHeart, Phone, Pill,
@@ -12,6 +12,10 @@ import { href, navigate } from '../lib/router';
 import { useAsync, useSession } from '../lib/session';
 import { Card, ErrorNote, Loading, Page, Sheet, rise } from '../components/ui';
 import { WallCard } from './Wall';
+import { StageNextCard } from '../components/StageSetup';
+import DocLink from '../components/DocLink';
+import ReferenceBadge from '../components/ReferenceBadge';
+import { currentMenu, fetchMenu, mealFor, type Meal, type Slot } from '../features/health/nutrition/plan';
 
 export const MOODS = ['😄', '🙂', '😐', '😟', '😣'];
 
@@ -25,6 +29,36 @@ export const daysSince = (iso: string) => Math.max(1, Math.floor((Date.now() - n
 const KIND_ICON = { med: Pill, meal: Utensils, appointment: CalendarClock } as const;
 const KIND_TONE = { med: 'var(--wl-sunrise)', meal: 'var(--wl-leaf)', appointment: 'var(--wl-sky)' } as const;
 
+const SLOTS: Slot[] = ['breakfast', 'lunch', 'snack', 'dinner'];
+/** 排程裡的餐點項目屬於哪一餐：伺服器帶 slot，離線示範的 id 是 meal-<slot>。 */
+const slotOf = (i: ScheduleItem): Slot | undefined => {
+  const raw = (i as ScheduleItem & { slot?: string }).slot ?? /^meal-([a-z]+)/.exec(i.id)?.[1];
+  return SLOTS.find((x) => x === raw);
+};
+
+/** 今天的菜單：使用者自訂的優先，否則用營養頁的建議菜單（含高蛋白補品）。 */
+function useMenu(cid: string, date: string): Meal[] {
+  const [menu, setMenu] = useState<Meal[]>(() => currentMenu(cid));
+  useEffect(() => {
+    let alive = true;
+    setMenu(currentMenu(cid));
+    void fetchMenu(cid, date).then((m) => { if (alive && m) setMenu(m); });
+    return () => { alive = false; };
+  }, [cid, date]);
+  return menu;
+}
+
+/** 餐點項目補上菜名；離線示範的標題「早餐：…」只留餐別。 */
+function withDishes(items: ScheduleItem[], menu: Meal[], en: boolean): (ScheduleItem & { dishes?: string })[] {
+  return items.map((i) => {
+    if (i.kind !== 'meal') return i;
+    const slot = slotOf(i);
+    const m = slot ? mealFor(menu, slot, i.time) : undefined;
+    if (!m?.dishes.length) return i;
+    return { ...i, title: i.title.split(/：|: /)[0]!, dishes: m.dishes.map((x) => (en ? x.en : x.zh)).join(en ? ', ' : '、') };
+  });
+}
+
 export default function Today() {
   const { t, lang } = useI18n();
   const s = useSession();
@@ -32,12 +66,13 @@ export default function Today() {
   const date = todayISO();
   const data = useAsync(() => Promise.all([api.overview(cid), api.schedule(cid, date).catch(() => null)]), [cid, date, lang]);
   const [redOpen, setRedOpen] = useState(false);
+  const menu = useMenu(cid, date);
 
   if (data.loading && !data.data) return <Loading />;
   if (data.error || !data.data) return <ErrorNote onRetry={data.reload} />;
   const [ov, sched] = data.data;
-  const items: ScheduleItem[] = sched?.items ?? [...(ov.today?.meds ?? []), ...(ov.today?.meals ?? []), ...(ov.today?.appointments ?? [])]
-    .sort((a, b) => a.time.localeCompare(b.time));
+  const items = withDishes(sched?.items ?? [...(ov.today?.meds ?? []), ...(ov.today?.meals ?? []), ...(ov.today?.appointments ?? [])]
+    .sort((a, b) => a.time.localeCompare(b.time)), menu, lang === 'en');
 
   const role = s.role;
   const h = new Date().getHours();
@@ -59,12 +94,15 @@ export default function Today() {
         {dayN !== null && <p className="wl-eyebrow">{t('dayOfJourney', { n: dayN })}</p>}
         <h1>{greet}{lang === 'en' ? ', ' : '，'}{s.user.displayName}</h1>
         <p className="wl-hero-line">{heroLine[role]}</p>
+        <DocLink />
         {showRedFlag && (
           <button className="wl-btn wl-btn-alert" onClick={() => setRedOpen(true)}>
             <Siren size={18} aria-hidden="true" />{t('redFlagBtn')}
           </button>
         )}
       </motion.section>
+
+      <StageNextCard />
 
       <div className="wl-grid">
         {role === 'family' && <FamilyNudge ov={ov} alias={alias} />}
@@ -81,7 +119,7 @@ export default function Today() {
   );
 }
 
-function NextUp({ items }: { items: ScheduleItem[] }) {
+function NextUp({ items }: { items: (ScheduleItem & { dishes?: string })[] }) {
   const { t } = useI18n();
   const now = nowHHMM();
   const next = items.find((i) => i.time >= now && i.status !== 'taken');
@@ -95,6 +133,7 @@ function NextUp({ items }: { items: ScheduleItem[] }) {
           <span className="wl-tint-icon"><Icon size={22} aria-hidden="true" /></span>
           <div>
             <p className="wl-strong">{next.title}</p>
+            {next.dishes && <p className="wl-muted wl-sched-dishes">{next.dishes}</p>}
             {next.detail && <p className="wl-muted">{next.detail}</p>}
           </div>
         </div>
@@ -103,7 +142,7 @@ function NextUp({ items }: { items: ScheduleItem[] }) {
   );
 }
 
-function ScheduleCard({ items, canLog }: { items: ScheduleItem[]; canLog: boolean }) {
+function ScheduleCard({ items, canLog }: { items: (ScheduleItem & { dishes?: string })[]; canLog: boolean }) {
   const { t } = useI18n();
   const reduce = useReducedMotion();
   const [status, setStatus] = useState<Record<string, string>>({});
@@ -131,6 +170,7 @@ function ScheduleCard({ items, canLog }: { items: ScheduleItem[]; canLog: boolea
                 <div className="wl-sched-text">
                   <span className="wl-sched-kind">{t(`kind_${i.kind}` as DictKey)}</span>
                   <span className="wl-strong">{i.title}</span>
+                  {i.dishes && <span className="wl-muted wl-small wl-sched-dishes">{i.dishes}</span>}
                   {i.detail && <span className="wl-muted wl-small">{i.detail}</span>}
                 </div>
                 {i.kind === 'med' && canLog && (
@@ -253,6 +293,7 @@ function DoctorCard({ ov }: { ov: Overview }) {
     <Card className="wl-doctor wl-span2" tone="var(--wl-leaf)" aria-labelledby="dr-h">
       <h2 id="dr-h" className="wl-card-title"><ShieldAlert size={18} aria-hidden="true" />{t('doctorAllergy')}</h2>
       <p className="wl-strong">{t('doctorAllergyBody')}</p>
+      <ReferenceBadge />
       <ul className="wl-allergy-mini">
         {reactions.map((r) => (
           <li key={r.date}><time>{r.date}</time><span>{lang === 'en' ? (r as { symptomsEn?: string }).symptomsEn : (r as { symptomsZh?: string }).symptomsZh}</span></li>

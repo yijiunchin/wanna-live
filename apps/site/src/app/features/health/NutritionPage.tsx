@@ -1,9 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Ban, BedDouble, Check, CupSoda, Drumstick, FileWarning, GlassWater, Leaf, Minus, Plus, Scale, Soup, UtensilsCrossed, Zap } from 'lucide-react';
+import { AlertTriangle, Ban, BedDouble, Check, CupSoda, Drumstick, FileWarning, GlassWater, Leaf, Minus, Pencil, Plus, RotateCcw, Scale, Soup, Sparkles, UtensilsCrossed, X, Zap } from 'lucide-react';
 import { apiGet, apiPost, loadLocal, saveLocal, todayISO, type Lang } from './shared/api';
 import { Card, OfflineNote, Page, PageHero, SectionTitle, SourceTag, ui } from './shared/ui';
-import { AVOID, CONFLICT, LOCAL_PLAN, PRINCIPLES, normalizePlan, planExtras, type Meal, type ServerExtras } from './nutrition/plan';
+import {
+  AVOID, CONFLICT, LOCAL_PLAN, PRINCIPLES, applyCustom, avoidHits, cacheSuggested, loadCustomMenu, normalizePlan, planExtras, saveCustomMenu, suggestDishes,
+  type CustomMenu, type Meal, type ServerExtras,
+} from './nutrition/plan';
+import ReferenceBadge from '../../components/ReferenceBadge';
 import s from './nutrition/nutrition.module.css';
 
 const PCTS = [0, 25, 50, 75, 100];
@@ -46,6 +50,21 @@ const T = {
     principlesTitle: '吃的原則',
     disclaimer: '飲食建議僅供參考，以醫療團隊與營養師的指示為準。',
     vs: '對照',
+    edit: '改菜單',
+    customTag: '自訂',
+    resetAll: '全部恢復建議菜單',
+    inputLabel: (slot: string) => `${slot}想吃或吃了什麼`,
+    inputPh: '輸入菜名，例如：蒸蛋、地瓜粥',
+    add: '加入',
+    remove: (x: string) => `移除 ${x}`,
+    noDish: '還沒有菜，從右邊的推薦挑，或自己輸入。',
+    suggestTitle: '推薦這一餐',
+    suggestHint: '全熟、清淡，已避開「先不要吃」清單。點一下加入。',
+    warnTitle: '這在「先不要吃」清單上',
+    mealWarn: '這餐有「先不要吃」的東西',
+    save: '儲存',
+    cancel: '取消',
+    reset: '恢復建議',
   },
   en: {
     eyebrow: 'Nutrition',
@@ -84,6 +103,21 @@ const T = {
     principlesTitle: 'Eating principles',
     disclaimer: 'For reference only. Follow your care team and dietitian.',
     vs: 'vs',
+    edit: 'Edit menu',
+    customTag: 'Custom',
+    resetAll: 'Reset all to suggested',
+    inputLabel: (slot: string) => `What will you eat or did you eat for ${slot.toLowerCase()}?`,
+    inputPh: 'Type a dish, e.g. steamed egg',
+    add: 'Add',
+    remove: (x: string) => `Remove ${x}`,
+    noDish: 'No dishes yet. Pick from the suggestions or type your own.',
+    suggestTitle: 'Suggested for this meal',
+    suggestHint: 'Fully cooked, light, and clear of the avoid list. Tap to add.',
+    warnTitle: 'This is on the avoid list',
+    mealWarn: 'Something in this meal is on the avoid list',
+    save: 'Save',
+    cancel: 'Cancel',
+    reset: 'Use suggested',
   },
 } as const;
 
@@ -107,6 +141,27 @@ export default function NutritionPage({ circleId, lang }: { circleId: string; la
   const [log, setLog] = useState<DayLog>({ eaten: {}, water: 0, goal: 8, done: {} });
   const [weightDraft, setWeightDraft] = useState('');
   const [extras, setExtras] = useState<ServerExtras>({ reminders: null, hydrationZh: null, hydrationEn: null });
+  const [custom, setCustom] = useState<CustomMenu>({});
+  const [editing, setEditing] = useState<string | null>(null);
+  const menu = useMemo(() => applyCustom(plan, custom), [plan, custom]);
+
+  useEffect(() => {
+    setCustom(loadCustomMenu(circleId));
+  }, [circleId]);
+
+  const saveMeal = (m: Meal, dishes: string[] | null) => {
+    const next = { ...custom };
+    if (dishes) next[m.id] = { slot: m.slot, time: m.time, dishes };
+    else delete next[m.id];
+    setCustom(next);
+    saveCustomMenu(circleId, next);
+    setEditing(null);
+  };
+  const resetAll = () => {
+    setCustom({});
+    saveCustomMenu(circleId, {});
+    setEditing(null);
+  };
 
   useEffect(() => {
     setLog(loadLocal<DayLog>(key, { eaten: {}, water: 0, goal: 8, done: {} }));
@@ -120,6 +175,7 @@ export default function NutritionPage({ circleId, lang }: { circleId: string; la
       const p = normalizePlan(json);
       if (p) {
         setPlan(p);
+        cacheSuggested(circleId, p);
         setExtras(planExtras(json));
         // 後端記錄的進食比例（其他裝置或家人看到的也是這份）覆蓋本機暫存。
         void apiGet<{ meals?: { slot: string; plan?: string | null; eatenPct?: number | null }[] }>(
@@ -127,8 +183,9 @@ export default function NutritionPage({ circleId, lang }: { circleId: string; la
         ).then((mj) => {
           if (!alive || !mj?.meals?.length) return;
           const eaten: Record<string, number> = {};
+          const shown = applyCustom(p, loadCustomMenu(circleId));
           for (const row of [...mj.meals].reverse()) {
-            const m = p.find((x) => x.slot === row.slot && (x.zh === row.plan || x.en === row.plan));
+            const m = shown.find((x) => x.slot === row.slot && (x.zh === row.plan || x.en === row.plan));
             if (m && typeof row.eatenPct === 'number') eaten[m.id] = row.eatenPct;
           }
           if (Object.keys(eaten).length) setLog((l) => ({ ...l, eaten: { ...l.eaten, ...eaten } }));
@@ -152,7 +209,7 @@ export default function NutritionPage({ circleId, lang }: { circleId: string; la
     void apiPost(`/circles/${encodeURIComponent(circleId)}/meals`, { date, slot: m.slot, plan: lang === 'zh-TW' ? m.zh : m.en, eatenPct: pct });
   };
 
-  const proteinMeals = plan.filter((m) => m.protein);
+  const proteinMeals = menu.filter((m) => m.protein);
   const proteinDone = proteinMeals.reduce((sum, m) => sum + (log.eaten[m.id] ?? 0) / 100, 0);
   const proteinPct = proteinMeals.length ? proteinDone / proteinMeals.length : 0;
   const waterPct = log.goal ? Math.min(1, log.water / log.goal) : 0;
@@ -198,6 +255,7 @@ export default function NutritionPage({ circleId, lang }: { circleId: string; la
 
       <OfflineNote lang={lang} show={offline} />
 
+      <ReferenceBadge />
       <Card className={s.conflict} aria-label={t.conflictTitle}>
         <div className={s.conflictHead}>
           <FileWarning size={22} aria-hidden />
@@ -313,9 +371,15 @@ export default function NutritionPage({ circleId, lang }: { circleId: string; la
         <SectionTitle icon={<UtensilsCrossed size={18} />} hint={t.planHint}>
           {t.planTitle}
         </SectionTitle>
+        {Object.keys(custom).length > 0 && (
+          <button className={`${ui.btnGhost} ${s.resetAll}`} onClick={resetAll}>
+            <RotateCcw size={14} aria-hidden /> {t.resetAll}
+          </button>
+        )}
         <ol className={s.meals}>
-          {plan.map((m, i) => {
+          {menu.map((m, i) => {
             const pct = log.eaten[m.id];
+            const warn = m.dishes.some((x) => avoidHits(`${x.zh} ${x.en}`).length > 0);
             return (
               <motion.li key={m.id} className={s.meal} initial={reduce ? false : { opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}>
                 <div className={s.mealHead}>
@@ -327,8 +391,37 @@ export default function NutritionPage({ circleId, lang }: { circleId: string; la
                       <Drumstick size={12} aria-hidden /> {t.protein}
                     </span>
                   )}
+                  {m.custom && <span className={`${s.tag} ${s.tagCustom}`}>{t.customTag}</span>}
+                  {editing !== m.id && (
+                    <button className={s.editBtn} onClick={() => setEditing(m.id)} aria-label={`${t.slots[m.slot]} ${t.edit}`}>
+                      <Pencil size={14} aria-hidden /> {t.edit}
+                    </button>
+                  )}
                 </div>
-                <p className={s.mealText}>{lang === 'zh-TW' ? m.zh : m.en}</p>
+                {editing === m.id ? (
+                  <MealEditor
+                    meal={m}
+                    lang={lang}
+                    onSave={(dishes) => saveMeal(m, dishes)}
+                    onReset={() => saveMeal(m, null)}
+                    onCancel={() => setEditing(null)}
+                  />
+                ) : (
+                  <>
+                    <ul className={s.dishes}>
+                      {m.dishes.map((x, j) => (
+                        <li key={`${x.zh}-${j}`} className={`${s.dish} ${avoidHits(`${x.zh} ${x.en}`).length ? s.dishBad : ''}`}>
+                          {lang === 'zh-TW' ? x.zh : x.en}
+                        </li>
+                      ))}
+                    </ul>
+                    {warn && (
+                      <p className={s.warnLine} role="note">
+                        <AlertTriangle size={14} aria-hidden /> {t.mealWarn}
+                      </p>
+                    )}
+                  </>
+                )}
                 <div className={s.eatenRow} role="radiogroup" aria-label={`${t.slots[m.slot]} ${t.eaten}`}>
                   <span className={s.muted}>{t.eaten}</span>
                   {PCTS.map((p) => (
@@ -376,5 +469,94 @@ export default function NutritionPage({ circleId, lang }: { circleId: string; la
         <p className={ui.disclaimer}>{t.disclaimer}</p>
       </Card>
     </Page>
+  );
+}
+
+function MealEditor({ meal, lang, onSave, onReset, onCancel }: { meal: Meal; lang: Lang; onSave: (dishes: string[]) => void; onReset: () => void; onCancel: () => void }) {
+  const t = T[lang];
+  const zh = lang === 'zh-TW';
+  const [draft, setDraft] = useState<string[]>(() => meal.dishes.map((x) => (zh ? x.zh : x.en)));
+  const [typed, setTyped] = useState('');
+  const hits = avoidHits(typed);
+  const recs = suggestDishes(meal.slot, draft, typed);
+  const add = (raw: string) => {
+    const parts = raw.split(/[、，,;；]/).map((x) => x.trim()).filter(Boolean);
+    if (!parts.length) return;
+    setDraft((cur) => [...cur, ...parts.filter((x) => !cur.includes(x))]);
+    setTyped('');
+  };
+  const inputId = `meal-input-${meal.id}`;
+  return (
+    <div className={s.editor}>
+      <div className={s.editorMain}>
+        <label htmlFor={inputId} className={s.muted}>
+          {t.inputLabel(t.slots[meal.slot])}
+        </label>
+        {draft.length ? (
+          <ul className={s.dishes}>
+            {draft.map((x) => (
+              <li key={x} className={`${s.dish} ${avoidHits(x).length ? s.dishBad : ''}`}>
+                {x}
+                <button className={s.dishX} onClick={() => setDraft((cur) => cur.filter((y) => y !== x))} aria-label={t.remove(x)}>
+                  <X size={12} aria-hidden />
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className={s.muted}>{t.noDish}</p>
+        )}
+        <form
+          className={s.addForm}
+          onSubmit={(e) => {
+            e.preventDefault();
+            add(typed);
+          }}
+        >
+          <input id={inputId} className={ui.input} value={typed} placeholder={t.inputPh} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />
+          <button className={ui.btnSoft} type="submit" disabled={!typed.trim()}>
+            <Plus size={14} aria-hidden /> {t.add}
+          </button>
+        </form>
+        {hits.length > 0 && (
+          <div className={s.warnBox} role="alert">
+            <strong>
+              <AlertTriangle size={14} aria-hidden /> {t.warnTitle}
+            </strong>
+            {hits.map((a) => (
+              <p key={a.id}>
+                {zh ? `${a.zh}：${a.reasonZh}` : `${a.en}: ${a.reasonEn}`}
+              </p>
+            ))}
+          </div>
+        )}
+      </div>
+      <aside className={s.suggest} aria-label={t.suggestTitle} aria-live="polite">
+        <strong className={s.suggestTitle}>
+          <Sparkles size={14} aria-hidden /> {t.suggestTitle}
+        </strong>
+        <span className={s.muted}>{t.suggestHint}</span>
+        <div className={s.recs}>
+          {recs.map((x) => (
+            <button key={x.zh} className={s.rec} onClick={() => add(zh ? x.zh : x.en)}>
+              <Plus size={12} aria-hidden /> {zh ? x.zh : x.en}
+            </button>
+          ))}
+        </div>
+      </aside>
+      <div className={s.editorActions}>
+        <button className={ui.btn} onClick={() => onSave(typed.trim() ? [...draft, ...typed.split(/[、，,;；]/).map((x) => x.trim()).filter((x) => x && !draft.includes(x))] : draft)}>
+          <Check size={14} aria-hidden /> {t.save}
+        </button>
+        <button className={ui.btnGhost} onClick={onCancel}>
+          {t.cancel}
+        </button>
+        {meal.custom && (
+          <button className={ui.btnGhost} onClick={onReset}>
+            <RotateCcw size={14} aria-hidden /> {t.reset}
+          </button>
+        )}
+      </div>
+    </div>
   );
 }

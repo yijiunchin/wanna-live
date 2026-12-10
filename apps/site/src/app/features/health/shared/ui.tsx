@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { CloudOff, Info } from 'lucide-react';
 import s from './ui.module.css';
+import DocLink from '../../../components/DocLink';
 import type { Lang } from './api';
 
 export type Tone = 'sunrise' | 'sky' | 'leaf' | 'rose' | 'gold';
@@ -23,6 +24,7 @@ export function PageHero(props: { icon: ReactNode; eyebrow: string; title: strin
       <p className={s.eyebrow}>{props.eyebrow}</p>
       <h1 className={s.title}>{props.title}</h1>
       <p className={s.lead}>{props.lead}</p>
+      <DocLink className="wl-doc-link--hero" />
       {props.children}
     </header>
   );

@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react';
-import { ChevronRight, FlaskConical, Lock, MessageCircleHeart, ShieldAlert, Wallet, type LucideIcon } from 'lucide-react';
+import { CalendarSearch, ChevronRight, FlaskConical, Lock, MessageCircleHeart, ShieldAlert, Wallet, type LucideIcon } from 'lucide-react';
 import type { Scope } from '@wannalive/care';
 import { useI18n, type DictKey } from '../i18n';
 import { href } from '../lib/router';
@@ -7,6 +7,7 @@ import { useSession } from '../lib/session';
 import { Page, PageHeader, rise, stagger } from '../components/ui';
 
 const ITEMS: { path: string; key: DictKey; desc: DictKey; icon: LucideIcon; tone: string; scope?: Scope }[] = [
+  { path: '/history', key: 'nav_history', desc: 'more_history', icon: CalendarSearch, tone: 'var(--wl-leaf)', scope: 'timeline' },
   { path: '/labs', key: 'nav_labs', desc: 'more_labs', icon: FlaskConical, tone: 'var(--wl-sky)', scope: 'labs' },
   { path: '/allergy', key: 'nav_allergy', desc: 'more_allergy', icon: ShieldAlert, tone: 'var(--wl-alert)', scope: 'allergy' },
   { path: '/finance', key: 'nav_finance', desc: 'more_finance', icon: Wallet, tone: 'var(--wl-gold)', scope: 'finance' },

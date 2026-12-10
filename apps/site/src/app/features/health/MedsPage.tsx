@@ -6,6 +6,8 @@ import { Card, OfflineNote, Page, PageHero, SectionTitle, SourceTag, ui } from '
 import { MissedDoseHelper } from './meds/MissedDoseHelper';
 import { SEED_MEDS, buildSlots, freqLabel, normalizeMeds, routeLabel, rulesFor, scheduledISO, type Med, type Slot } from './meds/data';
 import s from './meds/meds.module.css';
+import ReferenceBadge from '../../components/ReferenceBadge';
+import TodayRegimen from './meds/TodayRegimen';
 
 type Status = 'taken' | 'missed' | 'skipped';
 type DoseState = Record<string, { status: Status; at: string }>;
@@ -146,6 +148,7 @@ export default function MedsPage({ circleId, lang }: { circleId: string; lang: '
   const [doneDays, setDoneDays] = useState<string[]>([]);
   const [justTaken, setJustTaken] = useState<string | null>(null);
   const [helper, setHelper] = useState<{ medId: string; time: string } | null | false>(false);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     setDoses(loadLocal<DoseState>(storeKey, {}));
@@ -180,7 +183,7 @@ export default function MedsPage({ circleId, lang }: { circleId: string; lang: '
     return () => {
       alive = false;
     };
-  }, [circleId, date, storeKey, prnKey, streakKey]);
+  }, [circleId, date, storeKey, prnKey, streakKey, reloadKey]);
 
   const slots = useMemo(() => buildSlots(meds), [meds]);
   const prnMeds = meds.filter((m) => m.prn);
@@ -259,6 +262,8 @@ export default function MedsPage({ circleId, lang }: { circleId: string; lang: '
       </PageHero>
 
       <OfflineNote lang={lang} show={offline} />
+      <ReferenceBadge show={meds === SEED_MEDS} />
+      <TodayRegimen circleId={circleId} lang={lang} meds={meds} canSync={!offline} onSynced={() => setReloadKey((k) => k + 1)} />
 
       <AnimatePresence>
         {complete && (

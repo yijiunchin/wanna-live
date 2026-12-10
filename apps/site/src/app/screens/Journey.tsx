@@ -7,6 +7,7 @@ import { api, type TimelineEvent } from '../lib/api';
 import { DEMO_CIRCLE_ID, DIAGNOSED_ON } from '../lib/offline';
 import { useAsync, useSession } from '../lib/session';
 import { ErrorNote, Loading, Page, PageHeader, Sheet, rise } from '../components/ui';
+import ReferenceBadge from '../components/ReferenceBadge';
 import { daysSince } from './Today';
 
 export const PHASE_TONE: Record<string, string> = {
@@ -80,7 +81,8 @@ export default function Journey() {
   const fmtDate = (d: string) => new Date(d).toLocaleDateString(lang, { month: 'short', day: 'numeric' });
   const fmtFull = (d: string) => new Date(d).toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric' });
   // 重生日：移植當天（D0）。以時間軸上與 bloodCounts.transplantDay0 同日的移植事件為準。
-  const d0 = events.find((e) => e.phase === 'transplant' && e.date === seed.bloodCounts.transplantDay0) ?? null;
+  // 一般帳號在引導時填的移植日會寫成標題含「D0」的移植事件（lib/stage.ts）。
+  const d0 = events.find((e) => e.phase === 'transplant' && (e.date === seed.bloodCounts.transplantDay0 || /\bD0\b/.test(e.title))) ?? null;
   const sinceD0 = d0 ? Math.max(0, Math.floor((Date.now() - new Date(`${d0.date}T00:00:00`).getTime()) / 86_400_000)) : 0;
 
   return (
@@ -150,7 +152,7 @@ export default function Journey() {
             </p>
             <p className="wl-tl-sheet-day">{t('dayN', { n: dayOf(open.date) })}</p>
             <p className="wl-tl-sheet-detail">{detail(open)}</p>
-            {(open.phase === 'transplant' || open.phase === 'engraftment') && <WbcCurve />}
+            {(open.phase === 'transplant' || open.phase === 'engraftment') && <><ReferenceBadge /><WbcCurve /></>}
           </div>
         )}
       </Sheet>
