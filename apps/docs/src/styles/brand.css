@@ -232,6 +232,9 @@ html, body { overflow-x: clip; }
 /* 手機版也在頁首顯示主題按鈕（Starlight 預設在 50rem 以下隱藏整個右側群組） */
 @media (max-width: 49.99rem) {
   header .right-group { display: flex !important; }
-  header .right-group .social-icons,
+  header .right-group .social-icons > a:not(.wl-home),
+  header .right-group .social-icons::after,
   header .right-group starlight-lang-select { display: none !important; }
+  header .right-group .wl-home span { display: none; }
+  header .right-group .wl-home { padding: 0.45rem; }
 }
