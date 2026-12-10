@@ -19,6 +19,13 @@ interface Point {
 type Key = 'wbc' | 'hb' | 'plt';
 
 const D0 = seed.bloodCounts.transplantDay0;
+/** 成人正常值範圍，取自 xiaolu.json labHistory.referenceRanges（醫院檢驗單上的參考值）。 */
+export const RANGE = seed.labHistory.referenceRanges;
+/** 「移植前後」圖只畫 D-8 到 D+20；更晚的紀錄畫在長期趨勢圖。 */
+const WIN: [number, number] = [-8, 20];
+const inWin = (ps: Point[]) => ps.filter((p) => p.day >= WIN[0] && p.day <= WIN[1]);
+export const rangeStatus = (k: Key, v: number | null): 'low' | 'high' | 'ok' | null =>
+  v == null ? null : v < RANGE[k].low ? 'low' : v > RANGE[k].high ? 'high' : 'ok';
 const SEED_SERIES: Point[] = seed.bloodCounts.series.map((p) => ({ ...p, transfusion: 'transfusion' in p ? p.transfusion : undefined }));
 
 const T = {
@@ -51,11 +58,14 @@ const T = {
     precautions: '這段時間要特別注意',
     erTitle: '出現這些情況，請立即就醫或聯絡病房',
     addTitle: '新增一筆檢驗',
-    addHint: '照檢驗單抄就好，單位跟上面一樣。',
+    addHint: '照檢驗單抄就好。白血球、血小板單位是 /µL；檢驗單寫 3.46 k/µL 也可以直接填 3.46，會自動乘 1,000。',
     date: '抽血日期',
     save: '加進曲線',
     saved: '已加入',
     status: { low: '偏低', rising: '正在回升', ok: '' },
+    vs: { low: '低於正常', high: '高於正常', ok: '正常範圍' },
+    rangeNote: '淡色帶是成人正常範圍：白血球 3,250–9,160 /µL、血紅素 13.1–17.2 g/dL（男性）、血小板 150,000–378,000 /µL。',
+    later: (n: number) => `有 ${n} 筆紀錄在移植第 20 天之後，畫在下面的「從確診到今天」。`,
     units: { wbc: '/µL', hb: 'g/dL', plt: '/µL' },
     source: '移植血球紀錄表',
   },
@@ -88,11 +98,14 @@ const T = {
     precautions: 'Take extra care during this time',
     erTitle: 'Seek care or call the ward right away if you notice',
     addTitle: 'Add a lab result',
-    addHint: 'Copy it from the lab slip; units match the chart.',
+    addHint: 'Copy it from the lab slip. White cells and platelets are /µL; if the slip says 3.46 k/µL you can type 3.46 and it is multiplied by 1,000.',
     date: 'Test date',
     save: 'Add to curve',
     saved: 'Added',
     status: { low: 'Low', rising: 'Rising', ok: '' },
+    vs: { low: 'Below normal', high: 'Above normal', ok: 'Normal range' },
+    rangeNote: 'Shaded bands are adult normal ranges: white cells 3,250–9,160 /µL, haemoglobin 13.1–17.2 g/dL (male), platelets 150,000–378,000 /µL.',
+    later: (n: number) => `${n} result(s) fall after day 20 and are drawn in “From diagnosis to today” below.`,
     units: { wbc: '/µL', hb: 'g/dL', plt: '/µL' },
     source: 'Transplant blood-count record',
   },
@@ -146,14 +159,16 @@ export default function LabsPage({ circleId, lang }: { circleId: string; lang: '
       const base = list ?? SEED_SERIES;
       const merged = [...base, ...extra.filter((e) => !base.some((b) => b.day === e.day))].sort((a, b) => a.day - b.day);
       setSeries(merged);
-      setSel(merged.findIndex((p) => p.day === 12) >= 0 ? merged.findIndex((p) => p.day === 12) : merged.length - 1);
+      const win = inWin(merged);
+      setSel(win.findIndex((p) => p.day === 12) >= 0 ? win.findIndex((p) => p.day === 12) : win.length - 1);
     });
     return () => {
       alive = false;
     };
   }, [circleId, localKey]);
 
-  const sorted = series;
+  const sorted = inWin(series);
+  const later = series.filter((p) => p.day > WIN[1] && p.date);
   const point = sorted[Math.min(sel, sorted.length - 1)];
   const nadir = useMemo(() => sorted.filter((p) => p.wbc != null).reduce((m, p) => (p.wbc! < m.wbc! ? p : m), sorted[0]), [sorted]);
   const latestWbc = sorted.find((p) => p.day === 12 && p.wbc != null) ?? [...sorted].reverse().find((p) => p.wbc != null);
@@ -225,6 +240,9 @@ export default function LabsPage({ circleId, lang }: { circleId: string; lang: '
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart key={play} data={sorted} margin={{ top: 24, right: show.hb ? 8 : 28, bottom: 4, left: -8 }}>
               <CartesianGrid stroke={c['--wl-border']} strokeDasharray="3 6" vertical={false} />
+              {show.wbc && <ReferenceArea yAxisId="log" y1={RANGE.wbc.low} y2={RANGE.wbc.high} fill={colors.wbc} fillOpacity={0.12} stroke={colors.wbc} strokeOpacity={0.35} strokeDasharray="4 4" />}
+              {show.plt && <ReferenceArea yAxisId="log" y1={RANGE.plt.low} y2={RANGE.plt.high} fill={colors.plt} fillOpacity={0.12} stroke={colors.plt} strokeOpacity={0.35} strokeDasharray="4 4" />}
+              {show.hb && <ReferenceArea yAxisId="hb" y1={RANGE.hb.low} y2={RANGE.hb.high} fill={colors.hb} fillOpacity={0.1} stroke={colors.hb} strokeOpacity={0.35} strokeDasharray="4 4" />}
               <ReferenceArea yAxisId="log" x1={4} x2={8} fill={c['--wl-alert']} fillOpacity={0.08} label={{ value: t.nadir, position: 'insideTop', fill: c['--wl-alert'], fontSize: 12, fontWeight: 700 }} />
               <ReferenceArea yAxisId="log" x1={10} x2={12} fill={c['--wl-leaf']} fillOpacity={0.12} label={{ value: t.engraft, position: 'top', fill: c['--wl-leaf'], fontSize: 12, fontWeight: 700 }} />
               <ReferenceLine yAxisId="log" x={0} stroke={c['--wl-gold']} strokeWidth={2} label={{ value: t.d0, position: 'insideBottomRight', fill: c['--wl-text-muted'], fontSize: 11 }} />
@@ -242,7 +260,7 @@ export default function LabsPage({ circleId, lang }: { circleId: string; lang: '
               <YAxis
                 yAxisId="log"
                 scale="log"
-                domain={[10, 200000]}
+                domain={[10, 400000]}
                 ticks={[10, 100, 1000, 10000, 100000]}
                 tickFormatter={fmtLog}
                 allowDataOverflow
@@ -250,7 +268,7 @@ export default function LabsPage({ circleId, lang }: { circleId: string; lang: '
                 stroke={c['--wl-border']}
                 width={42}
               />
-              <YAxis yAxisId="hb" orientation="right" domain={[6, 12]} hide={!show.hb} tick={{ fill: c['--wl-text-muted'], fontSize: 11 }} stroke={c['--wl-border']} width={30} />
+              <YAxis yAxisId="hb" orientation="right" domain={[6, 18]} hide={!show.hb} tick={{ fill: c['--wl-text-muted'], fontSize: 11 }} stroke={c['--wl-border']} width={30} />
               <Tooltip
                 contentStyle={{ background: c['--wl-bg-elevated'], border: `1px solid ${c['--wl-border']}`, borderRadius: 12, color: c['--wl-text'] }}
                 labelFormatter={(d) => t.day(Number(d))}
@@ -287,6 +305,8 @@ export default function LabsPage({ circleId, lang }: { circleId: string; lang: '
           <span className={s.txDot} aria-hidden /> {t.tx}
           <SourceTag>{t.source}</SourceTag>
         </p>
+        <p className={s.rangeNote}>{t.rangeNote}</p>
+        {later.length > 0 && <p className={s.rangeNote}>{t.later(later.length)}</p>}
 
         {point && (
           <div className={s.scrub}>
@@ -313,6 +333,7 @@ export default function LabsPage({ circleId, lang }: { circleId: string; lang: '
                     <dd style={{ color: colors[k] }}>
                       {fmt(point[k], k)} <small>{t.units[k]}</small>
                     </dd>
+                    {rangeStatus(k, point[k]) && <dd className={s.vs} data-vs={rangeStatus(k, point[k])}>{t.vs[rangeStatus(k, point[k])!]}</dd>}
                   </div>
                 ))}
               </dl>
@@ -321,7 +342,7 @@ export default function LabsPage({ circleId, lang }: { circleId: string; lang: '
         )}
       </Card>
 
-      <LongTermChart lang={lang} />
+      <LongTermChart lang={lang} extra={later} />
 
       <Card aria-label={t.whatTitle}>
         <SectionTitle icon={<HeartPulse size={18} />}>{t.whatTitle}</SectionTitle>
@@ -365,7 +386,9 @@ export default function LabsPage({ circleId, lang }: { circleId: string; lang: '
         onAdd={(p) => {
           const next = [...series.filter((x) => x.day !== p.day), p].sort((a, b) => a.day - b.day);
           setSeries(next);
-          setSel(next.findIndex((x) => x.day === p.day));
+          const idx = inWin(next).findIndex((x) => x.day === p.day);
+          if (idx >= 0) setSel(idx);
+          else window.setTimeout(() => document.getElementById('labs-longterm')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
           const extra = loadLocal<Point[]>(localKey, []).filter((x) => x.day !== p.day);
           saveLocal(localKey, [...extra, p]);
           void apiPost(`/circles/${encodeURIComponent(circleId)}/labs`, { date: p.date, dayOffset: p.day, wbc: p.wbc, hb: p.hb, plt: p.plt });
@@ -401,7 +424,9 @@ function LabForm({ lang, onAdd }: { lang: Lang; onAdd: (p: Point) => void }) {
   const day = dayFromDate(date);
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    const p: Point = { day, date, wbc: wbc ? Number(wbc) : null, hb: hb ? Number(hb) : null, plt: plt ? Number(plt) : null };
+    // 檢驗單常用 k/µL（例如 3.46）；白血球小於 200、血小板小於 2,000 視為 k/µL，乘 1,000 換成 /µL。
+    const perUl = (v: string, kLimit: number) => (v ? (Number(v) < kLimit ? Math.round(Number(v) * 1000) : Number(v)) : null);
+    const p: Point = { day, date, wbc: perUl(wbc, 200), hb: hb ? Number(hb) : null, plt: perUl(plt, 2000) };
     if (p.wbc == null && p.hb == null && p.plt == null) return;
     onAdd(p);
     setDone(true);
@@ -423,7 +448,7 @@ function LabForm({ lang, onAdd }: { lang: Lang; onAdd: (p: Point) => void }) {
         <div className={s.formRow}>
           <label className={ui.field}>
             {t.names.wbc} <small>{t.units.wbc}</small>
-            <input className={ui.input} inputMode="numeric" type="number" min={0} value={wbc} onChange={(e) => setWbc(e.target.value)} />
+            <input className={ui.input} inputMode="decimal" type="number" min={0} step="any" value={wbc} onChange={(e) => setWbc(e.target.value)} />
           </label>
           <label className={ui.field}>
             {t.names.hb} <small>{t.units.hb}</small>
@@ -431,7 +456,7 @@ function LabForm({ lang, onAdd }: { lang: Lang; onAdd: (p: Point) => void }) {
           </label>
           <label className={ui.field}>
             {t.names.plt} <small>{t.units.plt}</small>
-            <input className={ui.input} inputMode="numeric" type="number" min={0} value={plt} onChange={(e) => setPlt(e.target.value)} />
+            <input className={ui.input} inputMode="decimal" type="number" min={0} step="any" value={plt} onChange={(e) => setPlt(e.target.value)} />
           </label>
         </div>
         <button className={ui.btn} type="submit">

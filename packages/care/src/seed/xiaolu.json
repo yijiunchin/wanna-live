@@ -182,6 +182,12 @@
       { "date": "2026-11-06", "wbc": 3460, "hb": 13.9, "plt": 104000, "blast": 0 },
       { "date": "2026-11-30", "wbc": 3090, "hb": 14.1, "plt": 129000, "blast": 0 }
     ],
+    "referenceRanges": {
+      "_note": "成人參考值，取自同一份健保存摺檢驗結果上醫院列的參考值（2019-07-01 起適用 18 歲以上）。血紅素用男性範圍。",
+      "wbc": { "low": 3250, "high": 9160, "unit": "/µL" },
+      "hb": { "low": 13.1, "high": 17.2, "unit": "g/dL" },
+      "plt": { "low": 150000, "high": 378000, "unit": "/µL" }
+    },
     "molecularNote": "BCR-ABL1 是 Ph+ ALL 的癌細胞融合基因，測不到代表用這個方法找不到殘存的癌細胞；STR 比對移植後骨髓細胞的 DNA 來源，donor 表示和捐贈者一致。",
     "molecular": [
       { "date": "2025-09-25", "test": "BCR-ABL1", "result": "detected" },

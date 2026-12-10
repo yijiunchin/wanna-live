@@ -73,3 +73,6 @@
 .ltStats .statNum { font-size: clamp(1.15rem, 5.4vw, 1.8rem); overflow-wrap: anywhere; }
 .molList li { min-width: 0; }
 @media (max-width: 400px) { .molList li { grid-template-columns: 1fr auto; } .molList time { grid-column: 1 / -1; } }
+.rangeNote { margin: 6px 0 0; font-size: 0.8rem; color: var(--wl-text-muted); word-break: keep-all; overflow-wrap: anywhere; }
+.vs { font-size: 0.72rem !important; font-weight: 700 !important; color: var(--wl-leaf); }
+.vs[data-vs='low'], .vs[data-vs='high'] { color: var(--wl-alert); }
