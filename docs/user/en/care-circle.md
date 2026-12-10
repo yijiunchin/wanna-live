@@ -34,6 +34,14 @@ Only the patient can change what members see. Want family to see blood counts, o
 
 The wall holds three kinds of posts: cheers, diary entries and milestones. You can also schedule a post for a particular day or event, such as transplant day. WannaLive may remind family to get in touch with the patient, but it never writes messages on their behalf.
 
+## The data access page
+
+Open "Data access" under "More" to see, in one table, what each person in the care circle can see:
+
+- Each row is a member and each column a kind of data (journey, medicines, labs, nutrition, allergies, mood, message wall, costs). Ticking or unticking a box applies right away.
+- "Apply role defaults" resets everyone of one role at once; for example, doctors see the journey, medicines, labs and allergies by default.
+- Only the patient can change these settings; other members see them read-only.
+
 ## Next steps
 
 - [Medicine reminders and missed doses](/docs/en/user/medication-reminders/)
