@@ -34,7 +34,7 @@ Chosen option 1.
 - The data lives in `packages/care/src/seed/xiaolu.json`; the patient is "小盧" (`Lu` in English).
 - Names, record numbers, birthdays, doctors' names, phone numbers and QR codes were removed; dates are kept to show the real course of treatment.
 - `_meta.consent` records that the person consented to publishing the de-identified data under a pseudonym; originals are not in the repo.
-- Numbers without a source aren't written. For example, the daily drug cost is `null` in the seed, with only a note of what the person reported.
+- Numbers without a source aren't written. For example, the NT$2,009 daily drug cost went into the seed only after the self-pay statement was obtained.
 
 ## Consequences
 

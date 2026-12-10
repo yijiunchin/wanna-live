@@ -100,7 +100,7 @@ Docs source lives in `docs/` and is synced into Starlight on every dev or build 
 ## Data and model limitations
 
 - The demo data covers one patient: Lu's (a pseudonym) Ph+ ALL treatment. Medicine rules, food restrictions and red-flag symptoms come from the hospital's leaflets and **do not represent other conditions or other hospitals' instructions**.
-- Lu reports that the maintenance targeted drug costs over NT$2,000 a day. This is **not yet backed by a receipt or the NHI drug price**, so the amount field in the seed data is left empty.
+- The maintenance targeted drug costs NT$2,009 per pill, from Lu's November 2026 inpatient self-pay statement (21 pills, NT$42,189, no insurance co-pay). This is one patient's receipt and **does not represent other drugs or coverage terms**.
 - The cost estimate is a cash-flow projection; its results depend on the numbers you enter. The probability weights in the earlier R model are demo settings and have not been calibrated against data from Taiwanese ALL families.
 - AI replies can be wrong, and quality varies between the free default model and any model you bring your own key for.
 

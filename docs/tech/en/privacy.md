@@ -25,7 +25,7 @@ The seed's `_meta` records the source and consent:
 | `source` | Discharge instructions, prescriptions, chemotherapy consent forms, transplant blood count records, medication leaflets and the patient's hand-drawn allergy timeline (originals are not in the repo) |
 | `consent` | The person consented to publishing the de-identified data under a pseudonym |
 
-Every medical number must trace back to the seed's `source` or another document. If it can't, it isn't written. For example, the daily cost of the maintenance targeted drug is `null` in the seed, with only a note: the person reports roughly NT$2,000 or more per day, and the official amount will be filled in once receipts or the National Health Insurance drug price confirm it.
+Every medical number must trace back to the seed's `source` or another document. If it can't, it isn't written. For example, the NT$2,009 daily cost of the maintenance targeted drug carries its source in the seed: the November 2026 inpatient self-pay statement. The original receipt shows a name and admission account number, so it stays out of the repo.
 
 See [ADR 0004](/docs/en/tech/adr/0004-deidentified-pseudonym-data/) for the reasoning.
 

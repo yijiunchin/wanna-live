@@ -12,8 +12,9 @@
     "diagnosisEn": "Philadelphia chromosome-positive acute lymphoblastic leukemia",
     "status": "移植後維持期",
     "maintenanceDrug": "Ponatinib (Iclusig) 15mg QD",
-    "maintenanceDailyCostTWD": null,
-    "maintenanceDailyCostNote": "當事人陳述每日約 NT$2,000 以上；正式金額待收據或健保藥價佐證後填入"
+    "maintenanceDailyCostTWD": 2009,
+    "maintenanceDailyCostNote": "2026-11 住院自費醫令清單：Iclusig 15mg 21 錠自費 NT$42,189，每錠 NT$2,009，健保部分負擔 0，全額自費",
+    "maintenanceDailyCostSource": "醫院就醫自費項目與金額查詢系統，住院日期 2026-11-28～11-29（原件不入 repo）"
   },
   "timeline": [
     { "date": "2025-08-27", "phase": "diagnosis", "titleZh": "第一次住院，確診", "titleEn": "First admission, diagnosis", "detailZh": "簽署多份研究與基因檢測同意書，確診 Ph+ ALL。", "detailEn": "Signed research and genetic-testing consents; diagnosed with Ph+ ALL." },

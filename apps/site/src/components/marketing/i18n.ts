@@ -64,10 +64,10 @@ const zh = {
     pill: {
       kicker: '現在',
       title: '每天一顆藥，維持生命',
-      amount: 'NT$2,000+',
+      amount: 'NT$2,009',
       per: '每天',
-      body: '移植後，小盧每天吃一顆標靶藥。依小盧的說法，一顆超過新台幣 2,000 元。',
-      note: '當事人陳述，正式金額待收據或健保藥價佐證。',
+      body: '移植後，小盧每天吃一顆標靶藥。21 顆自費 42,189 元，一顆 2,009 元，健保不給付。一年下來大約 73 萬。',
+      note: '金額來自 2026 年 11 月的住院自費醫令清單。',
     },
   },
   problem: {
@@ -238,10 +238,10 @@ const en: Dict = {
     pill: {
       kicker: 'Now',
       title: 'One pill a day, to stay alive',
-      amount: 'NT$2,000+',
+      amount: 'NT$2,009',
       per: 'per day',
-      body: 'After the transplant Lu takes one targeted pill a day. By Lu’s account, each pill costs more than NT$2,000.',
-      note: 'As reported by the patient; awaiting a receipt or NHI price to confirm.',
+      body: 'After the transplant Lu takes one targeted pill a day. 21 pills cost NT$42,189 out of pocket: NT$2,009 each, not covered by national health insurance. That is about NT$730,000 a year.',
+      note: 'From the hospital’s itemised self-pay statement, November 2026.',
     },
   },
   problem: {

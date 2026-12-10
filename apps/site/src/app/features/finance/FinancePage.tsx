@@ -16,7 +16,7 @@ interface Ev {
   kind: 'out' | 'in';
 }
 
-const STATED_DAILY = 2000;
+const STATED_DAILY = 2009;
 
 const T = {
   'zh-TW': {
@@ -31,8 +31,8 @@ const T = {
     drug: '每天的自費藥費',
     drugPh: '還不確定可以先空著',
     drugNote: seed.patient.maintenanceDailyCostNote,
-    drugTry: `先用陳述值 NT$${STATED_DAILY.toLocaleString()} 試算`,
-    drugStated: '目前用的是當事人陳述值，還沒有收據佐證。',
+    drugTry: `帶入小盧的實際藥費 NT$${STATED_DAILY.toLocaleString()}`,
+    drugStated: '這是小盧的收據金額：21 顆 42,189 元，每顆 2,009 元。換成你自己的藥費會更準。',
     drugEmpty: '藥費還沒填，結果可能過於樂觀。',
     income: '每月家庭收入',
     living: '每月生活開銷',
@@ -77,9 +77,9 @@ const T = {
     start: 'Cash available now',
     drug: 'Daily out-of-pocket drug cost',
     drugPh: 'Leave blank if unsure',
-    drugNote: 'The patient says it\'s about NT$2,000+ a day; the exact amount awaits receipts or the NHI price.',
-    drugTry: `Try the stated NT$${STATED_DAILY.toLocaleString()}`,
-    drugStated: 'Using the patient\'s stated figure, not yet backed by receipts.',
+    drugNote: 'From Lu\'s self-pay statement: 21 pills for NT$42,189, NT$2,009 each, fully out of pocket.',
+    drugTry: `Use Lu's actual cost, NT$${STATED_DAILY.toLocaleString()}`,
+    drugStated: 'Lu\'s receipt: 21 pills for NT$42,189, NT$2,009 each. Your own figure will be more accurate.',
     drugEmpty: 'Drug cost is blank, so the result may be too rosy.',
     income: 'Monthly household income',
     living: 'Monthly living costs',
