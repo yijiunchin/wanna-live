@@ -4,6 +4,7 @@ import { ClipboardList, HandHeart, HeartPulse, Home, Smile, Stethoscope, X, type
 import type { Role } from '@wannalive/care';
 import DocLink from './DocLink';
 import { useI18n } from '../i18n';
+import { radioKeys } from '../lib/a11y';
 
 export function Logo({ size = 36 }: { size?: number }) {
   const gid = useId().replace(/:/g, '');
@@ -107,7 +108,7 @@ export function Sheet({ open, onClose, title, children, tone }: { open: boolean;
           >
             <div className="wl-sheet-head">
               <h2>{title}</h2>
-              <button className="wl-icon-btn" onClick={onClose} aria-label={t('close')}><X size={20} /></button>
+              <button type="button" className="wl-icon-btn" onClick={onClose} aria-label={t('close')}><X size={20} /></button>
             </div>
             {children}
           </motion.div>
@@ -131,8 +132,9 @@ export function Segmented<T extends string>({ value, onChange, options, label }:
 }) {
   const id = useId();
   return (
-    <div className="wl-seg" role="radiogroup" aria-label={label}>
+    <div className="wl-seg" role="radiogroup" onKeyDown={radioKeys} aria-label={label}>
       {options.map((o) => (
+        // biome-ignore lint/a11y/useSemanticElements: styled ARIA radio group; radioKeys adds the arrow-key behaviour of native radios
         <button key={o.value} type="button" role="radio" aria-checked={value === o.value} className="wl-seg-btn" onClick={() => onChange(o.value)}>
           {value === o.value && <motion.span layoutId={`seg-${id}`} className="wl-seg-pill" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
           <span className="wl-seg-label">{o.label}</span>
@@ -157,7 +159,7 @@ export function ErrorNote({ onRetry }: { onRetry?: () => void }) {
   return (
     <div className="wl-error" role="alert">
       <p>{t('errorGeneric')}</p>
-      {onRetry && <button className="wl-btn wl-btn-ghost" onClick={onRetry}>{t('retry')}</button>}
+      {onRetry && <button type="button" className="wl-btn wl-btn-ghost" onClick={onRetry}>{t('retry')}</button>}
     </div>
   );
 }

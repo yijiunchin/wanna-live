@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { CalendarHeart, Clock, Feather, Flag, Heart, Send, ShieldCheck } from 'lucide-react';
 import type { Role } from '@wannalive/care';
@@ -69,7 +69,7 @@ export default function Wall() {
   const [busy, setBusy] = useState(false);
   const [flash, setFlash] = useState('');
 
-  const submit = async (e: FormEvent) => {
+  const submit = async (e: SubmitEvent) => {
     e.preventDefault();
     if (!body.trim()) return;
     const deliverOn = when === 'date' && date ? date : when === 'event' ? (ev === 'discharge' ? 'event:discharge' : `event:${ev}:${evN}`) : null;
@@ -129,7 +129,7 @@ export default function Wall() {
           </fieldset>
           <div className="wl-composer-foot">
             <AnimatePresence>{flash && <motion.span className="wl-flash" role="status" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>{flash}</motion.span>}</AnimatePresence>
-            <button className="wl-btn wl-btn-rose" disabled={busy || !body.trim()}><Send size={16} aria-hidden="true" />{t('wallPost')}</button>
+            <button type="submit" className="wl-btn wl-btn-rose" disabled={busy || !body.trim()}><Send size={16} aria-hidden="true" />{t('wallPost')}</button>
           </div>
         </form>
       </Card>

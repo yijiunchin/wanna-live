@@ -82,7 +82,7 @@ export default function TodayRegimen({ circleId, lang, meds, canSync, onSynced }
       </ul>
       {canSync && (
         <div className={s.regimenActions}>
-          <button className={ui.btn} onClick={sync} disabled={state.busy}>
+          <button type="button" className={ui.btn} onClick={sync} disabled={state.busy}>
             <RefreshCw size={16} aria-hidden /> {state.busy ? t.syncing : t.sync}
           </button>
           {state.msg && <span role="status" className={s.regimenMsg}>{state.msg}</span>}

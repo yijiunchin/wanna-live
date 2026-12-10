@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
 import { ROLES, type Role } from '@wannalive/care';
@@ -21,7 +21,7 @@ export default function Welcome({ onAuthed }: { onAuthed: () => void }) {
     try { await api.demoLogin(role); onAuthed(); } catch { setErr(t('backendDown')); setBusy(null); }
   };
 
-  const submit = async (e: FormEvent) => {
+  const submit = async (e: SubmitEvent) => {
     e.preventDefault();
     setBusy('form'); setErr('');
     try {
@@ -114,7 +114,7 @@ export default function Welcome({ onAuthed }: { onAuthed: () => void }) {
               </fieldset>
             )}
             {err && <p className="wl-form-err" role="alert">{err}</p>}
-            <button className="wl-btn wl-btn-primary wl-btn-block" disabled={busy !== null}>
+            <button type="submit" className="wl-btn wl-btn-primary wl-btn-block" disabled={busy !== null}>
               {busy === 'form' ? <span className="wl-sunspin sm" /> : t(tab === 'login' ? 'loginBtn' : 'registerBtn')}
             </button>
           </form>

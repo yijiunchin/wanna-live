@@ -5,6 +5,7 @@ import type { Lang } from '../shared/api';
 import { SourceTag, ui } from '../shared/ui';
 import { MISSED_RULE, freqLabel, hoursSince, missedWindowHours, type Med } from './data';
 import s from './meds.module.css';
+import { radioKeys } from '../../../lib/a11y';
 
 const T = {
   'zh-TW': {
@@ -111,16 +112,17 @@ export function MissedDoseHelper(props: {
         <h2 id="missed-title">
           <AlarmClockOff size={20} aria-hidden /> {t.title}
         </h2>
-        <button className={s.iconBtn} onClick={props.onClose} aria-label={t.close}>
+        <button type="button" className={s.iconBtn} onClick={props.onClose} aria-label={t.close}>
           <X size={20} />
         </button>
       </div>
 
       <fieldset className={s.step}>
         <legend>{t.step1}</legend>
-        <div className={ui.chips} role="radiogroup">
+        <div className={ui.chips} role="radiogroup" onKeyDown={radioKeys}>
           {scheduled.map((m) => (
-            <button key={m.id} role="radio" aria-checked={m.id === med.id} className={ui.chip} onClick={() => pickMed(m)}>
+            // biome-ignore lint/a11y/useSemanticElements: styled ARIA radio group; radioKeys adds the arrow-key behaviour of native radios
+            <button type="button" key={m.id} role="radio" aria-checked={m.id === med.id} className={ui.chip} onClick={() => pickMed(m)}>
               {m.name}
             </button>
           ))}
@@ -130,9 +132,10 @@ export function MissedDoseHelper(props: {
 
       <fieldset className={s.step}>
         <legend>{t.step2}</legend>
-        <div className={ui.chips} role="radiogroup">
+        <div className={ui.chips} role="radiogroup" onKeyDown={radioKeys}>
           {med.times.map((tm) => (
-            <button key={tm} role="radio" aria-checked={tm === time} className={ui.chip} onClick={() => pickTime(tm)}>
+            // biome-ignore lint/a11y/useSemanticElements: styled ARIA radio group; radioKeys adds the arrow-key behaviour of native radios
+            <button type="button" key={tm} role="radio" aria-checked={tm === time} className={ui.chip} onClick={() => pickTime(tm)}>
               {tm}
             </button>
           ))}
@@ -158,9 +161,10 @@ export function MissedDoseHelper(props: {
 
       <fieldset className={s.step}>
         <legend>{t.step3}</legend>
-        <div className={ui.chips} role="radiogroup">
+        <div className={ui.chips} role="radiogroup" onKeyDown={radioKeys}>
           {t.prev.map((label, i) => (
-            <button key={label} role="radio" aria-checked={prev === i} className={ui.chip} onClick={() => setPrev(i)}>
+            // biome-ignore lint/a11y/useSemanticElements: styled ARIA radio group; radioKeys adds the arrow-key behaviour of native radios
+            <button type="button" key={label} role="radio" aria-checked={prev === i} className={ui.chip} onClick={() => setPrev(i)}>
               {label}
             </button>
           ))}
@@ -185,7 +189,7 @@ export function MissedDoseHelper(props: {
                     <CircleCheck size={16} aria-hidden /> {t.done}
                   </span>
                 ) : (
-                  <button
+                  <button type="button"
                     className={verdict === 'take' ? ui.btn : ui.btnGhost}
                     onClick={() => {
                       props.onLog(med.id, time, verdict === 'take' ? 'taken' : 'missed');
@@ -215,7 +219,7 @@ export function MissedDoseHelper(props: {
       <div className={s.helperFoot}>
         {MISSED_RULE && <SourceTag>{MISSED_RULE.source}</SourceTag>}
         <p className={s.small}>{t.sourceNote}</p>
-        <button
+        <button type="button"
           className={ui.btnGhost}
           onClick={() => {
             setPrev(null);

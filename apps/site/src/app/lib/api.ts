@@ -313,8 +313,7 @@ export async function streamChat(
     const chunk = dec.decode(value, { stream: true });
     if (!isSse) { onDelta(chunk); continue; }
     buf += chunk;
-    let idx;
-    while ((idx = buf.indexOf('\n')) >= 0) {
+    for (let idx = buf.indexOf('\n'); idx >= 0; idx = buf.indexOf('\n')) {
       const line = buf.slice(0, idx).replace(/\r$/, '');
       buf = buf.slice(idx + 1);
       if (!line.startsWith('data:')) continue;

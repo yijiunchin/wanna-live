@@ -105,12 +105,12 @@ export default function History() {
       <motion.section className="wl-card wl-history-pick" variants={rise}>
         <label className="wl-field">
           <span>{t.pick}</span>
-          <input type="date" value={date} min={DX < FIRST ? DX : FIRST} max={TODAY} onChange={(e) => e.target.value && setDate(e.target.value)} />
+          <input type="date" value={date} min={[DX, FIRST].sort()[0]} max={TODAY} onChange={(e) => e.target.value && setDate(e.target.value)} />
         </label>
         <p className="wl-small wl-muted">{t.phases}</p>
         <div className="wl-history-phases">
           {seed.timeline.map((e) => (
-            <button key={e.date + e.titleZh} className="wl-history-chip" aria-pressed={e.date === date}
+            <button type="button" key={e.date + e.titleZh} className="wl-history-chip" aria-pressed={e.date === date}
               style={{ ['--tone' as string]: PHASE_TONE[e.phase] ?? 'var(--wl-sunrise)' }} onClick={() => setDate(e.date)}>
               <time>{e.date.slice(2).replace(/-/g, '/')}</time> {title(e)}
             </button>

@@ -179,13 +179,14 @@ describe('AiProviderSettings', () => {
     expect(container.querySelectorAll('datalist option').length).toBeGreaterThan(0);
     expect(container.querySelector('a.wl-ai-help')!.getAttribute('href')).toBe('/docs/user/ai-api-key/');
     fireEvent.click(screen.getByRole('button', { name: zh.aiLoadModels }));
-    await screen.findByRole('list');
+    await screen.findByRole('button', { name: 'm-a', pressed: false });
     expect(srv.calls[0]!.url).toBe('/api/ai/models?provider=workers-ai');
     expect(screen.getByRole('status').className).toContain('wl-ok');
     expect([...container.querySelectorAll('datalist option')].map((o) => o.getAttribute('value'))).toEqual(['m-a', 'm-b']);
     fireEvent.click(container.querySelector<HTMLButtonElement>('.wl-model-chip')!);
     expect(modelInput(container).value).toBe('m-a');
     expect(container.querySelector('.wl-model-chip.on')!.textContent).toBe('m-a');
+    expect(screen.getByRole('button', { name: 'm-a', pressed: true })).toBeTruthy();
   });
 
   it('需要金鑰的供應商沒填金鑰：直接提示，不打 API', () => {

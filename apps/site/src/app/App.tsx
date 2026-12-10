@@ -138,7 +138,8 @@ function Shell() {
 
   return (
     <div className="wl-shell">
-      <a className="wl-skip" href="#wl-main" onClick={(e) => { e.preventDefault(); document.getElementById('wl-main')?.focus(); }}>{t('skipToMain')}</a>
+      {/* 用按鈕而不是 href="#wl-main" 的連結：App 用 hash 路由，改 hash 會換頁 */}
+      <button type="button" className="wl-skip" onClick={() => document.getElementById('wl-main')?.focus()}>{t('skipToMain')}</button>
       <nav className="wl-rail" aria-label={t('mainNav')}>
         <a className="wl-rail-brand" href={href('/today')} aria-label="WannaLive">
           <Logo size={34} />
@@ -207,7 +208,7 @@ function NavLink({ item, active, variant }: { item: NavItem; active: boolean; va
 
 function Guard({ scope, children }: { scope: Scope; children: ReactNode }) {
   const s = useSession();
-  return s.can(scope) ? <>{children}</> : <NoAccess />;
+  return s.can(scope) ? children : <NoAccess />;
 }
 
 function Route({ path }: { path: string }) {

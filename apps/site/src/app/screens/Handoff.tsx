@@ -117,7 +117,7 @@ export default function Handoff() {
 
         <Block icon={<Toilet size={16} aria-hidden="true" />} title={t.bowel} rows={of('handoff-bowel')} none={t.none} canLog={canLog} readOnly={t.readOnly}>
           <div className="wl-handoff-opts">
-            {t.bowelOpts.map((o) => <button key={o} className="wl-chip-btn" onClick={() => add('handoff-bowel', o)}>{o}</button>)}
+            {t.bowelOpts.map((o) => <button type="button" key={o} className="wl-chip-btn" onClick={() => add('handoff-bowel', o)}>{o}</button>)}
           </div>
         </Block>
         <Block icon={<Soup size={16} aria-hidden="true" />} title={t.craving} rows={of('handoff-craving')} none={t.none} canLog={canLog} readOnly={t.readOnly}>

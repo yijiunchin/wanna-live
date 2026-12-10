@@ -24,8 +24,9 @@ export function useSession(): Session {
 export function useAsync<T>(fn: () => Promise<T>, deps: unknown[]) {
   const [state, setState] = useState<{ data?: T; error?: unknown; loading: boolean }>({ loading: true });
   const [tick, setTick] = useState(0);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // biome-ignore lint/correctness/useExhaustiveDependencies: callers pass the deps for fn, like useEffect
   const run = useCallback(fn, deps);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: tick is the trigger for reload()
   useEffect(() => {
     let alive = true;
     setState((s) => ({ ...s, loading: true }));

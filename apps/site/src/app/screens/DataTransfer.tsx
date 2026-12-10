@@ -131,8 +131,8 @@ export default function DataTransfer() {
         <div className="wl-transfer-head">
           <h2 className="wl-section-title"><FileJson size={16} aria-hidden="true" /> {t.pick}</h2>
           <span>
-            <button className="wl-chip-btn" onClick={() => setSel(new Set(allowed.map((c) => c.id)))}>{t.all}</button>{' '}
-            <button className="wl-chip-btn" onClick={() => setSel(new Set())}>{t.none}</button>
+            <button type="button" className="wl-chip-btn" onClick={() => setSel(new Set(allowed.map((c) => c.id)))}>{t.all}</button>{' '}
+            <button type="button" className="wl-chip-btn" onClick={() => setSel(new Set())}>{t.none}</button>
           </span>
         </div>
         <ul className="wl-transfer-list">
@@ -142,7 +142,7 @@ export default function DataTransfer() {
             </li>
           ))}
         </ul>
-        <button className="wl-btn wl-btn-primary" onClick={doExport} disabled={busy !== null || sel.size === 0}>
+        <button type="button" className="wl-btn wl-btn-primary" onClick={doExport} disabled={busy !== null || sel.size === 0}>
           <Download size={16} aria-hidden="true" /> {busy === 'export' ? t.exporting : t.exportBtn}
         </button>
         <p className="wl-small wl-muted">{t.keyNote}</p>

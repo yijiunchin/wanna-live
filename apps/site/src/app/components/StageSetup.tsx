@@ -1,6 +1,6 @@
 // 新帳號引導：選目前治療階段與關鍵日期；「今天」頁顯示「接下來可能會發生什麼」。
 // 文字放在本檔而非 i18n.ts，避免與其他功能爭用共用字典；內容是一般衛教資訊，不是醫療建議。
-import { useState, type FormEvent } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, Compass, FlaskConical, Pill, Users, Utensils, Wallet, type LucideIcon } from 'lucide-react';
 import { useI18n } from '../i18n';
@@ -180,7 +180,7 @@ function StageForm({ submitLabel, onDone, secondary }: { submitLabel: string; on
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<'' | 'saved' | 'partial'>('');
 
-  const submit = async (e: FormEvent) => {
+  const submit = async (e: SubmitEvent) => {
     e.preventDefault();
     setBusy(true); setStatus('');
     const info: StageInfo = { stage, diagnosedOn: diagnosedOn || undefined, transplantOn: transplantOn || undefined, savedAt: new Date().toISOString() };
@@ -222,7 +222,7 @@ function StageForm({ submitLabel, onDone, secondary }: { submitLabel: string; on
       {status === 'partial' && <p className="wl-form-err" role="alert">{u.saveErr}</p>}
       {status === 'saved' && !secondary && <p className="wl-muted wl-small" role="status">{u.saved}</p>}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
-        <button className="wl-btn wl-btn-primary" disabled={busy}>
+        <button type="submit" className="wl-btn wl-btn-primary" disabled={busy}>
           {busy ? <span className="wl-sunspin sm" /> : <>{submitLabel}<ArrowRight size={16} aria-hidden="true" /></>}
         </button>
         {secondary && <button type="button" className="wl-btn wl-btn-ghost" onClick={secondary.onClick} disabled={busy}>{secondary.label}</button>}

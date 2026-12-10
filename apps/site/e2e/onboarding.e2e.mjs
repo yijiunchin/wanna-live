@@ -22,7 +22,7 @@ const DIAG = '2025-08-27';
 const TX = '2026-03-11';
 
 const step = (msg) => console.log(`• ${msg}`);
-const browser = await chromium.launch({ headless: process.env.HEADED ? false : true });
+const browser = await chromium.launch({ headless: !process.env.HEADED });
 const ctx = await browser.newContext({ locale: 'zh-TW', viewport: { width: 1280, height: 900 } });
 await ctx.addInitScript(() => { try { localStorage.setItem('wl-lang', 'zh-TW'); } catch {} });
 const page = await ctx.newPage();

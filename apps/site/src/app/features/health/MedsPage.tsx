@@ -99,8 +99,8 @@ function Burst() {
       {dots.map((_, i) => {
         const a = (i / dots.length) * Math.PI * 2;
         return (
-          <motion.span
-            key={i}
+          // biome-ignore lint/suspicious/noArrayIndexKey: fixed decorative dots, never reordered
+          <motion.span key={i}
             className={s.burstDot}
             initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
             animate={{ x: Math.cos(a) * 34, y: Math.sin(a) * 34, opacity: 0, scale: 0.4 }}
@@ -150,6 +150,7 @@ export default function MedsPage({ circleId, lang }: { circleId: string; lang: '
   const [helper, setHelper] = useState<{ medId: string; time: string } | null | false>(false);
   const [reloadKey, setReloadKey] = useState(0);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reloadKey is the trigger for the retry button
   useEffect(() => {
     setDoses(loadLocal<DoseState>(storeKey, {}));
     setPrnLog(loadLocal<Record<string, string[]>>(prnKey, {}));
@@ -298,7 +299,7 @@ export default function MedsPage({ circleId, lang }: { circleId: string; lang: '
         </Card>
       )}
       {meds.length > 0 && <div className={s.forgotBar}>
-        <button className={ui.btnSoft} onClick={() => (helper === false ? openHelper(null) : setHelper(false))} aria-expanded={helper !== false}>
+        <button type="button" className={ui.btnSoft} onClick={() => (helper === false ? openHelper(null) : setHelper(false))} aria-expanded={helper !== false}>
           <AlarmClockOff size={18} aria-hidden /> {t.forgot}
         </button>
       </div>}
@@ -334,7 +335,7 @@ export default function MedsPage({ circleId, lang }: { circleId: string; lang: '
                     {lang === 'zh-TW' ? m.purposeZh : m.purposeEn} · {t.prnLog(prnLog[m.id]?.length ?? 0)}
                   </p>
                 </div>
-                <button className={ui.btnGhost} onClick={() => logPrn(m)}>
+                <button type="button" className={ui.btnGhost} onClick={() => logPrn(m)}>
                   {t.prnUse}
                 </button>
               </li>
@@ -366,7 +367,7 @@ function DoseRow(props: { slot: Slot; lang: Lang; state?: { status: Status; at: 
   const reduce = useReducedMotion();
   return (
     <motion.li layout={!reduce} className={`${s.doseRow} ${taken ? s.doseTaken : ''} ${missed ? s.doseMissed : ''}`}>
-      <button
+      <button type="button"
         className={s.check}
         onClick={props.onToggle}
         aria-pressed={!!props.state}
@@ -401,7 +402,7 @@ function DoseRow(props: { slot: Slot; lang: Lang; state?: { status: Status; at: 
         </p>
       </div>
       {!props.state && (
-        <button className={s.forgotLink} onClick={props.onForgot}>
+        <button type="button" className={s.forgotLink} onClick={props.onForgot}>
           {t.forgot}
         </button>
       )}

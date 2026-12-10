@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Check, Copy, KeyRound, Link2, Lock, Share2, UserPlus } from 'lucide-react';
 import { ROLES, type Role, type Scope } from '@wannalive/care';
@@ -61,14 +61,15 @@ function MemberRow({ m, index, me, editable, onToggle }: {
   return (
     <motion.li className="wl-member" style={{ ['--tone' as string]: ROLE_TONE[m.role] }}
       initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + index * 0.06, duration: 0.45 }}>
-      <button className="wl-member-head" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+      <button type="button" className="wl-member-head" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
         <RoleAvatar role={m.role} size={46} />
         <span className="wl-member-name">
           <span className="wl-strong">{m.displayName}{me && <span className="wl-pill sm">{t('you')}</span>}</span>
           <span className="wl-muted wl-small">{t(roleKey(m.role))}{m.relation ? ` · ${m.relation}` : ''}</span>
         </span>
-        <span className="wl-scope-dots" aria-label={`${t('scopesTitle')}: ${m.scopes.map((x) => t(scopeKey(x))).join('、')}`}>
-          {ALL_SCOPES.map((sc) => <span key={sc} data-on={m.scopes.includes(sc)} />)}
+        <span className="wl-scope-dots">
+          <span className="wl-sr">{`${t('scopesTitle')}: ${m.scopes.map((x) => t(scopeKey(x))).join('、')}`}</span>
+          {ALL_SCOPES.map((sc) => <span key={sc} aria-hidden="true" data-on={m.scopes.includes(sc)} />)}
         </span>
       </button>
       <AnimatePresence initial={false}>
@@ -132,8 +133,8 @@ function InviteCard({ cid }: { cid: string }) {
             <p className="wl-code" aria-live="polite">{code}</p>
             <p className="wl-code-link"><Link2 size={14} aria-hidden="true" />{link}</p>
             <div className="wl-row">
-              <button className="wl-btn wl-btn-ghost" onClick={copy}>{copied ? <Check size={16} /> : <Copy size={16} />}{t(copied ? 'copied' : 'copy')}</button>
-              <button className="wl-btn wl-btn-primary" onClick={share}><Share2 size={16} aria-hidden="true" />{t('share')}</button>
+              <button type="button" className="wl-btn wl-btn-ghost" onClick={copy}>{copied ? <Check size={16} /> : <Copy size={16} />}{t(copied ? 'copied' : 'copy')}</button>
+              <button type="button" className="wl-btn wl-btn-primary" onClick={share}><Share2 size={16} aria-hidden="true" />{t('share')}</button>
             </div>
           </motion.div>
         ) : (
@@ -151,7 +152,7 @@ export function AcceptInvite({ initial = '', highlight }: { initial?: string; hi
   const s = useSession();
   const [code, setCode] = useState(initial);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
-  const submit = async (e: FormEvent) => {
+  const submit = async (e: SubmitEvent) => {
     e.preventDefault();
     try {
       await api.acceptInvite(code.trim());
@@ -167,7 +168,7 @@ export function AcceptInvite({ initial = '', highlight }: { initial?: string; hi
         <label className="wl-sr" htmlFor="inv-code">{t('acceptPlaceholder')}</label>
         <input id="inv-code" className="wl-input wl-code-input" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())}
           placeholder={t('acceptPlaceholder')} autoCapitalize="characters" autoComplete="off" required />
-        <button className="wl-btn wl-btn-leaf">{t('acceptBtn')}</button>
+        <button type="submit" className="wl-btn wl-btn-leaf">{t('acceptBtn')}</button>
       </form>
       {msg && <p className={msg.ok ? 'wl-ok' : 'wl-form-err'} role="status">{msg.text}</p>}
     </Card>

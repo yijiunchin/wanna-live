@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type SubmitEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Bot, ClipboardList, PenLine, Send, Settings2, Square, User } from 'lucide-react';
 import { useI18n } from '../i18n';
@@ -31,6 +31,7 @@ export default function Chat() {
   const endRef = useRef<HTMLDivElement>(null);
   const autoRan = useRef(false);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: msgs is the trigger, scroll to the end whenever a message arrives or streams in
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'end' }); }, [msgs, reduce]);
 
   const send = async (text: string, m = mode) => {
@@ -59,14 +60,14 @@ export default function Chat() {
     ? `Summarise ${pName}'s status this week, list what I should follow up on, and draft a short message for ${pName}.`
     : `整理${pName}這週的近況，列出我該追問的事，並草擬一段給${pName}的話。`;
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: run the briefing once when the route opens; autoRan guards repeats
   useEffect(() => {
     if (!autoRan.current && path === '/ai/brief' && isCM) { autoRan.current = true; void send(briefingPrompt, 'assist-manager'); }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [path]);
 
   // AI 標示由下方徽章顯示，串流結束後就不在泡泡裡重複。
   const busyIdx = (i: number) => busy && i === msgs.length - 1;
-  const submit = (e: FormEvent) => { e.preventDefault(); void send(input); };
+  const submit = (e: SubmitEvent) => { e.preventDefault(); void send(input); };
   const starters = mode === 'assist-manager'
     ? [briefingPrompt, ...(lang === 'en'
       ? ['Any signs I should flag to the doctor?', 'Which medicines are easiest to miss?']
@@ -83,7 +84,7 @@ export default function Chat() {
   return (
     <Page className="wl-chat">
       <PageHeader title={t('aiTitle')} lead={t('aiLead')}
-        action={<button className="wl-icon-btn" onClick={() => setSettings(true)} aria-label={t('aiSettings')}><Settings2 size={20} /></button>} />
+        action={<button type="button" className="wl-icon-btn" onClick={() => setSettings(true)} aria-label={t('aiSettings')}><Settings2 size={20} /></button>} />
 
       {isCM && (
         <motion.div variants={rise} className="wl-chat-mode">
@@ -101,17 +102,18 @@ export default function Chat() {
               <div className="wl-bot-orb" aria-hidden="true"><Bot size={30} /></div>
               <p className="wl-muted">{mode === 'assist-manager' ? t('aiSuggested') : t('aiStarters')}</p>
               <div className="wl-chips">
-                {starters.map((q) => <button key={q} className="wl-chip" onClick={() => send(q)}>{q}</button>)}
+                {starters.map((q) => <button type="button" key={q} className="wl-chip" onClick={() => send(q)}>{q}</button>)}
               </div>
             </div>
           )}
           <AnimatePresence initial={false}>
             {msgs.map((m, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: messages are only ever appended, so the index is stable
               <motion.div key={i} className={`wl-msg ${m.role}`} data-error={m.error}
                 initial={reduce ? false : { opacity: 0, y: 10, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.3 }}>
                 <span className="wl-msg-avatar" aria-hidden="true">{m.role === 'user' ? <User size={16} /> : <Bot size={16} />}</span>
                 <div className="wl-msg-bubble">
-                  {m.content ? <p>{m.role === 'assistant' && !busyIdx(i) ? m.content.replace(/\s*[（(]\s*AI[^）)]*[）)]\s*$/, '') : m.content}</p> : <span className="wl-typing" aria-label={t('loading')}><i /><i /><i /></span>}
+                  {m.content ? <p>{m.role === 'assistant' && !busyIdx(i) ? m.content.replace(/\s*[（(]\s*AI[^）)]*[）)]\s*$/, '') : m.content}</p> : <span className="wl-typing"><span className="wl-sr">{t('loading')}</span><i /><i /><i /></span>}
                   {m.role === 'assistant' && !m.error && <AiBadge offline={m.offline} />}
                 </div>
               </motion.div>
@@ -122,7 +124,7 @@ export default function Chat() {
 
         {mode === 'assist-manager' && isCM && msgs.length > 0 && (
           <div className="wl-chips wl-chips-inline">
-            {starters.slice(1).map((q) => <button key={q} className="wl-chip" onClick={() => send(q)} disabled={busy}>{q}</button>)}
+            {starters.slice(1).map((q) => <button type="button" key={q} className="wl-chip" onClick={() => send(q)} disabled={busy}>{q}</button>)}
           </div>
         )}
 
@@ -132,7 +134,7 @@ export default function Chat() {
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(input); } }} />
           {busy
             ? <button type="button" className="wl-send" onClick={() => abort.current?.abort()} aria-label={t('aiStop')}><Square size={18} /></button>
-            : <button className="wl-send" disabled={!input.trim()} aria-label={t('send')}><Send size={18} /></button>}
+            : <button type="submit" className="wl-send" disabled={!input.trim()} aria-label={t('send')}><Send size={18} /></button>}
         </form>
       </motion.section>
 
@@ -146,7 +148,7 @@ export default function Chat() {
               <textarea id="draft-in" className="wl-textarea" rows={5} value={draft} onChange={(e) => { setDraft(e.target.value); setDraftSent(false); }} />
               <div className="wl-composer-foot">
                 <AiBadge />
-                <button className="wl-btn wl-btn-rose" onClick={confirmDraft} disabled={draftSent || !draft.trim()}>
+                <button type="button" className="wl-btn wl-btn-rose" onClick={confirmDraft} disabled={draftSent || !draft.trim()}>
                   <Send size={16} aria-hidden="true" />{draftSent ? t('aiDraftSent') : t('aiConfirmSend')}
                 </button>
               </div>
@@ -174,7 +176,10 @@ function Briefing({ cid }: { cid: string }) {
       <h2 id="br-h" className="wl-card-title"><ClipboardList size={18} aria-hidden="true" />{t('aiBriefing')}</h2>
       <dl className="wl-stats">
         <div><dt>{t('cmMeds')}</dt><dd>{meds.filter((m) => m.status === 'taken').length}/{meds.length}</dd></div>
-        <div><dt>{t('cmMood')}</dt><dd className="wl-mood-mini">{mood.slice(-7).map((m, i) => <span key={i}>{MOODS[Math.min(4, Math.max(0, m.severity))]}</span>)}</dd></div>
+        <div><dt>{t('cmMood')}</dt><dd className="wl-mood-mini">{mood.slice(-7).map((m, i) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: a fixed seven-day window, read only
+          <span key={i}>{MOODS[Math.min(4, Math.max(0, m.severity))]}</span>
+        ))}</dd></div>
         {o.latestLabs && <div><dt>{t('cmLabs')}</dt><dd>WBC {o.latestLabs.wbc.toLocaleString()}</dd></div>}
       </dl>
     </Card>

@@ -77,7 +77,7 @@ export default function Settings() {
           <p className="wl-strong">{s.user.displayName}</p>
           <p className="wl-muted wl-small">{t(roleKey(s.role))} · {s.user.email}</p>
         </div>
-        <button className="wl-btn wl-btn-ghost" onClick={s.logout}><LogOut size={16} aria-hidden="true" />{t('logout')}</button>
+        <button type="button" className="wl-btn wl-btn-ghost" onClick={s.logout}><LogOut size={16} aria-hidden="true" />{t('logout')}</button>
       </motion.div>
 
       <StageSettingsCard />
@@ -131,7 +131,7 @@ export default function Settings() {
 
       <motion.div className="wl-save-bar" variants={rise}>
         {status === 'error' && <span className="wl-form-err" role="alert">{t('errorGeneric')}</span>}
-        <button className="wl-btn wl-btn-primary" onClick={save} disabled={status === 'saving'}>{status === 'saved' ? t('saved') : t('save')}</button>
+        <button type="button" className="wl-btn wl-btn-primary" onClick={save} disabled={status === 'saving'}>{status === 'saved' ? t('saved') : t('save')}</button>
       </motion.div>
     </Page>
   );

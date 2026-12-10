@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type SubmitEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { FileText, NotebookPen, Printer, Siren, Sparkles, X } from 'lucide-react';
 import { apiGet, apiPost, loadLocal, num, pickArray, saveLocal, seed, type Lang } from './shared/api';
@@ -6,6 +6,7 @@ import { Card, OfflineNote, Page, PageHero, SectionTitle, ui } from './shared/ui
 import { PatternTimeline, episodes } from './allergy/PatternTimeline';
 import ReferenceBadge from '../../components/ReferenceBadge';
 import s from './allergy/allergy.module.css';
+import { radioKeys } from '../../lib/a11y';
 
 interface Entry {
   id: string;
@@ -159,7 +160,7 @@ export default function AllergyPage({ circleId, lang }: { circleId: string; lang
     };
   }, [circleId, localKey]);
 
-  const submit = (e: FormEvent) => {
+  const submit = (e: SubmitEvent) => {
     e.preventDefault();
     const entry: Entry = { id: `local-${Date.now()}`, kind, severity: sev, note: note.trim(), loggedAt: new Date().toISOString() };
     setEntries((prev) => [entry, ...prev]);
@@ -200,7 +201,7 @@ export default function AllergyPage({ circleId, lang }: { circleId: string; lang
       <PatternTimeline lang={lang} />
 
       <div className={s.summaryCta}>
-        <button className={ui.btn} onClick={openSummary} disabled={loading}>
+        <button type="button" className={ui.btn} onClick={openSummary} disabled={loading}>
           <FileText size={18} aria-hidden /> {t.summaryBtn}
         </button>
       </div>
@@ -227,8 +228,9 @@ export default function AllergyPage({ circleId, lang }: { circleId: string; lang
         <form className={s.form} onSubmit={submit}>
           <fieldset className={s.fieldset}>
             <legend>{t.kind}</legend>
-            <div className={ui.chips} role="radiogroup">
+            <div className={ui.chips} role="radiogroup" onKeyDown={radioKeys}>
               {KINDS.map((k) => (
+                // biome-ignore lint/a11y/useSemanticElements: styled ARIA radio group; radioKeys adds the arrow-key behaviour of native radios
                 <button type="button" key={k} role="radio" aria-checked={kind === k} className={ui.chip} onClick={() => setKind(k)}>
                   {t.kinds[k]}
                 </button>
@@ -246,8 +248,9 @@ export default function AllergyPage({ circleId, lang }: { circleId: string; lang
             <legend>
               {t.severity}{lang === 'zh-TW' ? '：' : ': '}<strong>{sev}</strong> · {t.sev[sev]}
             </legend>
-            <div className={s.sevRow} role="radiogroup" aria-label={t.severity}>
+            <div className={s.sevRow} role="radiogroup" onKeyDown={radioKeys} aria-label={t.severity}>
               {t.sev.map((label, i) => (
+                // biome-ignore lint/a11y/useSemanticElements: styled ARIA radio group; radioKeys adds the arrow-key behaviour of native radios
                 <button
                   type="button"
                   key={label}
@@ -311,10 +314,10 @@ function Summary({ lang, entries, serverText, onClose }: { lang: Lang; entries: 
   return (
     <article className={s.sheet} aria-labelledby="sheet-title">
       <div className={s.sheetTools}>
-        <button className={ui.btn} onClick={() => window.print()}>
+        <button type="button" className={ui.btn} onClick={() => window.print()}>
           <Printer size={16} aria-hidden /> {t.print}
         </button>
-        <button className={ui.btnGhost} onClick={onClose} aria-label={t.close}>
+        <button type="button" className={ui.btnGhost} onClick={onClose} aria-label={t.close}>
           <X size={16} aria-hidden />
         </button>
       </div>

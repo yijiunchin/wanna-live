@@ -85,7 +85,7 @@ export function PatternTimeline({ lang }: { lang: Lang }) {
           <h2 id="pattern-title">{t.title}</h2>
           <p className={s.muted}>{t.sub}</p>
         </div>
-        <button className={ui.btnGhost} onClick={() => setRun((n) => n + 1)} aria-label={t.replay}>
+        <button type="button" className={ui.btnGhost} onClick={() => setRun((n) => n + 1)} aria-label={t.replay}>
           <RotateCcw size={16} aria-hidden />
         </button>
       </div>
@@ -109,7 +109,7 @@ export function PatternTimeline({ lang }: { lang: Lang }) {
                 </motion.div>
 
                 <div className={s.connector} aria-hidden>
-                  <svg viewBox="0 0 100 24" preserveAspectRatio="none" className={s.arrowSvg}>
+                  <svg viewBox="0 0 100 24" preserveAspectRatio="none" className={s.arrowSvg} aria-hidden="true">
                     <motion.path
                       d="M2 12 H92"
                       className={s.arrowPath}

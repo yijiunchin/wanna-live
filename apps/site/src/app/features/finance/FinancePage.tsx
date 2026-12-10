@@ -9,6 +9,7 @@ import { runEstimate } from './lib/estimate';
 import { receiptEvents } from './lib/receipts';
 import ReferenceBadge from '../../components/ReferenceBadge';
 import s from './finance.module.css';
+import { radioKeys } from '../../lib/a11y';
 
 interface Ev {
   id: number;
@@ -121,7 +122,7 @@ const T = {
   },
 } as const;
 
-const ntd = (v: number) => `${v < 0 ? "-" : ""}NT\$${Math.abs(Math.round(v)).toLocaleString()}`;
+const ntd = (v: number) => `${v < 0 ? "-" : ""}NT$${Math.abs(Math.round(v)).toLocaleString()}`;
 const short = (v: number) => (Math.abs(v) >= 10000 ? `${Math.round(v / 1000)}k` : String(Math.round(v)));
 
 function NumField(props: { label: string; value: string; onChange: (v: string) => void; hint?: string; placeholder?: string; prefix?: string; suffix?: string }) {
@@ -146,6 +147,9 @@ function NumField(props: { label: string; value: string; onChange: (v: string) =
   );
 }
 
+/** 把輸入框的字串轉成數字，非數字當成 0。 */
+const n = (v: string) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+
 export default function FinancePage({ lang }: { circleId: string; lang: 'zh-TW' | 'en' }) {
   const t = T[lang];
   const c = useThemeColors();
@@ -160,7 +164,6 @@ export default function FinancePage({ lang }: { circleId: string; lang: 'zh-TW' 
   const [events, setEvents] = useState<Ev[]>([]);
   const [fromReceipts, setFromReceipts] = useState(false);
 
-  const n = (v: string) => (Number.isFinite(Number(v)) ? Number(v) : 0);
   const dayCount = Math.max(1, Math.min(3650, Math.round(n(days)) || 1));
 
   const { result, fallback } = useMemo(
@@ -208,9 +211,10 @@ export default function FinancePage({ lang }: { circleId: string; lang: 'zh-TW' 
         <div className={s.form}>
           <div className={ui.field}>
             <span>{t.days}</span>
-            <div className={ui.chips} role="radiogroup">
+            <div className={ui.chips} role="radiogroup" onKeyDown={radioKeys}>
               {[30, 90, 180, 365].map((d) => (
-                <button key={d} role="radio" aria-checked={dayCount === d} className={ui.chip} onClick={() => setDays(String(d))}>
+                // biome-ignore lint/a11y/useSemanticElements: styled ARIA radio group; radioKeys adds the arrow-key behaviour of native radios
+                <button type="button" key={d} role="radio" aria-checked={dayCount === d} className={ui.chip} onClick={() => setDays(String(d))}>
                   {d} {t.daysUnit}
                 </button>
               ))}
@@ -236,7 +240,7 @@ export default function FinancePage({ lang }: { circleId: string; lang: 'zh-TW' 
               <Receipt size={14} aria-hidden /> {lang === 'zh-TW' ? t.drugNote : T.en.drugNote}
             </p>
             {!drug && (
-              <button
+              <button type="button"
                 className={ui.btnSoft}
                 onClick={() => {
                   setDrug(String(STATED_DAILY));
@@ -268,9 +272,10 @@ export default function FinancePage({ lang }: { circleId: string; lang: 'zh-TW' 
               {events.map((e) => (
                 <motion.div key={e.id} className={s.eventRow} initial={reduce ? false : { opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={reduce ? undefined : { opacity: 0, height: 0 }}>
                   <div className={s.eventGrid}>
-                    <div className={`${ui.chips} ${s.kindToggle}`} role="radiogroup">
+                    <div className={`${ui.chips} ${s.kindToggle}`} role="radiogroup" onKeyDown={radioKeys}>
                       {(['out', 'in'] as const).map((k) => (
-                        <button key={k} role="radio" aria-checked={e.kind === k} className={ui.chip} onClick={() => patchEvent(e.id, { kind: k })}>
+                        // biome-ignore lint/a11y/useSemanticElements: styled ARIA radio group; radioKeys adds the arrow-key behaviour of native radios
+                        <button type="button" key={k} role="radio" aria-checked={e.kind === k} className={ui.chip} onClick={() => patchEvent(e.id, { kind: k })}>
                           {k === 'out' ? t.evOut : t.evIn}
                         </button>
                       ))}
@@ -287,7 +292,7 @@ export default function FinancePage({ lang }: { circleId: string; lang: 'zh-TW' 
                       {t.evLabel}
                       <input className={ui.input} value={e.label} onChange={(x) => patchEvent(e.id, { label: x.target.value })} />
                     </label>
-                    <button className={s.remove} onClick={() => setEvents((list) => list.filter((x) => x.id !== e.id))} aria-label={t.evRemove}>
+                    <button type="button" className={s.remove} onClick={() => setEvents((list) => list.filter((x) => x.id !== e.id))} aria-label={t.evRemove}>
                       <Trash2 size={18} />
                     </button>
                   </div>
@@ -295,10 +300,10 @@ export default function FinancePage({ lang }: { circleId: string; lang: 'zh-TW' 
               ))}
             </AnimatePresence>
             <div className={s.evActions}>
-              <button className={ui.btnGhost} onClick={addEvent}>
+              <button type="button" className={ui.btnGhost} onClick={addEvent}>
                 <Plus size={16} aria-hidden /> {t.evAdd}
               </button>
-              <button className={ui.btnGhost} onClick={loadReceipts}>
+              <button type="button" className={ui.btnGhost} onClick={loadReceipts}>
                 <Receipt size={16} aria-hidden /> {t.receiptsTry}
               </button>
             </div>

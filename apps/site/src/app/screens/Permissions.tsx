@@ -140,7 +140,7 @@ export default function Permissions() {
           <p className="wl-muted wl-small">{t.presetHint}</p>
           <div className="wl-perm-presets">
             {roles.map((r) => (
-              <button key={r} className="wl-chip-btn" onClick={() => preset(r)}>
+              <button type="button" key={r} className="wl-chip-btn" onClick={() => preset(r)}>
                 {ti(roleKey(r))}：{DEFAULT_SCOPES[r].map((sc) => ti(scopeKey(sc))).join('、')}
               </button>
             ))}

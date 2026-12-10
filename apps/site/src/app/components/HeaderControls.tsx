@@ -33,10 +33,10 @@ export default function HeaderControls({ showSettings = false, showGuide = true 
           <BookOpen size={16} aria-hidden="true" /><span>{t('userGuide')}</span>
         </a>
       )}
-      <button className="wl-chip-btn" onClick={() => setLang(lang === 'zh-TW' ? 'en' : 'zh-TW')} aria-label={t('langLabel')} lang={lang === 'zh-TW' ? 'en' : 'zh-TW'}>
+      <button type="button" className="wl-chip-btn" onClick={() => setLang(lang === 'zh-TW' ? 'en' : 'zh-TW')} aria-label={t('langLabel')} lang={lang === 'zh-TW' ? 'en' : 'zh-TW'}>
         <Languages size={16} aria-hidden="true" /><span>{t('langToggle')}</span>
       </button>
-      <button className="wl-icon-btn" title={themeName} aria-label={`${t('themeLabel')}: ${themeName}`} onClick={() => setThemeEverywhere(next[theme])}>
+      <button type="button" className="wl-icon-btn" title={themeName} aria-label={`${t('themeLabel')}: ${themeName}`} onClick={() => setThemeEverywhere(next[theme])}>
         <ThemeIcon size={18} aria-hidden="true" />
       </button>
       {showSettings && (

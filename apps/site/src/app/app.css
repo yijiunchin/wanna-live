@@ -20,7 +20,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .wl-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: flex-end; }
 .wl-eyebrow { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wl-sunrise-strong); font-weight: 700; }
 .wl-lead { color: var(--wl-text-muted); margin-top: 0.4rem; max-width: 40rem; }
-.wl-skip { position: absolute; left: -999px; top: 0.5rem; z-index: 100; background: var(--wl-bg-elevated); padding: 0.5rem 1rem; border-radius: var(--wl-radius-sm); }
+.wl-skip { position: absolute; left: -999px; top: 0.5rem; z-index: 100; background: var(--wl-bg-elevated); color: var(--wl-text); font: inherit; border: 1px solid var(--wl-border); cursor: pointer; padding: 0.5rem 1rem; border-radius: var(--wl-radius-sm); }
 .wl-skip:focus { left: 0.5rem; }
 
 /* ---------- boot / loading ---------- */

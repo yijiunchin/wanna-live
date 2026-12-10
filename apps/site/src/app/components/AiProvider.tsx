@@ -71,9 +71,10 @@ export default function AiProviderSettings({ onSaved }: { onSaved?: () => void }
       </div>
       {test.msg && <p className={`wl-small ${test.state === 'fail' ? 'wl-form-err' : 'wl-ok'}`} role="status">{test.msg}</p>}
       {models && models.length > 0 && (
-        <div className="wl-model-chips" role="list" aria-label={t('aiModel')}>
+        <div className="wl-model-chips">
+          <span className="wl-sr">{t('aiModel')}</span>
           {models.slice(0, 12).map((m) => (
-            <button type="button" role="listitem" key={m.id} className={`wl-model-chip${m.id === model ? ' on' : ''}`} onClick={() => setModel(m.id)} title={m.name ?? m.id}>{m.id}</button>
+            <button type="button" key={m.id} aria-pressed={m.id === model} className={`wl-model-chip${m.id === model ? ' on' : ''}`} onClick={() => setModel(m.id)} title={m.name ?? m.id}>{m.id}</button>
           ))}
         </div>
       )}

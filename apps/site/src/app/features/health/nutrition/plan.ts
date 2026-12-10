@@ -66,7 +66,7 @@ export function normalizePlan(json: unknown): Meal[] | null {
     if (p && typeof p === 'object') src = p;
   }
   const arr = pickArray(src, 'meals', 'items', 'menu');
-  if (!arr || !arr.length) return null;
+  if (!arr?.length) return null;
   const out: Meal[] = [];
   arr.forEach((raw, i) => {
     const r = raw as Record<string, unknown>;
@@ -111,7 +111,7 @@ export function planExtras(json: unknown): ServerExtras {
     ? (r.inpatientReminders as Record<string, unknown>[]).filter((x) => typeof x.time === 'string' && typeof x.zh === 'string').map((x) => ({ time: String(x.time), zh: String(x.zh), en: String(x.en ?? x.zh) }))
     : null;
   const h = (r.hydration && typeof r.hydration === 'object' ? r.hydration : {}) as Record<string, unknown>;
-  return { reminders: rem && rem.length ? rem : null, hydrationZh: typeof h.noteZh === 'string' ? h.noteZh : null, hydrationEn: typeof h.noteEn === 'string' ? h.noteEn : null };
+  return { reminders: rem?.length ? rem : null, hydrationZh: typeof h.noteZh === 'string' ? h.noteZh : null, hydrationEn: typeof h.noteEn === 'string' ? h.noteEn : null };
 }
 
 export const AVOID = seed.nutrition.avoid;

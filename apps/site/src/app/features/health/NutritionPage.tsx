@@ -9,6 +9,7 @@ import {
 } from './nutrition/plan';
 import ReferenceBadge from '../../components/ReferenceBadge';
 import s from './nutrition/nutrition.module.css';
+import { radioKeys } from '../../lib/a11y';
 
 const PCTS = [0, 25, 50, 75, 100];
 
@@ -206,7 +207,6 @@ export default function NutritionPage({ circleId, lang }: { circleId: string; la
   const proteinMeals = menu.filter((m) => m.protein);
   const proteinDone = proteinMeals.reduce((sum, m) => sum + (log.eaten[m.id] ?? 0) / 100, 0);
   const proteinPct = proteinMeals.length ? proteinDone / proteinMeals.length : 0;
-  const waterPct = log.goal ? Math.min(1, log.water / log.goal) : 0;
 
   const reminders = useMemo(() => {
     type R = { id: string; time: string; label: string; icon: 'weigh' | 'meal' | 'water' };
@@ -234,7 +234,7 @@ export default function NutritionPage({ circleId, lang }: { circleId: string; la
   return (
     <Page>
       <PageHero icon={<Soup size={26} />} eyebrow={t.eyebrow} title={t.title} lead={t.lead} tone="gold">
-        <button className={s.modeSwitch} role="switch" aria-checked={inpatient} onClick={toggleInpatient}>
+        <button type="button" className={s.modeSwitch} role="switch" aria-checked={inpatient} onClick={toggleInpatient}>
           <span className={s.modeTrack} aria-hidden>
             <motion.span className={s.modeThumb} layout={!reduce} transition={{ type: 'spring', stiffness: 500, damping: 30 }}>
               <BedDouble size={14} />
@@ -280,7 +280,7 @@ export default function NutritionPage({ circleId, lang }: { circleId: string; la
                 {reminders.map((r) => {
                   const done = !!log.done[r.id];
                   return (
-                    <button key={r.id} className={`${s.reminder} ${s[`r_${r.icon}`]}`} aria-pressed={done} onClick={() => update((l) => ({ ...l, done: { ...l.done, [r.id]: !done } }))}>
+                    <button type="button" key={r.id} className={`${s.reminder} ${s[`r_${r.icon}`]}`} aria-pressed={done} onClick={() => update((l) => ({ ...l, done: { ...l.done, [r.id]: !done } }))}>
                       {r.icon === 'weigh' ? <Scale size={14} aria-hidden /> : r.icon === 'water' ? <GlassWater size={14} aria-hidden /> : <UtensilsCrossed size={14} aria-hidden />}
                       <span className={s.rTime}>{r.time}</span> {r.label}
                       {done && <Check size={14} aria-hidden />}
@@ -306,14 +306,15 @@ export default function NutritionPage({ circleId, lang }: { circleId: string; la
                   </div>
                   <div className={s.cups} aria-hidden>
                     {Array.from({ length: log.goal }).map((_, i) => (
+                      // biome-ignore lint/suspicious/noArrayIndexKey: one cup per slot, the slot number is the identity
                       <motion.span key={i} className={`${s.cup} ${i < log.water ? s.cupFull : ''}`} animate={i < log.water && !reduce ? { scale: [1, 1.2, 1] } : undefined} />
                     ))}
                   </div>
                   <div className={s.waterBtns}>
-                    <button className={ui.btnGhost} onClick={() => update((l) => ({ ...l, water: Math.max(0, l.water - 1) }))} aria-label="-1">
+                    <button type="button" className={ui.btnGhost} onClick={() => update((l) => ({ ...l, water: Math.max(0, l.water - 1) }))} aria-label="-1">
                       <Minus size={16} />
                     </button>
-                    <button className={ui.btn} onClick={() => update((l) => ({ ...l, water: l.water + 1 }))}>
+                    <button type="button" className={ui.btn} onClick={() => update((l) => ({ ...l, water: l.water + 1 }))}>
                       <Plus size={16} aria-hidden /> {lang === 'zh-TW' ? '喝了一杯' : 'One cup'}
                     </button>
                   </div>
@@ -359,7 +360,7 @@ export default function NutritionPage({ circleId, lang }: { circleId: string; la
           {t.planTitle}
         </SectionTitle>
         {Object.keys(custom).length > 0 && (
-          <button className={`${ui.btnGhost} ${s.resetAll}`} onClick={resetAll}>
+          <button type="button" className={`${ui.btnGhost} ${s.resetAll}`} onClick={resetAll}>
             <RotateCcw size={14} aria-hidden /> {t.resetAll}
           </button>
         )}
@@ -380,7 +381,7 @@ export default function NutritionPage({ circleId, lang }: { circleId: string; la
                   )}
                   {m.custom && <span className={`${s.tag} ${s.tagCustom}`}>{t.customTag}</span>}
                   {editing !== m.id && (
-                    <button className={s.editBtn} onClick={() => setEditing(m.id)} aria-label={`${t.slots[m.slot]} ${t.edit}`}>
+                    <button type="button" className={s.editBtn} onClick={() => setEditing(m.id)} aria-label={`${t.slots[m.slot]} ${t.edit}`}>
                       <Pencil size={14} aria-hidden /> {t.edit}
                     </button>
                   )}
@@ -397,6 +398,7 @@ export default function NutritionPage({ circleId, lang }: { circleId: string; la
                   <>
                     <ul className={s.dishes}>
                       {m.dishes.map((x, j) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: a menu can list the same dish twice, so the position is part of the key
                         <li key={`${x.zh}-${j}`} className={`${s.dish} ${avoidHits(`${x.zh} ${x.en}`).length ? s.dishBad : ''}`}>
                           {lang === 'zh-TW' ? x.zh : x.en}
                         </li>
@@ -409,10 +411,11 @@ export default function NutritionPage({ circleId, lang }: { circleId: string; la
                     )}
                   </>
                 )}
-                <div className={s.eatenRow} role="radiogroup" aria-label={`${t.slots[m.slot]} ${t.eaten}`}>
+                <div className={s.eatenRow} role="radiogroup" onKeyDown={radioKeys} aria-label={`${t.slots[m.slot]} ${t.eaten}`}>
                   <span className={s.muted}>{t.eaten}</span>
                   {PCTS.map((p) => (
-                    <button key={p} role="radio" aria-checked={pct === p} className={s.pctBtn} onClick={() => setEaten(m, p)}>
+                    // biome-ignore lint/a11y/useSemanticElements: styled ARIA radio group; radioKeys adds the arrow-key behaviour of native radios
+                    <button type="button" key={p} role="radio" aria-checked={pct === p} className={s.pctBtn} onClick={() => setEaten(m, p)}>
                       <span className={s.bowl} aria-hidden>
                         <span className={s.bowlFill} style={{ height: `${p}%` }} />
                       </span>
@@ -484,7 +487,7 @@ function MealEditor({ meal, lang, onSave, onReset, onCancel }: { meal: Meal; lan
             {draft.map((x) => (
               <li key={x} className={`${s.dish} ${avoidHits(x).length ? s.dishBad : ''}`}>
                 {x}
-                <button className={s.dishX} onClick={() => setDraft((cur) => cur.filter((y) => y !== x))} aria-label={t.remove(x)}>
+                <button type="button" className={s.dishX} onClick={() => setDraft((cur) => cur.filter((y) => y !== x))} aria-label={t.remove(x)}>
                   <X size={12} aria-hidden />
                 </button>
               </li>
@@ -525,21 +528,21 @@ function MealEditor({ meal, lang, onSave, onReset, onCancel }: { meal: Meal; lan
         <span className={s.muted}>{t.suggestHint}</span>
         <div className={s.recs}>
           {recs.map((x) => (
-            <button key={x.zh} className={s.rec} onClick={() => add(zh ? x.zh : x.en)}>
+            <button type="button" key={x.zh} className={s.rec} onClick={() => add(zh ? x.zh : x.en)}>
               <Plus size={12} aria-hidden /> {zh ? x.zh : x.en}
             </button>
           ))}
         </div>
       </aside>
       <div className={s.editorActions}>
-        <button className={ui.btn} onClick={() => onSave(typed.trim() ? [...draft, ...typed.split(/[、，,;；]/).map((x) => x.trim()).filter((x) => x && !draft.includes(x))] : draft)}>
+        <button type="button" className={ui.btn} onClick={() => onSave(typed.trim() ? [...draft, ...typed.split(/[、，,;；]/).map((x) => x.trim()).filter((x) => x && !draft.includes(x))] : draft)}>
           <Check size={14} aria-hidden /> {t.save}
         </button>
-        <button className={ui.btnGhost} onClick={onCancel}>
+        <button type="button" className={ui.btnGhost} onClick={onCancel}>
           {t.cancel}
         </button>
         {meal.custom && (
-          <button className={ui.btnGhost} onClick={onReset}>
+          <button type="button" className={ui.btnGhost} onClick={onReset}>
             <RotateCcw size={14} aria-hidden /> {t.reset}
           </button>
         )}
