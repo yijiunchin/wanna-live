@@ -65,3 +65,42 @@ Commit the `aidlc/` workspace tree — the record (state, the per-clone audit sh
 1. 新增或修改理賠、現金流等計算邏輯時，主動使用 `tdd`，優先以獨立手算案例作為預期答案。
 2. 準備回報「完成」「修好」或「測試通過」時，主動使用 `verification-before-completion`，執行對應的驗證，並回報實際結果。
 3. 當需求或模型假設還不明確，而且不同選擇會改變結果時，主動提醒使用者可以使用 `grill-with-docs`。取得使用者同意後，再開始逐題討論。
+
+# WannaLive 專案規則
+
+## 結構
+
+- `apps/site`：產品網站與 App（Astro + React）
+- `apps/docs`：文件網站（Astro Starlight，部署於 `/docs`）
+- `apps/api`：Cloudflare Worker（Hono、D1、R2、Workers AI）
+- `packages/brand`：設計 token 與 Logo
+- `packages/care`：照護領域型別與阿辰（化名）去識別化種子資料
+- `packages/finance`：照護費用模型；`reference/` 是舊版 R 模型，作為驗證答案
+- `docs/`：Markdown 原稿（`user/`、`tech/`、`glossary.json`）
+- `deliverables/`：競賽交付物（簡報、系統邊界文件、影片腳本）
+- 跨套件介面一律以 `CONTRACT.md` 為準
+
+## 資料與隱私
+
+- 嚴禁把真實姓名、病歷號、身分證號、生日、醫師姓名、電話、QR code 寫進 repo。病人一律稱「阿辰」。
+- 醫療數字必須能追溯到 `packages/care/src/seed/achen.json` 的 `source` 或文件來源；查不到就不寫。
+- 祕密（API key、token）只放 Workers secret 或 GitHub Actions secret。
+
+## 文件規範
+
+- README：`README.md` 為繁體中文，`README.en.md` 為英文，頂部互相連結。改任一份都要同步另一份。
+- 文件採 Diátaxis，原稿放 `docs/user/`（使用者文件）與 `docs/tech/`（技術文件），發布到 `https://wannalive.yijiun.com/docs`。
+- 嚴禁腦補：只記錄程式碼中實際存在的功能、API、參數與資料。
+- 繁體中文使用臺灣慣用語，遵循《中文文案排版指北》：中英文與數字之間加半形空白、全形標點、專有名詞大小寫正確。
+- 對外展示的中文文字（README、文件、網站文案、簡報）完成後要用 `humanizer-zh-tw` 潤飾。
+- 非醫療或非金融背景讀者難懂的詞，要補進 `docs/glossary.json`（唯一的名詞來源）。
+- 使用者文件與技術文件各自的細則見 `docs/user/AGENTS.md`、`docs/tech/AGENTS.md`。
+
+## Commit 與 PR
+
+- Commit 遵循 Conventional Commits，scope 見 `commitlint.config.cjs`，例如 `feat(api): add demo login`。
+- 每個並行工作用獨立 git worktree 與短命分支（`feat/<scope>-<topic>`），一個分支只改自己負責的路徑。
+- `CONTRACT.md`、`pnpm-workspace.yaml`、根目錄 `package.json`、`docs/glossary.json` 只由整合者修改；其他人需要變更時在 PR 說明中提出。
+- PR 一律 squash merge，合併前必須通過 CI（typecheck、test、build）。
+- 遵守 GitHub 使用條款：不大量自動開 PR 或 issue、不用機器人刷活動、不把他人程式碼去除授權後提交。
+- 詳細流程見 `CONTRIBUTING.md`。

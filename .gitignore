@@ -38,3 +38,14 @@ aidlc/diagnostics/
 /aidlc/spaces/default/intents/261206-all-family-cashflow/audit/
 /AWS-AI-DLC-Workshop-20261206/*.html
 **/aidlc/.aidlc-sessions/
+
+# WannaLive build output
+node_modules/
+dist/
+.astro/
+.turbo/
+.wrangler/
+.dev.vars
+*.local
+.DS_Store
+deliverables/video/*.webm

@@ -1,0 +1,76 @@
+/* WannaLive「日出」設計 token。淺色＝早晨，深色＝黎明前。
+   切換方式：<html data-theme="light|dark">；未指定時跟隨系統。 */
+:root {
+  --wl-font-sans: "Noto Sans TC", "PingFang TC", "Inter", system-ui, sans-serif;
+  --wl-font-display: "Fraunces", "Noto Serif TC", Georgia, serif;
+  --wl-radius-sm: 8px;
+  --wl-radius: 16px;
+  --wl-radius-lg: 28px;
+  --wl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --wl-dur: 480ms;
+
+  /* 早晨 */
+  --wl-bg: #fff8f1;
+  --wl-bg-elevated: #ffffff;
+  --wl-surface: #fff1e4;
+  --wl-text: #2a1e17;
+  --wl-text-muted: #7a6a5f;
+  --wl-border: #f0dccb;
+  --wl-sunrise: #f26b3a;       /* 主色：晨光橘 */
+  --wl-sunrise-strong: #d9531f;
+  --wl-gold: #f7b32b;          /* 次色：朝陽金 */
+  --wl-rose: #e8577e;          /* 情感：真人的溫度 */
+  --wl-sky: #5b7fd6;           /* 資訊 */
+  --wl-leaf: #2f9e7a;          /* 穩定／完成 */
+  --wl-alert: #d64545;         /* 立即就醫 */
+  --wl-horizon: linear-gradient(180deg, #ffe0c2 0%, #fff8f1 60%);
+  --wl-glow: radial-gradient(circle at 50% 100%, rgba(247,179,43,.45), rgba(242,107,58,0) 60%);
+  --wl-shadow: 0 10px 30px -12px rgba(150, 70, 20, 0.25);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --wl-bg: #0e1630;
+    --wl-bg-elevated: #17213f;
+    --wl-surface: #1d2950;
+    --wl-text: #f5ede6;
+    --wl-text-muted: #a9b0c8;
+    --wl-border: #2a3763;
+    --wl-sunrise: #ff8a5b;
+    --wl-sunrise-strong: #ffa47d;
+    --wl-gold: #ffc857;
+    --wl-rose: #ff7a9c;
+    --wl-sky: #8aa7ff;
+    --wl-leaf: #5fd0a8;
+    --wl-alert: #ff6b6b;
+    --wl-horizon: linear-gradient(180deg, #0a1026 0%, #1b2552 70%, #3a2a4f 100%);
+    --wl-glow: radial-gradient(circle at 50% 100%, rgba(255,138,91,.35), rgba(14,22,48,0) 60%);
+    --wl-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --wl-bg: #0e1630;
+  --wl-bg-elevated: #17213f;
+  --wl-surface: #1d2950;
+  --wl-text: #f5ede6;
+  --wl-text-muted: #a9b0c8;
+  --wl-border: #2a3763;
+  --wl-sunrise: #ff8a5b;
+  --wl-sunrise-strong: #ffa47d;
+  --wl-gold: #ffc857;
+  --wl-rose: #ff7a9c;
+  --wl-sky: #8aa7ff;
+  --wl-leaf: #5fd0a8;
+  --wl-alert: #ff6b6b;
+  --wl-horizon: linear-gradient(180deg, #0a1026 0%, #1b2552 70%, #3a2a4f 100%);
+  --wl-glow: radial-gradient(circle at 50% 100%, rgba(255,138,91,.35), rgba(14,22,48,0) 60%);
+  --wl-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --wl-dur: 0ms; }
+}

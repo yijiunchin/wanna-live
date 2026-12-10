@@ -1,0 +1,9 @@
+{
+  "name": "@wannalive/docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "astro dev", "build": "astro build", "test": "vitest run --passWithNoTests" },
+  "dependencies": { "@astrojs/starlight": "^0.30.0", "@wannalive/brand": "workspace:*", "astro": "^5.1.0", "unist-util-visit": "^5.0.0", "mdast-util-to-string": "^4.0.0" },
+  "devDependencies": { "typescript": "^5.7.0", "vitest": "^2.1.0" }
+}

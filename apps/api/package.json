@@ -1,0 +1,28 @@
+{
+  "name": "@wannalive/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:remote": "wrangler d1 migrations apply wannalive-db --remote",
+    "db:migrate:local": "wrangler d1 migrations apply wannalive-db --local"
+  },
+  "dependencies": {
+    "@wannalive/care": "workspace:*",
+    "@wannalive/finance": "workspace:*",
+    "drizzle-orm": "^0.38.0",
+    "hono": "^4.6.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241205.0",
+    "drizzle-kit": "^0.30.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0",
+    "wrangler": "^4.50.0"
+  }
+}

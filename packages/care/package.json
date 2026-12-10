@@ -1,0 +1,9 @@
+{
+  "name": "@wannalive/care",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./seed/achen.json": "./src/seed/achen.json" },
+  "scripts": { "typecheck": "tsc --noEmit", "test": "node --test --experimental-strip-types src/*.test.ts" },
+  "devDependencies": { "typescript": "^5.7.0" }
+}

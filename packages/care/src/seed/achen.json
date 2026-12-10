@@ -1,0 +1,100 @@
+{
+  "_meta": {
+    "description": "阿辰（化名）的去識別化真實病程資料。數值取自組員本人提供的病歷掃描，已移除姓名、病歷號、生日、醫師姓名、電話、QR code。日期保留以呈現真實病程。",
+    "source": "組員本人提供之出院叮囑單、處方、化療同意書、移植血球紀錄表、藥物衛教單、病人自繪過敏時序圖（原件不入 repo）",
+    "consent": "當事人同意以化名公開去識別化資料"
+  },
+  "patient": {
+    "alias": "阿辰",
+    "aliasEn": "Chen",
+    "diagnosis": "Ph+ ALL",
+    "diagnosisZh": "費城染色體陽性急性淋巴性白血病",
+    "diagnosisEn": "Philadelphia chromosome-positive acute lymphoblastic leukemia",
+    "status": "移植後維持期",
+    "maintenanceDrug": "Ponatinib (Iclusig) 15mg QD",
+    "maintenanceDailyCostTWD": null,
+    "maintenanceDailyCostNote": "當事人陳述每日約 NT$2,000 以上；正式金額待收據或健保藥價佐證後填入"
+  },
+  "timeline": [
+    { "date": "2025-08-27", "phase": "diagnosis", "titleZh": "第一次住院，確診", "titleEn": "First admission, diagnosis", "detailZh": "簽署多份研究與基因檢測同意書，確診 Ph+ ALL。", "detailEn": "Signed research and genetic-testing consents; diagnosed with Ph+ ALL." },
+    { "date": "2025-09-03", "phase": "induction", "titleZh": "誘導化療", "titleEn": "Induction chemotherapy", "detailZh": "Vincristine、Dexamethasone 加標靶藥 Dasatinib；同時使用白血球生長激素。", "detailEn": "Vincristine, dexamethasone plus the TKI dasatinib; G-CSF support." },
+    { "date": "2025-09-29", "phase": "consolidation", "titleZh": "鞏固化療 Course B", "titleEn": "Consolidation, Course B", "detailZh": "高劑量 Methotrexate、Cytarabine。", "detailEn": "High-dose methotrexate and cytarabine." },
+    { "date": "2025-10-05", "phase": "event", "titleZh": "第一次全身過敏", "titleEn": "First whole-body allergic reaction", "detailZh": "打長效白血球生長激素隔天，大片蕁麻疹加水便。", "detailEn": "Widespread hives and watery diarrhoea the day after long-acting G-CSF." },
+    { "date": "2025-11-25", "phase": "consolidation", "titleZh": "第二次住院，Course A", "titleEn": "Second admission, Course A", "detailZh": "Cyclophosphamide、Vincristine、Doxorubicin、類固醇。", "detailEn": "Cyclophosphamide, vincristine, doxorubicin, steroids." },
+    { "date": "2025-12-05", "phase": "event", "titleZh": "第二次全身過敏", "titleEn": "Second allergic reaction", "detailZh": "同樣在打長效白血球生長激素隔天發生。阿辰自己畫出時序圖找到規律。", "detailEn": "Again the day after long-acting G-CSF. Chen drew the timeline by hand and found the pattern." },
+    { "date": "2026-01-11", "phase": "discharge", "titleZh": "出院", "titleEn": "Discharged", "detailZh": "開始每天服用 Ponatinib；處方過敏欄卻寫「無；不清楚」。", "detailEn": "Started daily ponatinib; the prescription allergy field still read “none; unknown”." },
+    { "date": "2026-02-06", "phase": "transplant", "titleZh": "第三次住院，準備移植", "titleEn": "Third admission, transplant prep", "detailZh": "異體幹細胞冷凍保存、移植前調理化療。", "detailEn": "Allogeneic stem-cell cryopreservation and conditioning." },
+    { "date": "2026-03-11", "phase": "transplant", "titleZh": "半相合幹細胞移植（D0）", "titleEn": "Haploidentical stem-cell transplant (D0)", "detailZh": "移植室隔離，白血球一度降到 20。", "detailEn": "Isolation room; white cells fell to 20." },
+    { "date": "2026-03-21", "phase": "engraftment", "titleZh": "血球回升", "titleEn": "Counts recovering", "detailZh": "D+10 白血球回到 340，D+12 回到 5,100。", "detailEn": "WBC 340 on D+10, 5,100 on D+12." },
+    { "date": "2026-03-31", "phase": "discharge", "titleZh": "移植後出院", "titleEn": "Discharged after transplant", "detailZh": "8 種出院藥，其中 Cyclosporine 每 12 小時一顆。", "detailEn": "Eight discharge medicines, including cyclosporine every 12 hours." },
+    { "date": "2026-04-07", "phase": "maintenance", "titleZh": "門診追蹤與維持治療", "titleEn": "Follow-up and maintenance", "detailZh": "每天一顆標靶藥，維持生命。", "detailEn": "One targeted pill a day, to stay alive." }
+  ],
+  "bloodCounts": {
+    "unit": { "wbc": "/µL", "hb": "g/dL", "plt": "/µL" },
+    "transplantDay0": "2026-03-11",
+    "series": [
+      { "day": -8, "wbc": 2860, "hb": 11.3, "plt": 155000 },
+      { "day": -1, "wbc": 5420, "hb": 10.8, "plt": 101000 },
+      { "day": 0, "wbc": 1080, "hb": 10.4, "plt": 77000 },
+      { "day": 2, "wbc": 60, "hb": 9.8, "plt": 34000 },
+      { "day": 4, "wbc": 20, "hb": 9.2, "plt": 15000, "transfusion": "platelet" },
+      { "day": 8, "wbc": 20, "hb": 8.4, "plt": 14000, "transfusion": "platelet" },
+      { "day": 9, "wbc": 40, "hb": 8.2, "plt": 24000 },
+      { "day": 10, "wbc": 340, "hb": 8.6, "plt": 25000, "transfusion": "platelet" },
+      { "day": 11, "wbc": 1830, "hb": 8.4, "plt": 22000 },
+      { "day": 12, "wbc": 5100, "hb": 7.9, "plt": 44000 }
+    ]
+  },
+  "medications": [
+    { "id": "ponatinib", "name": "Iclusig", "generic": "Ponatinib", "dose": "15mg", "frequency": "QD", "timesPerDay": 1, "route": "oral", "days": 71, "purposeZh": "標靶藥，維持治療", "purposeEn": "Targeted maintenance therapy", "notesZh": "每天固定時間服用。", "notesEn": "Same time every day." },
+    { "id": "cyclosporine", "name": "Sandimmun Neoral", "generic": "Cyclosporine", "dose": "100mg", "frequency": "Q12H", "timesPerDay": 2, "route": "oral", "days": 8, "purposeZh": "抗排斥", "purposeEn": "Prevents graft rejection", "notesZh": "每 12 小時固定時間；不可自行停藥。", "notesEn": "Every 12 hours at fixed times; never stop on your own." },
+    { "id": "baktar", "name": "Baktar", "generic": "Co-trimoxazole", "dose": "400mg", "frequency": "QD", "timesPerDay": 1, "route": "oral", "days": 8, "purposeZh": "預防肺囊蟲感染", "purposeEn": "Prevents pneumocystis infection" },
+    { "id": "valtrex", "name": "Valtrex", "generic": "Valacyclovir", "dose": "500mg", "frequency": "QD", "timesPerDay": 1, "route": "oral", "days": 8, "purposeZh": "預防皰疹病毒", "purposeEn": "Prevents herpes virus" },
+    { "id": "folic", "name": "Folic Acid", "generic": "Folic acid", "dose": "5mg", "frequency": "QD", "timesPerDay": 1, "route": "oral", "days": 8, "purposeZh": "補充葉酸", "purposeEn": "Folate supplement" },
+    { "id": "mgo", "name": "MgO", "generic": "Magnesium oxide", "dose": "250mg x2", "frequency": "TID", "timesPerDay": 3, "route": "oral", "days": 8, "purposeZh": "補鎂、軟便", "purposeEn": "Magnesium, stool softener" },
+    { "id": "kedifen", "name": "Kedifen 0.025%", "generic": "Ketotifen eye drops", "dose": "1 drop each eye", "frequency": "BID", "timesPerDay": 2, "route": "eye", "days": 8, "purposeZh": "眼睛過敏", "purposeEn": "Eye allergy" },
+    { "id": "olanzapine", "name": "Zyprexa Zydis", "generic": "Olanzapine", "dose": "5mg", "frequency": "PRN BID", "timesPerDay": 0, "route": "oral-dispersible", "days": 8, "purposeZh": "止吐（需要時）", "purposeEn": "Anti-nausea, as needed" }
+  ],
+  "medicationRules": [
+    { "id": "missed-dose", "kind": "missed-dose", "textZh": "一天兩次的藥，6 小時內想起來就補吃；一天一次的藥，12 小時內補吃。不可一次吃兩倍。漏吃兩次以上要告訴醫師。", "textEn": "Twice-daily: take it if within 6 hours. Once-daily: within 12 hours. Never double up. Tell your doctor after two or more missed doses.", "source": "醫院用藥教育單（Cyclosporine）" },
+    { "id": "spacing-tki", "kind": "spacing", "textZh": "Dasatinib 和氧化鎂、胃藥至少間隔 2 小時。", "textEn": "Keep dasatinib at least 2 hours apart from magnesium oxide and antacids.", "source": "住院重要藥物注意事項" },
+    { "id": "fixed-time-csa", "kind": "timing", "textZh": "Cyclosporine 每天固定時間吃，不可自行停藥或改劑量。", "textEn": "Take cyclosporine at fixed times; never stop or change the dose yourself.", "source": "醫院用藥教育單（Cyclosporine）" },
+    { "id": "steroid-meal", "kind": "timing", "textZh": "Dexamethasone 飯後吃。", "textEn": "Take dexamethasone after meals.", "source": "住院重要藥物注意事項" }
+  ],
+  "nutrition": {
+    "avoid": [
+      { "id": "grapefruit", "zh": "葡萄柚、柚子", "en": "Grapefruit and pomelo", "reasonZh": "會影響 Cyclosporine 和標靶藥的血中濃度", "reasonEn": "Changes blood levels of cyclosporine and TKIs", "source": "醫院用藥教育單" },
+      { "id": "raw", "zh": "生食、沒煮熟的肉和蛋", "en": "Raw or undercooked meat and eggs", "reasonZh": "白血球低時容易感染", "reasonEn": "Infection risk when white cells are low", "source": "住院重要藥物注意事項" },
+      { "id": "alcohol", "zh": "酒精與菸", "en": "Alcohol and smoking", "reasonZh": "用藥教育單明確禁止", "reasonEn": "Explicitly prohibited on the drug leaflet", "source": "醫院用藥教育單" },
+      { "id": "herbal", "zh": "中草藥、保健食品（先問醫師）", "en": "Herbal remedies and supplements (ask first)", "reasonZh": "可能和藥物交互作用；衛教單手寫註記包含黃連", "reasonEn": "May interact with medicines; leaflet note mentions coptis", "source": "住院重要藥物注意事項" }
+    ],
+    "principles": [
+      { "zh": "少量多餐、清淡飲食", "en": "Small, frequent, light meals" },
+      { "zh": "多喝水，每天量體重，留意水腫", "en": "Drink plenty of water; weigh yourself daily to catch fluid build-up" },
+      { "zh": "吃類固醇時食慾變好、血糖可能升高", "en": "Steroids raise appetite and may raise blood sugar" },
+      { "zh": "噁心、腹瀉時補充水分與電解質", "en": "Replace fluids and electrolytes when nauseous or with diarrhoea" }
+    ],
+    "conflictNote": {
+      "zh": "出院叮囑單寫「飲食無特殊限制」，藥物衛教單卻列了好幾項禁忌。WannaLive 把兩份資訊放在一起看。",
+      "en": "The discharge sheet said “no dietary restrictions”, while the drug leaflets listed several. WannaLive puts both side by side."
+    }
+  },
+  "redFlags": [
+    { "level": "er", "zh": "發燒、發冷", "en": "Fever or chills" },
+    { "level": "er", "zh": "呼吸急促、喘鳴", "en": "Shortness of breath or wheezing" },
+    { "level": "er", "zh": "癲癇", "en": "Seizure" },
+    { "level": "er", "zh": "血便、血尿、流血不止、大範圍瘀青", "en": "Blood in stool or urine, bleeding that won't stop, large bruises" },
+    { "level": "tell-doctor", "zh": "手抖、牙齦發炎", "en": "Hand tremor, inflamed gums" }
+  ],
+  "allergyEvents": [
+    { "date": "2025-10-04", "trigger": "Pegfilgrastim biosimilar (Fulphila)", "kind": "injection" },
+    { "date": "2025-10-05", "symptomsZh": "頸部到大腿大片蕁麻疹、微燒、水便 5 次", "symptomsEn": "Hives from neck to thighs, low fever, 5 watery stools", "reliefZh": "Diphenhydramine 靜脈注射後消退", "reliefEn": "Settled after IV diphenhydramine" },
+    { "date": "2025-12-04", "trigger": "Pegfilgrastim biosimilar (Fulphila)", "kind": "injection" },
+    { "date": "2025-12-05", "symptomsZh": "臉、頸、大腿蕁麻疹，傍晚復發合併水便", "symptomsEn": "Hives on face, neck and thighs; recurred in the evening with diarrhoea", "reliefZh": "多次抗組織胺後消退", "reliefEn": "Settled after repeated antihistamines" }
+  ],
+  "appointments": [
+    { "date": "2026-01-19", "dept": "血液腫瘤科", "deptEn": "Haematology-oncology", "fasting": false, "note": "抽血" },
+    { "date": "2026-02-02", "dept": "血液腫瘤科", "deptEn": "Haematology-oncology", "fasting": true, "note": "空腹 8 小時，可喝白開水" },
+    { "date": "2026-04-07", "dept": "血液腫瘤部", "deptEn": "Haematology-oncology", "fasting": false, "note": "移植後第一次回診" }
+  ]
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" role="img" aria-label="WannaLive">
+  <defs>
+    <linearGradient id="wl-sun2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7B32B"/>
+      <stop offset="1" stop-color="#F26B3A"/>
+    </linearGradient>
+    <clipPath id="wl-above2"><rect x="0" y="0" width="64" height="40"/></clipPath>
+  </defs>
+  <circle cx="32" cy="40" r="17" fill="url(#wl-sun2)" clip-path="url(#wl-above2)"/>
+  <path d="M4 40 H20 L25 30 L30 50 L35 18 L40 40 H60" fill="none" stroke="#F26B3A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="44" font-family="Fraunces, Georgia, serif" font-size="32" font-weight="600" fill="currentColor">Wanna<tspan fill="#F26B3A">Live</tspan></text>
+</svg>

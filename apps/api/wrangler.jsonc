@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wannalive",
+  "account_id": "05f3506fbce39765993cba10adb9a70b",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [{ "pattern": "wannalive.yijiun.com", "custom_domain": true }],
+  "assets": {
+    "directory": "../../dist/public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "wannalive-db", "database_id": "e9e48e10-375e-4996-aa0c-0b654560eda4", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "wannalive-uploads" }],
+  "ai": { "binding": "AI" },
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "observability": { "enabled": true }
+}
