@@ -21,7 +21,7 @@ The medicine rules, food restrictions and warning signs in these docs and in the
 
 ## Cost estimates aren't financial advice
 
-Care cost estimates depend on what you enter and are only a planning aid. They are not financial, insurance or legal advice.
+Treatment cost estimates depend on what you enter and are only a planning aid. They are not financial, insurance or legal advice.
 
 ## Emergencies
 

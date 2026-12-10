@@ -206,7 +206,12 @@ h1#_top {
 .wl-term__tip {
   z-index: 1000;
 }
-:where(main, .main-pane):has(.wl-term:is(:hover, :focus, :focus-within)),
+/* 主內容欄只拉到目錄（--sl-z-index-toc）與側欄之上、頂部導覽列（--sl-z-index-navbar）之下，
+   往下捲動時提示框才不會蓋過頂部導覽列。 */
+:where(main, .main-pane):has(.wl-term:is(:hover, :focus, :focus-within)) {
+  position: relative;
+  z-index: calc(var(--sl-z-index-navbar, 10) - 1);
+}
 .sl-markdown-content :has(> .wl-term:is(:hover, :focus, :focus-within)),
 .sl-markdown-content :has(.wl-term:is(:hover, :focus, :focus-within)) {
   position: relative;

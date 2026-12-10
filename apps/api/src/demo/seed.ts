@@ -66,9 +66,9 @@ export async function reseedDemo(d: DB, now = new Date()): Promise<void> {
     roles.map((r) => ({ circleId: cid, userId: DEMO_USERS[r].id, role: r, scopes: JSON.stringify(defaultScopes(r)), relation: DEMO_USERS[r].relation, invitedAt: nowIso })),
   );
 
-  const timeline = d.insert(s.timelineEvents).values(
-    seed.timeline.map((t, i) => ({ id: `${cid}-tl-${i}`, circleId: cid, date: t.date, phase: t.phase, title: t.titleZh, detail: t.detailZh, createdBy: DEMO_USERS.patient.id })),
-  );
+  // D1 一個語句最多 100 個綁定參數：時間軸每列 8 欄，所以每 10 列分一批。
+  const tlRows = seed.timeline.map((t, i) => ({ id: `${cid}-tl-${i}`, circleId: cid, date: t.date, phase: t.phase, title: t.titleZh, detail: t.detailZh, createdBy: DEMO_USERS.patient.id }));
+  const timeline = Array.from({ length: Math.ceil(tlRows.length / 10) }, (_, k) => d.insert(s.timelineEvents).values(tlRows.slice(k * 10, k * 10 + 10)));
 
   // 用藥：以出院處方模擬「今天開始」，讓示範時看得到完整一天的用藥時間表。
   const medRows = seed.medications.map((m) => ({
@@ -154,5 +154,5 @@ export async function reseedDemo(d: DB, now = new Date()): Promise<void> {
     json: JSON.stringify({ wakeTime: '07:00', tone: 'gentle', diet: { likes: ['粥', '豆腐'], dislikes: ['苦瓜'], vegetarian: false }, inpatient: false, locale: 'zh-TW' }),
   });
 
-  await d.batch([wipe[0]!, ...wipe.slice(1), ...userInserts, circle, members, timeline, medsInsert, labs, symptoms, reminders, wall, prefs]);
+  await d.batch([wipe[0]!, ...wipe.slice(1), ...userInserts, circle, members, ...timeline, medsInsert, labs, symptoms, reminders, wall, prefs]);
 }

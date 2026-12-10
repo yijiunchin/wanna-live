@@ -34,5 +34,5 @@ WannaLive 仍在開發中，本頁依介面契約（`CONTRACT.md`）說明，實
 
 ## 接下來
 
-- [照護費用估算](/docs/user/care-cost-estimate/)
+- [治療費用估算](/docs/user/care-cost-estimate/)
 - [和 AI 個管師聊天](/docs/user/ai-case-manager/)

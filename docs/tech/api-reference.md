@@ -121,11 +121,11 @@ sidebar:
 
 安全規則見 [AI 設計與安全](/docs/tech/ai-safety/)。
 
-## 照護費用估算
+## 治療費用估算
 
 | 方法 | 路徑 | 說明 |
 |---|---|---|
-| `GET` | `/api/finance/estimate?…` | 照護費用估算，由 `packages/finance` 計算 |
+| `GET` | `/api/finance/estimate?…` | 治療費用估算，由 `packages/finance` 計算 |
 
 `CONTRACT.md` 尚未定義查詢參數的細節。`packages/finance` 的公開介面是 `estimateCareCost(input: CareCostInput): CareCostResult`：
 

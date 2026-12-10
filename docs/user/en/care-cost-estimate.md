@@ -1,5 +1,5 @@
 ---
-title: Care cost estimate
+title: Treatment cost estimate
 description: Enter your cash on hand, daily drug cost, income and spending to see how much you need up front and when money might run short.
 sidebar:
   order: 9

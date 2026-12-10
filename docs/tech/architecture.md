@@ -55,7 +55,7 @@ flowchart TB
 - WannaLive 預設呼叫 Cloudflare Workers AI 產生 AI 回覆。
 - 使用者自備金鑰時，WannaLive 改呼叫 OpenRouter、Anthropic、OpenAI 或 Gemini 其中之一。
 
-範圍內：照護時間軸、用藥與服藥紀錄、檢驗數值、症狀與過敏紀錄、餐點與營養規劃、留言牆、提醒、AI 個管師、照護費用估算、示範模式。
+範圍內：照護時間軸、用藥與服藥紀錄、檢驗數值、症狀與過敏紀錄、餐點與營養規劃、留言牆、提醒、AI 個管師、治療費用估算、示範模式。
 範圍外：診斷、調整劑量、與醫院資訊系統串接。
 
 ## 4. 解決方案策略
@@ -113,7 +113,7 @@ flowchart TB
 
 - `packages/brand`：設計 token（`tokens.css`）與 Logo。
 - `packages/care`：角色、可見範圍（`DEFAULT_SCOPES`）與小盧的去識別化種子資料。
-- `packages/finance`：照護費用模型（`estimateCareCost`）；`reference/` 是舊版 R 模型，作為驗證答案。
+- `packages/finance`：治療費用模型（`estimateCareCost`）；`reference/` 是舊版 R 模型，作為驗證答案。
 
 ## 6. 執行期視圖
 
@@ -182,7 +182,7 @@ sequenceDiagram
 
 - AI 回覆可能出錯：以紅旗預檢、固定標示「AI 產生，不取代醫療判斷」與真人確認（`assist-manager` 模式）降低風險。
 - 示範資料只有一位病人的病程，不代表其他病人。
-- 照護費用估算是模型結果，不是財務建議。
+- 治療費用估算是模型結果，不是財務建議。
 - 部署用的 GitHub Actions workflow 尚未加入 repo（規劃中）。
 
 ## 12. 名詞表

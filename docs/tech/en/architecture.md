@@ -55,7 +55,7 @@ Text version:
 - By default WannaLive calls Cloudflare Workers AI for AI replies.
 - When a user brings their own key, WannaLive calls OpenRouter, Anthropic, OpenAI or Gemini instead.
 
-In scope: care timeline, medications and dose logs, lab values, symptom and allergy logs, meals and nutrition planning, the message wall, reminders, the AI case manager, care cost estimates and demo mode.
+In scope: care timeline, medications and dose logs, lab values, symptom and allergy logs, meals and nutrition planning, the message wall, reminders, the AI case manager, treatment cost estimates and demo mode.
 Out of scope: diagnosis, dose changes and integration with hospital information systems.
 
 ## 4. Solution strategy
@@ -113,7 +113,7 @@ Shared packages:
 
 - `packages/brand`: design tokens (`tokens.css`) and logos.
 - `packages/care`: roles, scopes (`DEFAULT_SCOPES`) and Lu's de-identified seed data.
-- `packages/finance`: the care cost model (`estimateCareCost`); `reference/` holds the earlier R model used as reference answers.
+- `packages/finance`: the treatment cost model (`estimateCareCost`); `reference/` holds the earlier R model used as reference answers.
 
 ## 6. Runtime view
 
@@ -182,7 +182,7 @@ See [Architecture decision records](/docs/en/tech/adr/).
 
 - AI replies can be wrong. Red-flag prechecks, the fixed label "AI-generated, not a substitute for medical judgment" and human review (`assist-manager` mode) reduce the risk.
 - The demo data covers one patient and doesn't represent other patients.
-- Care cost estimates are model output, not financial advice.
+- Treatment cost estimates are model output, not financial advice.
 - The GitHub Actions deployment workflow isn't in the repo yet (planned).
 
 ## 12. Glossary

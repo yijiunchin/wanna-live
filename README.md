@@ -42,7 +42,7 @@ AI 負責整理、提醒和起草；情感交給真人。AI 可以提醒家人�
 | 症狀與過敏 | 記錄過敏、噁心、發燒、心情等症狀，嚴重度 0–5，可附照片；產生一頁給醫師看的過敏摘要。 |
 | AI 個管師 | 名稱是「WannaLive 個管師」，不假裝是真人，每則回覆標示「AI 產生，不取代醫療判斷」。不診斷、不改劑量；遇到紅旗症狀，第一句就請你立即就醫或聯絡病房。另有協助真人個管師的模式，草稿經真人確認才送出。 |
 | 免費 AI 與自備金鑰 | 預設使用 Cloudflare Workers AI，不必付費。也可以自備 OpenRouter、Anthropic、OpenAI 或 Gemini 的金鑰；金鑰只在該次請求使用，不寫入資料庫或日誌。 |
-| 照護費用估算 | 輸入天數、期初現金、每日藥費、每月收支、一次性事件與想守住的保留餘額，算出期初需備金額、最大缺口與第一次出現缺口的日子。 |
+| 治療費用估算 | 輸入天數、期初現金、每日藥費、每月收支、一次性事件與想守住的保留餘額，算出期初需備金額、最大缺口與第一次出現缺口的日子。 |
 | Demo 模式 | 以示範帳號登入小盧的照護圈。每次登入都重設為同一份去識別化種子資料。 |
 
 ## 架構摘要
@@ -70,7 +70,7 @@ flowchart LR
 | `apps/api` | Cloudflare Worker（Hono、D1、R2、Workers AI） |
 | `packages/brand` | 「日出」設計 token 與 Logo |
 | `packages/care` | 照護領域型別、角色預設可見範圍、小盧的種子資料 |
-| `packages/finance` | 照護費用模型；`reference/` 是舊版 R 精算模型，作為驗證答案 |
+| `packages/finance` | 治療費用模型；`reference/` 是舊版 R 精算模型，作為驗證答案 |
 | `docs/` | 文件原稿（`user/`、`tech/`、`glossary.json`） |
 
 詳見[架構文件](https://wannalive.yijiun.com/docs/tech/architecture/)與[架構決策紀錄](https://wannalive.yijiun.com/docs/tech/adr/)。

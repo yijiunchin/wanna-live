@@ -22,7 +22,7 @@ const STATED_DAILY = 2009;
 
 const T = {
   'zh-TW': {
-    eyebrow: '照護費用',
+    eyebrow: '治療費用',
     title: '錢撐得住嗎？',
     lead: '把每天的藥費、每個月的收支和幾筆大額花費放進來，看看餘額會怎麼走、什麼時候需要準備。',
     inputs: '先填幾個數字',
@@ -71,7 +71,7 @@ const T = {
     disclaimer: '這是幫忙規劃的估算，不是理財或保險建議。實際金額以收據、帳單和保單為準；需要時可以找醫院社工或個管師討論補助。',
   },
   en: {
-    eyebrow: 'Care costs',
+    eyebrow: 'Treatment costs',
     title: 'Will the money hold?',
     lead: 'Add the daily drug cost, monthly income and spending, and any big one-off costs. See how the balance moves and when to prepare.',
     inputs: 'A few numbers first',

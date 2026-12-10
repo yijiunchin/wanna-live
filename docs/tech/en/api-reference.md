@@ -121,11 +121,11 @@ Provider headers:
 
 See [AI design and safety](/docs/en/tech/ai-safety/) for the safety rules.
 
-## Care cost estimate
+## Treatment cost estimate
 
 | Method | Path | Description |
 |---|---|---|
-| `GET` | `/api/finance/estimate?…` | Care cost estimate computed by `packages/finance` |
+| `GET` | `/api/finance/estimate?…` | Treatment cost estimate computed by `packages/finance` |
 
 `CONTRACT.md` doesn't define the query parameters yet. The public interface of `packages/finance` is `estimateCareCost(input: CareCostInput): CareCostResult`:
 

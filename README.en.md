@@ -42,7 +42,7 @@ The AI organises, reminds and drafts; the warmth comes from real people. It can 
 | Symptoms and allergies | Log allergies, nausea, fever, mood and more with a 0–5 severity and an optional photo; generate a one-page allergy summary for the doctor. |
 | AI case manager | Called "WannaLive case manager". It never pretends to be human and labels every reply as AI-generated and not a substitute for medical judgement. It does not diagnose or change doses; for red-flag symptoms, its first sentence tells you to seek care or call the ward. An assist mode drafts for a human case manager, who confirms before anything is sent. |
 | Free AI, or bring your own key | Uses Cloudflare Workers AI by default at no cost. You can bring your own OpenRouter, Anthropic, OpenAI or Gemini key; it is used for that request only and never written to the database or logs. |
-| Care cost estimate | From the number of days, starting cash, daily drug cost, monthly income and living costs, one-off events and the reserve floor you want to keep, it works out the required starting cash, the largest shortfall and the first day of a shortfall. |
+| Treatment cost estimate | From the number of days, starting cash, daily drug cost, monthly income and living costs, one-off events and the reserve floor you want to keep, it works out the required starting cash, the largest shortfall and the first day of a shortfall. |
 | Demo mode | Sign in with a demo account to Lu's care circle. Every sign-in resets to the same de-identified seed data. |
 
 ## Architecture summary
@@ -70,7 +70,7 @@ Text version: every request reaches the same Worker. `/`, `/en/`, `/app/` and `/
 | `apps/api` | Cloudflare Worker (Hono, D1, R2, Workers AI) |
 | `packages/brand` | "Sunrise" design tokens and logo |
 | `packages/care` | Care domain types, default role scopes, Lu's seed data |
-| `packages/finance` | Care cost model; `reference/` holds the earlier R actuarial model used as reference answers |
+| `packages/finance` | Treatment cost model; `reference/` holds the earlier R actuarial model used as reference answers |
 | `docs/` | Docs source (`user/`, `tech/`, `glossary.json`) |
 
 See the [architecture docs](https://wannalive.yijiun.com/docs/en/tech/architecture/) and [architecture decision records](https://wannalive.yijiun.com/docs/en/tech/adr/).

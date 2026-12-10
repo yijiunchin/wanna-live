@@ -34,5 +34,5 @@ If you've turned on "reduce motion" in your system settings, WannaLive turns its
 
 ## Next steps
 
-- [Care cost estimate](/docs/en/user/care-cost-estimate/)
+- [Treatment cost estimate](/docs/en/user/care-cost-estimate/)
 - [Chat with the AI case manager](/docs/en/user/ai-case-manager/)
