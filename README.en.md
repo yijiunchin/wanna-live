@@ -84,6 +84,7 @@ pnpm install   # install dependencies for every workspace
 pnpm dev       # start each app's dev server through turbo
 pnpm build     # build all apps, then assemble dist/public with scripts/assemble.mjs
 pnpm test      # run all tests
+pnpm lint      # check the code with Biome
 pnpm deploy    # build, then deploy the apps/api Worker with wrangler (needs Cloudflare access)
 ```
 
@@ -125,7 +126,7 @@ Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md) first:
 
 - Branch from `main` with a short-lived branch (`feat/<scope>-<topic>`); use one git worktree per parallel task.
 - Commits follow Conventional Commits; scopes are listed in `commitlint.config.cjs`.
-- PRs are squash-merged and must pass `pnpm typecheck`, `pnpm test` and `pnpm build`.
+- PRs are squash-merged and must pass `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`.
 - `CONTRACT.md` is the source of truth for cross-package interfaces. Docs describe only what exists in code.
 
 ## License

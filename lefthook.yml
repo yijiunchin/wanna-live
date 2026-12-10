@@ -1,0 +1,21 @@
+# 本地 git hooks，用 `pnpm install` 時的 prepare 腳本自動安裝（lefthook install）。
+# 暫時跳過：LEFTHOOK=0 git commit ...
+pre-commit:
+  parallel: true
+  commands:
+    lint:
+      glob: "*.{js,mjs,cjs,ts,tsx,jsx,json,jsonc}"
+      run: pnpm exec biome lint --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+    typecheck:
+      glob: "*.{ts,tsx,astro}"
+      run: pnpm typecheck
+
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit {1}
+
+pre-push:
+  commands:
+    test:
+      run: pnpm test

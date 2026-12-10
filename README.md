@@ -84,6 +84,7 @@ pnpm install   # 安裝所有 workspace 的相依套件
 pnpm dev       # 以 turbo 同時啟動各 app 的開發伺服器
 pnpm build     # 建置全部 app，並用 scripts/assemble.mjs 組成 dist/public
 pnpm test      # 執行所有測試
+pnpm lint      # 用 Biome 檢查程式碼
 pnpm deploy    # 建置後以 wrangler 部署 apps/api 的 Worker（需要 Cloudflare 權限）
 ```
 
@@ -125,7 +126,7 @@ WannaLive **不是醫療器材**，不提供診斷，也不調整任何藥物劑
 
 - 從 `main` 開短命分支（`feat/<scope>-<topic>`），並行工作各用一個 git worktree。
 - Commit 遵循 Conventional Commits，scope 見 `commitlint.config.cjs`。
-- PR 一律 squash merge，合併前必須通過 `pnpm typecheck`、`pnpm test`、`pnpm build`。
+- PR 一律 squash merge，合併前必須通過 `pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build`。
 - 跨套件介面以 `CONTRACT.md` 為準。文件只寫程式碼裡實際存在的東西。
 
 ## 授權

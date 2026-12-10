@@ -28,7 +28,15 @@
 
 1. 標題沿用 commit 格式。
 2. 說明要寫：改了什麼、為什麼、怎麼驗證（貼上指令與結果）。
-3. CI 必須通過：`pnpm typecheck`、`pnpm test`、`pnpm build`。
+3. CI 必須通過：`pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build`。
+
+本地的 git hooks 由 lefthook 管理，`pnpm install` 會自動安裝：
+
+- commit 前：用 Biome 檢查暫存的檔案，並跑 `pnpm typecheck`。
+- 寫 commit 訊息時：用 commitlint 檢查格式。
+- push 前：跑 `pnpm test`。
+
+真的需要暫時跳過時，在指令前加 `LEFTHOOK=0`。
 4. 一律 squash merge，合併後刪除分支。
 5. 動到醫療數字時，附上資料來源；動到計算邏輯時，附上手算案例。
 
