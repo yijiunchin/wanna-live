@@ -10,13 +10,15 @@ export function Logo({ size = 36 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="wl-logo">
       <defs>
         <linearGradient id={`s${gid}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" style={{ stopColor: 'var(--wl-gold)' }} />
-          <stop offset="1" style={{ stopColor: 'var(--wl-sunrise)' }} />
+          <stop offset="0" stopColor="#FFD66E" />
+          <stop offset="1" stopColor="#F59E2A" />
         </linearGradient>
-        <clipPath id={`c${gid}`}><rect x="0" y="0" width="64" height="40" /></clipPath>
+        <clipPath id={`c${gid}`}><rect x="0" y="0" width="64" height="44" /></clipPath>
       </defs>
-      <circle cx="32" cy="40" r="17" fill={`url(#s${gid})`} clipPath={`url(#c${gid})`} />
-      <path d="M4 40 H20 L25 30 L30 50 L35 18 L40 40 H60" fill="none" stroke="var(--wl-sunrise)" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15" fill="#0E1630" stroke="#2E3B6B" strokeWidth="1.5" />
+      <circle cx="36" cy="38" r="15" fill={`url(#s${gid})`} clipPath={`url(#c${gid})`} />
+      <path d="M6 44H14L18 37L22 50L26 30L30 44H58" fill="none" stroke="#0E1630" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M6 44H14L18 37L22 50L26 30L30 44H58" fill="none" stroke="#FFF8F1" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

@@ -1,5 +1,5 @@
 ---
-// 品牌 Logo（心跳線成為地平線，太陽從後方升起）。顏色用 --wl-* 變數，深色模式自動切換。
+// 品牌 Logo：深藍圓角底，心電圖跳完，太陽從地平線升起。底色固定，深淺模式都清楚。
 interface Props { withText?: boolean; size?: number; animated?: boolean }
 const { withText = true, size = 34, animated = false } = Astro.props;
 const id = `lg${Math.random().toString(36).slice(2, 7)}`;
@@ -8,13 +8,15 @@ const id = `lg${Math.random().toString(36).slice(2, 7)}`;
   <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true">
     <defs>
       <linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" style="stop-color: var(--wl-gold)" />
-        <stop offset="1" style="stop-color: var(--wl-sunrise)" />
+        <stop offset="0" stop-color="#FFD66E" />
+        <stop offset="1" stop-color="#F59E2A" />
       </linearGradient>
-      <clipPath id={`${id}c`}><rect x="0" y="0" width="64" height="40" /></clipPath>
+      <clipPath id={`${id}c`}><rect x="0" y="0" width="64" height="44" /></clipPath>
     </defs>
-    <g clip-path={`url(#${id}c)`}><circle class="sun" cx="32" cy="40" r="17" fill={`url(#${id}s)`} /></g>
-    <path class="beat" d="M4 40 H20 L25 30 L30 50 L35 18 L40 40 H60" pathLength="1" fill="none" stroke="var(--wl-sunrise)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15" fill="#0E1630" stroke="#2E3B6B" stroke-width="1.5" />
+    <g clip-path={`url(#${id}c)`}><circle class="sun" cx="36" cy="38" r="15" fill={`url(#${id}s)`} /></g>
+    <path d="M6 44H14L18 37L22 50L26 30L30 44H58" fill="none" stroke="#0E1630" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    <path class="beat" d="M6 44H14L18 37L22 50L26 30L30 44H58" pathLength="1" fill="none" stroke="#FFF8F1" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
   </svg>
   {withText && <span class="word">Wanna<b>Live</b></span>}
 </span>
