@@ -19,6 +19,11 @@ const ticks = [10, 100, 1000, 10000];
 const days = [0, 4, 8, 12];
 const low = WBC_SERIES.find((p) => p.day === 4)!;
 const end = WBC_SERIES.at(-1)!;
+// 確診前的就醫日（2025-04-01 起算第幾天），取自 xiaolu.json nhiUsage.preDiagnosis 的健保存摺門診紀錄；最後兩點是發現脾臟腫大與住院確診。
+const BEFORE: [number, boolean][] = ['04-20', '04-25', '04-25', '06-06', '06-09', '07-09', '07-10', '07-11', '08-11', '08-23', '08-25', '08-27'].map((md, i, a) => [
+  Math.round((Date.parse(`2025-${md}T00:00:00Z`) - Date.parse('2025-04-01T00:00:00Z')) / 86_400_000),
+  i >= a.length - 2,
+]);
 ---
 <section id="story" class="section story" aria-labelledby="story-title">
   <div class="wrap">
@@ -122,6 +127,18 @@ const end = WBC_SERIES.at(-1)!;
         <p class="fine">{d.pill.note}</p>
       </article>
 
+      <!-- 確診之前 -->
+      <article class="card before reveal" data-draw>
+        <span class="kicker">{d.before.kicker}</span>
+        <h3 class="h3">{d.before.title}</h3>
+        <div class="strip" role="img" aria-label={d.before.stripLabel}>
+          {BEFORE.map(([day, end]) => <i class:list={[{ end }]} style={`--x:${(day / 152) * 100}%`} />)}
+          <ol class="months" aria-hidden="true">{d.before.months.map((m, i) => <li style={`--x:${([0, 30, 61, 91, 122][i]! / 152) * 100}%`}>{m}</li>)}</ol>
+        </div>
+        <p class="muted">{d.before.body}</p>
+        <p class="fine">{d.before.note}</p>
+      </article>
+
       <!-- 第一次住院的帳單 -->
       <article class="card bill reveal" data-draw>
         <span class="kicker">{d.bill.kicker}</span>
@@ -186,6 +203,7 @@ const end = WBC_SERIES.at(-1)!;
     .allergy { grid-row: span 2; display: flex; flex-direction: column; }
     .allergy .paper { margin-block: 28px; padding: 28px 20px; }
     .allergy .rx { margin-top: auto; }
+    .before { grid-column: 1 / -1; }
     .bill { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; column-gap: 48px; align-items: start; }
     .bill > .kicker, .bill > .h3, .bill > .bill-total { grid-column: 1; }
     .bill > .bar, .bill > .legend { grid-column: 1; }
@@ -249,6 +267,13 @@ const end = WBC_SERIES.at(-1)!;
   .days i { aspect-ratio: 2 / 1; border-radius: 999px; background: var(--wl-border); transition: background 300ms ease; transition-delay: calc(var(--i) * 45ms + 300ms); }
   .in .days i { background: linear-gradient(90deg, var(--wl-bg-elevated) 50%, var(--wl-sunrise) 50%); box-shadow: inset 0 0 0 1px var(--wl-border); }
 
+  .strip { position: relative; height: 54px; margin: 10px 0 34px; border-bottom: 2px solid var(--wl-border); }
+  .strip i { position: absolute; left: var(--x); bottom: 10px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: var(--wl-sky); opacity: 0.85; box-shadow: 0 0 0 3px var(--wl-bg-elevated); }
+  .strip i:nth-of-type(3), .strip i:nth-of-type(7) { bottom: 24px; }
+  .strip i.end { background: var(--wl-alert); }
+  .strip i:last-of-type { width: 16px; height: 16px; margin-left: -8px; }
+  .months { position: absolute; inset: auto 0 -24px 0; height: 18px; margin: 0; padding: 0; list-style: none; font-size: 0.75rem; color: var(--wl-text-muted); }
+  .months li { position: absolute; left: var(--x); border-left: 1px solid var(--wl-border); padding-left: 4px; line-height: 18px; }
   .bill-total { margin: 6px 0 14px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
   .bill-total span { font-family: var(--wl-font-display); font-weight: 750; font-size: clamp(2rem, 7vw, 3rem); color: var(--wl-text); white-space: nowrap; }
   .bill-total small { font-weight: 700; color: var(--wl-text-muted); }

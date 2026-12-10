@@ -21,7 +21,6 @@ const zh = {
     title: ['想活下去的​每一天，', '都有人記得。'],
     sub: 'WannaLive 替病人記住每顆藥、每一餐和每一次過敏，再把家人、朋友、個管師和醫師連成一個照護圈。',
     principle: 'AI 負責記得、提醒、翻譯；情感永遠來自真人。',
-    short: '分享網址',
     scroll: '往下看小盧的一年',
   },
   story: {
@@ -68,6 +67,14 @@ const zh = {
       per: '每天',
       body: '移植後，小盧每天吃一顆標靶藥。21 顆自費 42,189 元，一顆 2,009 元，健保不給付。一年下來大約 73 萬。',
       note: '金額來自 2026 年 11 月的住院自費醫令清單。',
+    },
+    before: {
+      kicker: '確診之前',
+      title: '四個月，看了 6 個地方、10 次',
+      stripLabel: '2025 年 4 月到 8 月的 10 次看診，8 月 25 日發現脾臟腫大，8 月 27 日住院確診',
+      months: ['4 月', '5 月', '6 月', '7 月', '8 月'],
+      body: '2025 年 4 到 8 月，小盧因為肋骨痛、腰痛和坐骨神經痛，跑了診所、骨科、中醫和醫院門診。8 月 25 日，診所發現脾臟腫大，兩天後住院確診。這 10 次紀錄分散在 6 個地方，每次看診只看得到其中一段。',
+      note: '取自健保存摺門診紀錄。院所名稱不公開。',
     },
     bill: {
       kicker: '第一次住院的帳單',
@@ -205,7 +212,6 @@ const en: Dict = {
     title: ['Every day you choose to live,', 'someone remembers.'],
     sub: 'WannaLive keeps track of every pill, every meal and every reaction, and brings family, friends, case managers and doctors into one care circle.',
     principle: 'AI remembers, reminds and translates. The feeling always comes from people.',
-    short: 'Share',
     scroll: "Lu's year, below",
   },
   story: {
@@ -252,6 +258,14 @@ const en: Dict = {
       per: 'per day',
       body: 'After the transplant Lu takes one targeted pill a day. 21 pills cost NT$42,189 out of pocket: NT$2,009 each, not covered by national health insurance. That is about NT$730,000 a year.',
       note: 'From the hospital’s itemised self-pay statement, November 2026.',
+    },
+    before: {
+      kicker: 'Before the diagnosis',
+      title: 'Four months, six places, ten visits',
+      stripLabel: 'Ten visits from April to August 2025; an enlarged spleen found on 25 August; admitted and diagnosed on 27 August',
+      months: ['Apr', 'May', 'Jun', 'Jul', 'Aug'],
+      body: 'From April to August 2025, Lu saw general clinics, orthopaedists, a Chinese-medicine clinic and hospital outpatients for rib pain, back pain and sciatica. On 25 August a clinic found an enlarged spleen; two days later he was admitted and diagnosed. Those ten records sat in six different places, and each visit saw only part of the picture.',
+      note: 'From the NHI health passbook outpatient records. Clinic names are withheld.',
     },
     bill: {
       kicker: 'The first hospital bill',

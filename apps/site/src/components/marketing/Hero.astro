@@ -71,7 +71,6 @@ const stars = Array.from({ length: 46 }, (_, i) => {
       <a class="btn btn-primary" href="/app/">{d.cta.start}<span class="arrow" aria-hidden="true">→</span></a>
       <a class="btn btn-ghost" href="#story">{d.cta.story}</a>
     </div>
-    <p class="short"><span>{d.hero.short}</span> <a href="/">wannalive.yijiun.com</a></p>
   </div>
   <a class="scroll" href="#story"><span>{d.hero.scroll}</span><i aria-hidden="true" /></a>
 </section>
@@ -92,8 +91,6 @@ const stars = Array.from({ length: 46 }, (_, i) => {
   .sub { max-width: 34em; margin: 22px auto 0; font-size: clamp(1.02rem, 1.8vw, 1.22rem); color: var(--wl-text-muted); animation: fade-up 1100ms var(--wl-ease) .7s both; text-wrap: pretty; }
   .principle { margin: 10px 0 0; font-weight: 700; color: var(--wl-rose); animation: fade-up 1100ms var(--wl-ease) .85s both; }
   .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; animation: fade-up 1100ms var(--wl-ease) 1s both; }
-  .short { margin: 18px 0 0; font-size: 0.85rem; color: var(--wl-text-muted); animation: fade-up 1100ms var(--wl-ease) 1.15s both; }
-  .short a { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 700; color: var(--wl-text); text-decoration: none; padding: 3px 10px; border-radius: 8px; background: color-mix(in srgb, var(--wl-bg-elevated) 75%, transparent); border: 1px dashed var(--wl-border); letter-spacing: 0.02em; }
 
   .scroll { position: absolute; left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 18px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--wl-text-muted); text-decoration: none; animation: fade-up 1s var(--wl-ease) 2.4s both; }
   @media (max-width: 700px) { .scroll { display: none; } }
@@ -140,7 +137,7 @@ const stars = Array.from({ length: 46 }, (_, i) => {
     .sunrise { animation: none; transform: none; }
     :global(:root[data-theme="dark"]) .sunrise { transform: translateY(70px); }
     .glow, .rays { animation: none; opacity: 1; }
-    .eyebrow, .line, .sub, .principle, .ctas, .short, .scroll { animation: none; }
+    .eyebrow, .line, .sub, .principle, .ctas, .scroll { animation: none; }
   }
   @media (min-width: 900px) { .scene { height: clamp(300px, 40vh, 460px); } }
 </style>

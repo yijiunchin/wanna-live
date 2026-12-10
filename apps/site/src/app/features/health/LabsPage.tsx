@@ -6,6 +6,7 @@ import { apiGet, apiPost, loadLocal, num, pickArray, saveLocal, seed, todayISO, 
 import { Card, OfflineNote, Page, PageHero, SectionTitle, SourceTag, ui } from './shared/ui';
 import { useThemeColors } from './shared/useThemeColors';
 import s from './labs/labs.module.css';
+import LongTermChart from './labs/LongTermChart';
 
 interface Point {
   day: number;
@@ -319,6 +320,8 @@ export default function LabsPage({ circleId, lang }: { circleId: string; lang: '
           </div>
         )}
       </Card>
+
+      <LongTermChart lang={lang} />
 
       <Card aria-label={t.whatTitle}>
         <SectionTitle icon={<HeartPulse size={18} />}>{t.whatTitle}</SectionTitle>
