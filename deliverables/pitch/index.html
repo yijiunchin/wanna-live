@@ -153,23 +153,26 @@ html.is-exporting *, html.is-exporting *::before, html.is-exporting *::after {
 .s2 .subtitle { color: var(--night-gold); }
 .consent { position: absolute; right: 0; top: 104px; font-size: 20px; color: var(--night-muted); border: 1px solid var(--night-border); border-radius: 999px; padding: 8px 20px; }
 .timeline { position: absolute; left: 0; right: 0; top: 196px; height: 300px; }
-.timeline .axis { position: absolute; left: 0; right: 0; top: 150px; height: 3px; background: linear-gradient(90deg, var(--night-border), var(--night-sunrise) 92%, var(--night-gold)); transform-origin: left; transform: scaleX(0); transition: transform 2.2s var(--ease) .3s; }
+.timeline .axis { position: absolute; left: 0; right: 0; top: 150px; height: 3px; background: linear-gradient(90deg, var(--night-border), var(--night-sunrise) 92%, var(--night-gold)); transform-origin: left; transform: scaleX(0); transition: transform 1.9s linear .2s; }
 .slide.visible .timeline .axis { transform: scaleX(1); }
 .tnode { position: absolute; width: 0; top: 150px; }
+.tnode.reveal { transform: none; transition: opacity .5s ease; transition-delay: var(--t) !important; }
+.tnode .dot { transition: scale .45s cubic-bezier(.3,1.6,.5,1); transition-delay: var(--t); scale: 0; }
+.slide.visible .tnode .dot { scale: 1; }
 .tnode .dot { position: absolute; left: -9px; top: -8px; width: 18px; height: 18px; border-radius: 50%; background: var(--night); border: 3px solid var(--night-muted); }
 .tnode.hot .dot { border-color: var(--night-rose); background: var(--night-rose); box-shadow: 0 0 0 8px rgba(255,122,156,.18); }
 .tnode.alert .dot { border-color: var(--night-alert); background: var(--night-alert); box-shadow: 0 0 0 8px rgba(255,107,107,.2); }
-.tnode.sun .dot { border-color: var(--night-gold); background: var(--night-gold); box-shadow: 0 0 0 10px rgba(255,200,87,.22); }
+.tnode.gold .dot { border-color: var(--night-gold); background: var(--night-gold); box-shadow: 0 0 0 10px rgba(255,200,87,.22); }
 .tnode .lbl { position: absolute; left: -10px; width: 260px; font-size: 21px; line-height: 1.38; color: var(--night-text); }
 .tnode .lbl .dt { display: block; font-family: var(--font-en); font-size: 18px; color: var(--night-muted); letter-spacing: .06em; margin-bottom: 4px; }
 .tnode.up .lbl { bottom: 26px; }
 .tnode.down .lbl { top: 26px; }
 .tnode.up::before, .tnode.down::before { content: ""; position: absolute; left: -1px; width: 2px; background: var(--night-border); }
 .tnode.up::before { bottom: 10px; height: 14px; } .tnode.down::before { top: 10px; height: 14px; }
-.tnode.hot .lbl { color: #ffd0dc; } .tnode.alert .lbl { color: #ffc2c2; } .tnode.sun .lbl { color: var(--night-gold); }
+.tnode.hot .lbl { color: #ffd0dc; } .tnode.alert .lbl { color: #ffc2c2; } .tnode.gold .lbl { color: var(--night-gold); }
 
 .s2-cards { position: absolute; left: 0; right: 0; top: 520px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; }
-.sketch { position: relative; background: #fbf3e6; color: #2a1e17; border-radius: 6px; padding: 30px 36px 28px; transform: rotate(-1.2deg); box-shadow: 0 24px 60px -20px rgba(0,0,0,.6); background-image: repeating-linear-gradient(180deg, transparent 0 41px, rgba(91,127,214,.16) 41px 42px); }
+.sketch { position: relative; background: #fbf3e6; color: #2a1e17; border-radius: 6px; padding: 30px 36px 28px; rotate: -1.2deg; box-shadow: 0 24px 60px -20px rgba(0,0,0,.6); background-image: repeating-linear-gradient(180deg, transparent 0 41px, rgba(91,127,214,.16) 41px 42px); }
 .sketch .tape { position: absolute; top: -14px; left: 46%; width: 120px; height: 30px; background: rgba(247,179,43,.55); transform: rotate(3deg); }
 .sketch h3 { font-family: var(--font-zh-display); font-size: 28px; font-weight: 700; }
 .sketch h3 .en { font-size: 20px; color: var(--wl-text-muted); margin-left: 10px; }
@@ -179,7 +182,7 @@ html.is-exporting *, html.is-exporting *::before, html.is-exporting *::after {
 .sketch .row .rash { color: #b8304f; }
 .sketch .ring { position: absolute; right: 20px; top: 52px; width: 210px; height: 120px; }
 .sketch .verdict { margin-top: 16px; padding-top: 14px; border-top: 2px dashed rgba(42,30,23,.25); font-size: 23px; display: flex; gap: 16px; align-items: baseline; }
-.stamp { display: inline-block; font-family: var(--font-zh-display); font-weight: 900; color: var(--wl-alert); border: 4px solid var(--wl-alert); border-radius: 8px; padding: 2px 14px; transform: rotate(-3deg); font-size: 28px; opacity: 0; scale: 1.6; transition: opacity .35s ease 1.9s, scale .5s cubic-bezier(.3,1.6,.5,1) 1.9s; }
+.stamp { display: inline-block; font-family: var(--font-zh-display); font-weight: 900; color: var(--wl-alert); border: 4px solid var(--wl-alert); border-radius: 8px; padding: 2px 14px; transform: rotate(-3deg); font-size: 28px; opacity: 0; scale: 1.6; transition: opacity .35s ease 3s, scale .5s cubic-bezier(.3,1.6,.5,1) 3s; }
 .slide.visible .stamp { opacity: 1; scale: 1; }
 .contra { background: var(--night-elevated); border: 1px solid var(--night-border); border-radius: 24px; padding: 30px 34px; }
 .contra h3 { font-size: 26px; font-weight: 700; color: var(--night-text); }
@@ -189,6 +192,9 @@ html.is-exporting *, html.is-exporting *::before, html.is-exporting *::after {
 .vs .doc strong { display: block; color: var(--night-text); font-size: 25px; margin-top: 6px; }
 .vs .doc ul { list-style: none; margin-top: 6px; color: var(--night-text); font-size: 22px; }
 .vs .doc li::before { content: "✕"; color: var(--night-alert); margin-right: 10px; font-size: 18px; }
+.vs.one { grid-template-columns: 1fr; }
+.vs.one ul { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+.contra-note { margin-top: 16px; font-size: 21px; color: var(--night-gold); }
 .vs .mid { display: flex; align-items: center; justify-content: center; font-family: var(--font-en); font-size: 26px; color: var(--night-sunrise); }
 .s2-foot { position: absolute; left: 0; right: 0; bottom: 0; font-size: 22px; color: var(--night-muted); }
 .s2-foot b { color: var(--night-gold); font-weight: 500; }
@@ -381,20 +387,20 @@ body:hover .deck-controls { opacity: 1; }
 
     <div class="timeline">
       <div class="axis"></div>
-      <div class="tnode down reveal d2" style="left:0px"><i class="dot"></i><div class="lbl"><span class="dt">2025.08.27</span>確診 Ph+ ALL<br>第一次住院</div></div>
-      <div class="tnode up hot reveal d3" style="left:180px"><i class="dot"></i><div class="lbl"><span class="dt">2025.10.05</span>打長效白血球生長激素隔天：全身蕁麻疹、水便</div></div>
-      <div class="tnode down reveal d4" style="left:360px"><i class="dot"></i><div class="lbl"><span class="dt">2025.11.25</span>第二次住院</div></div>
-      <div class="tnode up hot reveal d5" style="left:540px"><i class="dot"></i><div class="lbl"><span class="dt">2025.12.05</span>同一種針，隔天又一次</div></div>
-      <div class="tnode down reveal d6" style="left:720px"><i class="dot"></i><div class="lbl"><span class="dt">2026.01.11</span>出院，開始每天<br>吃標靶藥</div></div>
-      <div class="tnode up reveal d7" style="left:900px"><i class="dot"></i><div class="lbl"><span class="dt">2026.02.06</span>第三次住院，<br>準備移植</div></div>
-      <div class="tnode down reveal d8" style="left:1080px"><i class="dot"></i><div class="lbl"><span class="dt">2026.03.11｜D0</span>全合幹細胞移植，白血球最低到 <span class="num">20</span></div></div>
-      <div class="tnode up sun reveal d9" style="left:1260px"><i class="dot"></i><div class="lbl"><span class="dt">D+12</span>白血球回到 <span class="num">5,100</span></div></div>
-      <div class="tnode down reveal d10" style="left:1440px"><i class="dot"></i><div class="lbl"><span class="dt">2026.03.31</span>出院帶 <span class="num">8</span> 種藥<br>Cyclosporine 每 <span class="num">12</span> 小時</div></div>
-      <div class="tnode up sun reveal d11" style="left:1620px"><i class="dot"></i><div class="lbl" style="left:-150px"><span class="dt">現在 Now</span>每天一顆標靶藥，<br>一顆 <span class="num">NT$2,009</span>，全額自費</div></div>
+      <div class="tnode down reveal" style="left:0px;--t:0.20s"><i class="dot"></i><div class="lbl"><span class="dt">2025.08.27</span>確診 Ph+ ALL<br>第一次住院</div></div>
+      <div class="tnode up hot reveal" style="left:180px;--t:0.40s"><i class="dot"></i><div class="lbl"><span class="dt">2025.10.05</span>打長效白血球生長激素隔天：全身蕁麻疹、水便</div></div>
+      <div class="tnode down reveal" style="left:360px;--t:0.60s"><i class="dot"></i><div class="lbl"><span class="dt">2025.11.25</span>第二次住院</div></div>
+      <div class="tnode up hot reveal" style="left:540px;--t:0.79s"><i class="dot"></i><div class="lbl"><span class="dt">2025.12.05</span>同一種針，隔天又一次</div></div>
+      <div class="tnode down reveal" style="left:720px;--t:0.99s"><i class="dot"></i><div class="lbl"><span class="dt">2026.01.11</span>出院，開始每天<br>吃標靶藥</div></div>
+      <div class="tnode up reveal" style="left:900px;--t:1.19s"><i class="dot"></i><div class="lbl"><span class="dt">2026.02.06</span>第三次住院，<br>準備移植</div></div>
+      <div class="tnode down reveal" style="left:1080px;--t:1.39s"><i class="dot"></i><div class="lbl"><span class="dt">2026.03.11｜D0</span>全合幹細胞移植，白血球最低到 <span class="num">20</span></div></div>
+      <div class="tnode up gold reveal" style="left:1260px;--t:1.59s"><i class="dot"></i><div class="lbl"><span class="dt">D+12</span>白血球回到 <span class="num">5,100</span></div></div>
+      <div class="tnode down reveal" style="left:1440px;--t:1.78s"><i class="dot"></i><div class="lbl"><span class="dt">2026.03.31</span>出院帶 <span class="num">8</span> 種藥<br>Cyclosporine 每 <span class="num">12</span> 小時</div></div>
+      <div class="tnode up gold reveal" style="left:1620px;--t:1.98s"><i class="dot"></i><div class="lbl" style="left:-150px"><span class="dt">現在 Now</span>每天一顆標靶藥，<br>一顆 <span class="num">NT$2,009</span>，全額自費</div></div>
     </div>
 
     <div class="s2-cards">
-      <div class="sketch reveal d6">
+      <div class="sketch reveal" style="transition-delay:2.2s">
         <span class="tape"></span>
         <h3>小盧自己畫的時序圖<span class="en">Drawn by hand</span></h3>
         <div class="rows">
@@ -403,18 +409,17 @@ body:hover .deck-controls { opacity: 1; }
         </div>
         <div class="verdict"><span>兩次都在打針隔天。移植後過敏原會改變，這些過敏不進病歷</span><span class="stamp">只能自己記</span></div>
       </div>
-      <div class="contra reveal d8">
-        <h3>同一次出院，兩份說法<span class="en">Two papers, two answers</span></h3>
-        <div class="vs">
-          <div class="doc">出院叮囑單<strong>「飲食無特殊限制」</strong></div>
-          <div class="mid">vs</div>
-          <div class="doc">藥物衛教單
+      <div class="contra reveal" style="transition-delay:2.6s">
+        <h3>吃的禁忌，寫在藥物衛教單上<span class="en">Food rules from the drug sheet</span></h3>
+        <div class="vs one">
+          <div class="doc">衛教單提醒要避開
             <ul><li>葡萄柚、柚子</li><li>生食、沒煮熟的肉和蛋</li><li>酒精與菸</li><li>中草藥、保健食品</li></ul>
           </div>
         </div>
+        <p class="contra-note">WannaLive 依這些禁忌排好一天的菜單，到點提醒。</p>
       </div>
     </div>
-    <p class="s2-foot reveal d12">資訊其實都有，散在紙本、手機相簿和小盧的記憶裡。<b>把規律找出來的，是小盧自己。</b></p>
+    <p class="s2-foot reveal" style="transition-delay:3.6s">資訊其實都有，散在紙本、手機相簿和小盧的記憶裡。<b>把規律找出來的，是小盧自己。</b></p>
   </div>
 </section>
 
