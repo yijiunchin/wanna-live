@@ -78,6 +78,10 @@ export default function Journey() {
   const phases = [...new Set(events.map((e) => e.phase))];
   const fmtMonth = (d: string) => new Date(d).toLocaleDateString(lang, { year: 'numeric', month: 'long' });
   const fmtDate = (d: string) => new Date(d).toLocaleDateString(lang, { month: 'short', day: 'numeric' });
+  const fmtFull = (d: string) => new Date(d).toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric' });
+  // 重生日：移植當天（D0）。以時間軸上與 bloodCounts.transplantDay0 同日的移植事件為準。
+  const d0 = events.find((e) => e.phase === 'transplant' && e.date === seed.bloodCounts.transplantDay0) ?? null;
+  const sinceD0 = d0 ? Math.max(0, Math.floor((Date.now() - new Date(`${d0.date}T00:00:00`).getTime()) / 86_400_000)) : 0;
 
   return (
     <Page className="wl-journey">
@@ -85,8 +89,13 @@ export default function Journey() {
 
       {events.length > 0 && <motion.section className="wl-journey-hero" variants={rise} aria-label={t('journeySince')}>
         <div className="wl-journey-sun" aria-hidden="true" />
-        <p className="wl-journey-count"><span className="wl-journey-num"><CountUp to={daysSince(start)} /></span><span>{lang === 'en' ? ' days' : ' 天'}</span></p>
-        <p className="wl-muted">{t('journeySince')} · {fmtDate(start)}</p>
+        {d0 && <>
+          <p className="wl-journey-kicker">{t('journeySinceTx')}</p>
+          <p className="wl-journey-count"><span className="wl-journey-num"><CountUp to={sinceD0} /></span><span>{lang === 'en' ? ' days' : ' 天'}</span></p>
+          <p className="wl-journey-d0"><span className="wl-journey-badge">D+{sinceD0}</span> {fmtFull(d0.date)} · {title(d0)}</p>
+          <p className="wl-small wl-muted">{t('journeyRebirth')}</p>
+        </>}
+        <p className={d0 ? 'wl-journey-sub' : 'wl-muted'}>{d0 ? <><strong>{daysSince(start).toLocaleString()}</strong>{lang === 'en' ? ' days ' : ' 天 · '}</> : null}{t('journeySince')} · {d0 ? fmtFull(start) : fmtDate(start)}</p>
         <ul className="wl-phase-legend">
           {phases.map((p) => <li key={p} style={{ ['--tone' as string]: PHASE_TONE[p] ?? 'var(--wl-sunrise)' }}>{phaseLabel(p, t)}</li>)}
         </ul>

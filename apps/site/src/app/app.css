@@ -242,6 +242,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .wl-journey-hero { position: relative; overflow: hidden; border-radius: var(--wl-radius-lg); padding: 2rem 1.4rem 1.5rem; text-align: center; background: var(--wl-horizon); border: 1px solid var(--wl-border); display: grid; gap: 0.4rem; justify-items: center; }
 .wl-journey-sun { position: absolute; left: 50%; bottom: -9rem; width: 18rem; height: 18rem; margin-left: -9rem; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--wl-gold) 70%, transparent), color-mix(in srgb, var(--wl-sunrise) 30%, transparent) 50%, transparent 70%); animation: wl-breathe 8s ease-in-out infinite; }
 .wl-journey-hero > *:not(.wl-journey-sun) { position: relative; }
+.wl-journey-kicker { margin: 0; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; color: var(--wl-sunrise-strong); }
+.wl-journey-d0 { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; font-weight: 700; word-break: keep-all; overflow-wrap: anywhere; }
+.wl-journey-badge { font-variant-numeric: tabular-nums; font-size: 0.8rem; font-weight: 800; padding: 2px 10px; border-radius: 999px; color: var(--wl-on-accent, #fff); background: var(--wl-sky); }
+.wl-journey-sub { margin: 0.6rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--wl-border); font-size: 0.9rem; color: var(--wl-text-muted); }
+.wl-journey-sub strong { color: var(--wl-text); font-variant-numeric: tabular-nums; }
 .wl-journey-count { font-family: var(--wl-font-display); font-weight: 700; font-size: 1.3rem; }
 .wl-journey-num { font-size: clamp(3.5rem, 16vw, 5.5rem); line-height: 1; background: linear-gradient(180deg, var(--wl-sunrise-strong), var(--wl-gold)); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
 .wl-phase-legend { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-top: 0.6rem; }
