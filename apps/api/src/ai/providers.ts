@@ -85,8 +85,7 @@ export async function* sseData(body: ReadableStream<Uint8Array>): AsyncGenerator
     const { value, done } = await reader.read();
     if (done) break;
     buf += dec.decode(value, { stream: true });
-    let nl: number;
-    while ((nl = buf.indexOf('\n')) !== -1) {
+    for (let nl = buf.indexOf('\n'); nl !== -1; nl = buf.indexOf('\n')) {
       const line = buf.slice(0, nl).replace(/\r$/, '');
       buf = buf.slice(nl + 1);
       if (line.startsWith('data:')) yield line.slice(5).trimStart();
@@ -96,21 +95,32 @@ export async function* sseData(body: ReadableStream<Uint8Array>): AsyncGenerator
   if (last.startsWith('data:')) yield last.slice(5).trimStart();
 }
 
+/** 各家串流片段裡可能出現的欄位；實際內容不可信，取用前都要檢查型別。 */
+type StreamChunk = {
+  response?: unknown;
+  type?: unknown;
+  choices?: { delta?: { content?: unknown } }[];
+  delta?: { text?: unknown };
+  candidates?: { content?: { parts?: { text?: unknown }[] } }[];
+};
+
+const str = (v: unknown) => (typeof v === 'string' ? v : '');
+
 /** 從各家 JSON 片段取出文字。 */
 export function extractDelta(provider: ProviderId, json: unknown): string {
-  const j = json as Record<string, any>;
-  if (!j || typeof j !== 'object') return '';
+  if (!json || typeof json !== 'object') return '';
+  const j = json as StreamChunk;
   switch (provider) {
     case 'workers-ai':
       if (typeof j.response === 'string') return j.response;
-      return typeof j.choices?.[0]?.delta?.content === 'string' ? j.choices[0].delta.content : '';
+      return str(j.choices?.[0]?.delta?.content);
     case 'openrouter':
     case 'openai':
-      return typeof j.choices?.[0]?.delta?.content === 'string' ? j.choices[0].delta.content : '';
+      return str(j.choices?.[0]?.delta?.content);
     case 'anthropic':
-      return j.type === 'content_block_delta' && typeof j.delta?.text === 'string' ? j.delta.text : '';
+      return j.type === 'content_block_delta' ? str(j.delta?.text) : '';
     case 'gemini':
-      return (j.candidates?.[0]?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? '').join('');
+      return (j.candidates?.[0]?.content?.parts ?? []).map((p) => str(p.text)).join('');
   }
 }
 

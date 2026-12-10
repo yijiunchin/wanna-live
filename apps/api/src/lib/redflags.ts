@@ -36,8 +36,7 @@ export function detectRedFlags(message: string): RedFlagHit[] {
     for (const kw of KEYWORDS[i] ?? []) {
       const k = kw.toLowerCase();
       let from = 0;
-      let idx: number;
-      while ((idx = text.indexOf(k, from)) !== -1) {
+      for (let idx = text.indexOf(k, from); idx !== -1; idx = text.indexOf(k, from)) {
         if (!negated(text, idx)) {
           hits.push({ level: flag.level as RedFlagLevel, zh: flag.zh, en: flag.en, matched: kw });
           return;
