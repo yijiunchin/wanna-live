@@ -5,7 +5,7 @@ sidebar:
   order: 7.5
 ---
 
-The short version: **you don't need a key.** WannaLive uses Workers AI by default, which is free and needs no sign-up. You only need this page if you want to switch to another company's AI model.
+You can use WannaLive without a key. It uses Workers AI by default, which is free and needs no sign-up. You only need this page if you want to switch to another company's AI model.
 
 ## What a key is
 

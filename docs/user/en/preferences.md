@@ -32,6 +32,16 @@ These two are stored in the browser you're using.
 
 If you've turned on "reduce motion" in your system settings, WannaLive turns its animations off too.
 
+## Export and import data
+
+Under More → Export and import you can save the care circle's data as one JSON file:
+
+1. Tick the items to export, such as the journey timeline, medicines, labs, meals or the message wall. Select all to export everything at once.
+2. Only items you are allowed to see are listed, so anything outside your access is not in the file.
+3. AI keys are never exported.
+
+To import, pick a JSON file exported from WannaLive. Only the ticked items you are allowed to write are imported; records are added to the current circle and nothing is overwritten. Demo data resets every hour, so imported records are cleared too.
+
 ## Next steps
 
 - [Treatment cost estimate](/docs/en/user/care-cost-estimate/)

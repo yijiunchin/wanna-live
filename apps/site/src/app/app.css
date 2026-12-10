@@ -508,3 +508,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .wl-perm-desc div { display: flex; gap: 8px; }
 .wl-perm-desc dt { font-weight: 800; min-width: 3.5em; }
 .wl-perm-desc dd { margin: 0; color: var(--wl-text-muted); font-size: 0.9rem; }
+
+.wl-transfer-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wl-transfer-list { list-style: none; margin: 8px 0 14px; padding: 0; display: grid; gap: 8px; }
+.wl-transfer-list label { display: flex; gap: 10px; align-items: flex-start; font-size: 0.95rem; cursor: pointer; }
+.wl-transfer-list input { width: 20px; height: 20px; flex: none; accent-color: var(--wl-sunrise-strong); }
+.wl-transfer .wl-btn { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.wl-transfer .is-disabled { opacity: 0.6; pointer-events: none; }

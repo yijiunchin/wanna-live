@@ -19,6 +19,11 @@ export function markStagePending() { try { localStorage.setItem(PENDING_KEY, '1'
 export function clearStagePending() { try { localStorage.removeItem(PENDING_KEY); } catch {} }
 export function stagePending(): boolean { try { return localStorage.getItem(PENDING_KEY) === '1'; } catch { return false; } }
 
+/** 路由判斷：剛註冊（有待辦旗標）且不是示範模式時，先顯示階段引導；設定頁與邀請連結不擋。 */
+export function needsStageOnboarding(opts: { demo: boolean; pending: boolean; seg: string | undefined }): boolean {
+  return !opts.demo && opts.pending && opts.seg !== 'settings' && opts.seg !== 'invite';
+}
+
 export function loadStage(userId: string): StageInfo | null {
   try {
     const raw = localStorage.getItem(key(userId));

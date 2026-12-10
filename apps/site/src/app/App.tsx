@@ -17,6 +17,7 @@ import { Loading, Logo } from './components/ui';
 import HeaderControls from './components/HeaderControls';
 import Welcome from './screens/Welcome';
 import Today from './screens/Today';
+import DataTransfer from './screens/DataTransfer';
 import Permissions from './screens/Permissions';
 import History from './screens/History';
 import Journey from './screens/Journey';
@@ -31,7 +32,7 @@ import AllergyPage from './features/health/AllergyPage';
 import LabsPage from './features/health/LabsPage';
 import FinancePage from './features/finance/FinancePage';
 import { StageOnboarding } from './components/StageSetup';
-import { stagePending } from './lib/stage';
+import { needsStageOnboarding, stagePending } from './lib/stage';
 
 export default function App() {
   const [lang, setLangState] = useState<Lang>(initialLang);
@@ -108,7 +109,7 @@ const NAV: NavItem[] = [
   { path: '/circle', key: 'nav_circle', icon: Users },
   { path: '/more', key: 'nav_more', icon: Grid2x2 },
 ];
-const MORE_PATHS = ['/more', '/permissions', '/history', '/labs', '/allergy', '/finance', '/wall'];
+const MORE_PATHS = ['/more', '/data', '/permissions', '/history', '/labs', '/allergy', '/finance', '/wall'];
 
 function Shell() {
   const { t } = useI18n();
@@ -202,7 +203,7 @@ function Route({ path }: { path: string }) {
   const [, seg, arg] = path.split('/');
   const feature = (node: ReactNode) => <div className="wl-page wl-feature">{node}</div>;
   // 剛註冊：先問目前治療階段（lib/stage.ts）。
-  if (!isDemo() && stagePending() && seg !== 'settings' && seg !== 'invite') return <StageOnboarding />;
+  if (needsStageOnboarding({ demo: isDemo(), pending: stagePending(), seg })) return <StageOnboarding />;
   // 還沒加入照護圈：除了設定頁，其他頁面都改顯示加入說明（避免用示範圈 id 打 API 而全部 404）。
   if (!s.circle && seg !== 'settings' && seg !== 'more') return <NoCircle inviteCode={seg === 'invite' ? arg : undefined} />;
   switch (seg) {
@@ -210,6 +211,7 @@ function Route({ path }: { path: string }) {
     case 'meds': return <Guard scope="meds">{feature(<MedsPage circleId={circleId} lang={lang} />)}</Guard>;
     case 'nutrition': return <Guard scope="nutrition">{feature(<NutritionPage circleId={circleId} lang={lang} />)}</Guard>;
     case 'permissions': return <Permissions />;
+    case 'data': return <DataTransfer />;
     case 'history': return <Guard scope="timeline"><History /></Guard>;
     case 'labs': return <Guard scope="labs">{feature(<LabsPage circleId={circleId} lang={lang} />)}</Guard>;
     case 'allergy': return <Guard scope="allergy">{feature(<AllergyPage circleId={circleId} lang={lang} />)}</Guard>;

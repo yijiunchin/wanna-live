@@ -20,7 +20,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const T = {
   'zh-TW': {
     title: '歷史回顧',
-    lead: '選一天，或點一段療程，看小盧那時候的狀況。',
+    lead: '選一天，或點一段療程，看看小盧那時候的狀況。',
     pick: '選日期',
     phases: '依療程跳轉',
     dayN: (n: number) => `確診第 ${n} 天`,
@@ -30,7 +30,7 @@ const T = {
     inStay: (a: string, b: string, l: string) => `住院中（${a}～${b}，${l}）`,
     home: '不在住院期間',
     meds: '當天的口服藥',
-    medsNone: '這天沒有門診口服藥紀錄（住院期間用藥由病房給，或在移植後出院之前）。',
+    medsNone: '這天沒有門診口服藥紀錄。住院期間的藥由病房給；目前只整理了移植後出院（2026-04-07）以後的門診處方。',
     perDay: (n: number) => `每天 ${n}`,
     selfPay: '自費',
     labs: '最近一次血球',
@@ -58,7 +58,7 @@ const T = {
     inStay: (a: string, b: string, l: string) => `In hospital (${a} to ${b}, ${l})`,
     home: 'Not in hospital',
     meds: 'Oral medicines that day',
-    medsNone: 'No outpatient oral medicines recorded for this day (the ward gives medicines during a stay, or this is before the post-transplant discharge).',
+    medsNone: 'No outpatient oral medicines recorded for this day. The ward gives medicines during a stay, and only prescriptions from the post-transplant discharge (2026-04-07) onwards are included so far.',
     perDay: (n: number) => `${n} a day`,
     selfPay: 'self-paid',
     labs: 'Latest blood count',
