@@ -32,7 +32,7 @@ export function parseCareCostInput(q: Record<string, unknown>): CareCostInput {
     if (!Array.isArray(arr) || arr.length > 200) throw badRequest('events 需為 JSON 陣列');
     events = arr.map((e) => {
       const o = (e ?? {}) as Record<string, unknown>;
-      return { day: num(o.day, 'events.day', 0, 3650), amount: num(o.amount, 'events.amount', -1e9, 1e9), label: typeof o.label === 'string' ? o.label.slice(0, 100) : '' };
+      return { day: num(o.day, 'events.day', 1, 3650), amount: num(o.amount, 'events.amount', -1e9, 1e9), label: typeof o.label === 'string' ? o.label.slice(0, 100) : '' };
     });
   }
   return {
@@ -41,7 +41,7 @@ export function parseCareCostInput(q: Record<string, unknown>): CareCostInput {
     dailyDrugCost: num(q.dailyDrugCost, 'dailyDrugCost', 0, 1e7, 0),
     monthlyIncome: num(q.monthlyIncome, 'monthlyIncome', 0, 1e9, 0),
     monthlyLiving: num(q.monthlyLiving, 'monthlyLiving', 0, 1e9, 0),
-    reserveFloor: num(q.reserveFloor, 'reserveFloor', -1e10, 1e10, 0),
+    reserveFloor: num(q.reserveFloor, 'reserveFloor', 0, 1e10, 0),
     events,
   };
 }
