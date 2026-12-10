@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
 import { ROLES, type Role } from '@wannalive/care';
 import { roleKey, useI18n, type DictKey } from '../i18n';
 import { api, ApiError } from '../lib/api';
@@ -40,7 +40,12 @@ export default function Welcome({ onAuthed }: { onAuthed: () => void }) {
         <motion.div className="wl-sun" initial={reduce ? false : { y: 120, opacity: 0.2 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }} />
         <div className="wl-horizon-line" />
       </div>
-      <div className="wl-welcome-top"><HeaderControls /></div>
+      <div className="wl-welcome-top">
+        <a className="wl-chip-btn wl-back-home" href={lang === 'en' ? '/en/' : '/'}>
+          <ArrowLeft size={16} aria-hidden="true" /><span>{t('backHome')}</span>
+        </a>
+        <HeaderControls />
+      </div>
 
       <motion.div className="wl-welcome-inner" variants={stagger} initial={reduce ? false : 'hidden'} animate="show">
         <motion.div className="wl-welcome-hero" variants={rise}>

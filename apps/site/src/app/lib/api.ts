@@ -222,7 +222,7 @@ export type Provider = 'workers-ai' | 'openrouter' | 'anthropic' | 'openai' | 'g
 export const PROVIDERS: Provider[] = ['workers-ai', 'openrouter', 'anthropic', 'openai', 'gemini'];
 /** 各供應商建議的模型（使用者也可以按「載入可用模型」拿到自己帳號實際能用的清單，或自行輸入）。 */
 export const SUGGESTED_MODELS: Record<Provider, string[]> = {
-  'workers-ai': ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-4-scout-17b-16e-instruct', '@cf/qwen/qwen3-30b-a3b-fp8', '@cf/mistralai/mistral-small-3.1-24b-instruct'],
+  'workers-ai': ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-4-scout-17b-16e-instruct', '@cf/mistralai/mistral-small-3.1-24b-instruct'],
   openrouter: ['openrouter/auto', 'anthropic/claude-haiku-5-5', 'anthropic/claude-sonnet-5-5', 'google/gemini-2.5-flash', 'openai/gpt-4o-mini'],
   anthropic: ['claude-haiku-5-5', 'claude-sonnet-5-5', 'claude-opus-5-5'],
   openai: ['gpt-4o-mini', 'gpt-4o', 'gpt-4.1-mini'],

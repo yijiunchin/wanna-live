@@ -26,7 +26,6 @@ export const DEFAULT_MODELS: Record<Exclude<ProviderId, 'workers-ai'>, string> =
 export const WORKERS_MODELS: { id: string; name: string }[] = [
   { id: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', name: 'Llama 3.3 70B（預設）' },
   { id: '@cf/meta/llama-4-scout-17b-16e-instruct', name: 'Llama 4 Scout 17B' },
-  { id: '@cf/qwen/qwen3-30b-a3b-fp8', name: 'Qwen3 30B A3B' },
   { id: '@cf/mistralai/mistral-small-3.1-24b-instruct', name: 'Mistral Small 3.1 24B' },
 ];
 
