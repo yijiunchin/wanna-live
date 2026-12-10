@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
-  Activity, Bot, CloudOff, Grid2x2, Pill, Sun, Users, Utensils,
+  Activity, Bot, CloudOff, FlaskConical, Grid2x2, LogOut, Pill, Sun, Users, Utensils,
   type LucideIcon,
 } from 'lucide-react';
 import type { Role, Scope } from '@wannalive/care';
@@ -132,12 +132,23 @@ function Shell() {
       </nav>
 
       <div className="wl-main-col">
+        <div className="wl-sticky-top">
+        {isDemo() && (
+          <div className="wl-demobar" role="status">
+            <span className="wl-demobar-tag"><FlaskConical size={14} aria-hidden="true" />{t('demoBarTag')}</span>
+            <span className="wl-demobar-text">{t('demoBarText', { role: t(`role_${s.role}` as DictKey) })}</span>
+            <button type="button" className="wl-demobar-exit" onClick={() => s.logout()}>
+              <LogOut size={14} aria-hidden="true" />{t('demoBarExit')}
+            </button>
+          </div>
+        )}
         <header className="wl-topbar">
           <a className="wl-top-brand" href={href('/today')} aria-label="WannaLive">
             <Logo size={30} /><span>WannaLive</span>
           </a>
           <HeaderControls showSettings />
         </header>
+        </div>
         {offline && isDemo() && (
           <div className="wl-offline" role="status"><CloudOff size={16} aria-hidden="true" />{t('offlineBanner')}</div>
         )}

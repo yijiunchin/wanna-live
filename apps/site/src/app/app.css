@@ -420,3 +420,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* 中文標題只在標點或預留斷點換行 */
 :lang(zh-TW) :is(h1, h2, h3) { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 .wl-icon-btn[aria-current="page"] { color: var(--wl-sunrise-strong); border-color: var(--wl-sunrise); }
+
+/* 示範模式提醒條：固定在最上方，隨時可以退出 */
+.wl-demobar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; padding: 0.5rem 1rem; background: linear-gradient(90deg, #0E1630, #2A2350); color: #FFF8F1; font-size: 0.85rem; box-shadow: 0 6px 18px -10px rgba(14, 22, 48, 0.6); }
+.wl-demobar-tag { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--wl-gold); color: #2A1E17; font-weight: 700; font-size: 0.78rem; white-space: nowrap; }
+.wl-demobar-text { flex: 1 1 14rem; min-width: 0; color: rgba(255, 248, 241, 0.9); word-break: keep-all; overflow-wrap: anywhere; }
+.wl-demobar-exit { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.25rem; padding: 0 0.9rem; border-radius: 999px; border: 1px solid rgba(255, 248, 241, 0.45); background: transparent; color: #FFF8F1; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.wl-demobar-exit:hover { background: rgba(255, 248, 241, 0.12); border-color: #FFF8F1; }
+.wl-demobar-exit:focus-visible { outline: 3px solid var(--wl-gold); outline-offset: 2px; }
+.wl-sticky-top { position: sticky; top: 0; z-index: 30; }
+.wl-sticky-top .wl-topbar { position: static; }
