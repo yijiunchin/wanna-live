@@ -1,4 +1,5 @@
 import { Hono } from 'hono';
+import { bodyLimit } from 'hono/body-limit';
 import { HTTPException } from 'hono/http-exception';
 import type { AppEnv, Env } from './env';
 import { ApiError, err } from './lib/http';
@@ -41,6 +42,12 @@ app.use('/api/*', async (c, next) => {
   }
   await next();
 });
+
+// 請求大小上限：照片上傳 5 MB（路由內另有檢查），其他 JSON 256 KB。
+const tooLarge = () => new ApiError(413, 'too_large', '請求內容太大');
+const uploadLimit = bodyLimit({ maxSize: 5 * 1024 * 1024, onError: () => { throw tooLarge(); } });
+const jsonLimit = bodyLimit({ maxSize: 256 * 1024, onError: () => { throw tooLarge(); } });
+app.use('/api/*', (c, next) => (/^\/api\/circles\/[^/]+\/uploads$/.test(c.req.path) ? uploadLimit(c, next) : jsonLimit(c, next)));
 
 app.get('/api/health', (c) => c.json({ ok: true, service: 'wannalive-api' }));
 app.route('/api/auth', auth);

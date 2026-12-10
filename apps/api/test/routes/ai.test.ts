@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AI_TAG_EN, AI_TAG_ZH } from '../../src/ai/prompt';
 import { DEFAULT_WORKERS_MODEL } from '../../src/ai/providers';
 import { DEMO_CIRCLE_ID } from '../../src/demo/seed';
+import { defaultScopes } from '../../src/lib/scopes';
 import { Client, makeEnv, parseSse, type SseEvent, sseStream, signUp, type TestEnv } from '../helpers/app';
 
 let t: TestEnv;
@@ -34,9 +35,25 @@ function stubFetch(handler: (url: string, init: RequestInit) => Response) {
 }
 const sseResponse = (datas: string[], done = true) => new Response(sseStream(datas, done), { status: 200, headers: { 'Content-Type': 'text/event-stream' } });
 
+/**
+ * 一般帳號，以病人角色加進示範圈子：系統提示用的是小盧的資料，
+ * 對話也會照一般帳號的規則存下來（示範帳號不存，見最後的測試）。
+ */
+async function realPatientInDemoCircle() {
+  await demoLogin('patient');
+  const u = await signUp(t, 'patient', '真人病人');
+  t.db.execute(
+    "INSERT INTO circle_members (circle_id, user_id, role, scopes, relation, invited_at) VALUES (?, ?, 'patient', ?, '本人', '2026-01-01T00:00:00Z')",
+    DEMO_CIRCLE_ID,
+    u.user.id,
+    JSON.stringify(defaultScopes('patient')),
+  );
+  return u.client;
+}
+
 beforeEach(async () => {
   t = makeEnv();
-  patient = await demoLogin('patient');
+  patient = await realPatientInDemoCircle();
   vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 afterEach(() => {
@@ -353,5 +370,34 @@ describe('GET /api/ai/history', () => {
     expect(r.body.messages.map((m: { role: string }) => m.role).sort()).toEqual(['assistant', 'user']);
     expect(r.body.messages.find((m: { role: string }) => m.role === 'user').content).toBe('第一題');
     expect((await patient.get('/api/ai/history')).body.messages).toEqual([]);
+  });
+});
+
+describe('示範帳號與用量限制', () => {
+  it('示範帳號：對話不存檔，對話紀錄一律回空，避免下一位訪客看到', async () => {
+    const demo = await demoLogin('patient');
+    const before = t.db.query('SELECT * FROM ai_messages').length;
+    expect((await ask(demo, '示範問題')).status).toBe(200);
+    expect(t.db.query('SELECT * FROM ai_messages')).toHaveLength(before);
+    await ask(patient, '真人的問題');
+    expect((await demo.get(`/api/ai/history?circleId=${DEMO_CIRCLE_ID}`)).body.messages).toEqual([]);
+  });
+
+  it('每人 10 分鐘最多 20 則；示範帳號改以 IP 計，不同訪客不互相影響', async () => {
+    for (let i = 0; i < 20; i++) expect((await ask(patient, `第 ${i} 題`)).status).toBe(200);
+    const r = await ask(patient, '第 21 題');
+    expect(r.status).toBe(429);
+    expect(r.body.error.code).toBe('rate_limited');
+
+    const demo = await demoLogin('family');
+    const ipA = { 'CF-Connecting-IP': '203.0.113.1' };
+    for (let i = 0; i < 20; i++) await ask(demo, 'hi', { headers: ipA });
+    expect((await ask(demo, 'hi', { headers: ipA })).status).toBe(429);
+    expect((await ask(demo, 'hi', { headers: { 'CF-Connecting-IP': '203.0.113.2' } })).status).toBe(200);
+  });
+
+  it('列模型也有次數上限', async () => {
+    for (let i = 0; i < 30; i++) expect((await patient.get('/api/ai/models')).status).toBe(200);
+    expect((await patient.get('/api/ai/models')).status).toBe(429);
   });
 });

@@ -4,6 +4,7 @@ import * as s from '../db/schema';
 import type { AppEnv, SessionUser } from '../env';
 import { hashPassword, newId, verifyPassword } from '../lib/crypto';
 import { ApiError, badRequest, readJson, str, unauthorized } from '../lib/http';
+import { clientIp, HOUR, limit, MINUTE } from '../lib/ratelimit';
 import { createSession, db, destroySession, loadUser, type DB } from '../lib/session';
 import { defaultScopes, isRole, parseScopes } from '../lib/scopes';
 
@@ -41,6 +42,8 @@ auth.post('/register', async (c) => {
   if (!displayName) throw badRequest('請填寫顯示名稱');
   if (!isRole(role)) throw badRequest('角色不正確');
   const d = db(c);
+  const ip = clientIp(c);
+  if (ip) await limit(d, `ip:register:${ip}`, 10, HOUR);
   const exists = await d.select({ id: s.users.id }).from(s.users).where(eq(s.users.email, email)).limit(1);
   // 不明說帳號已存在，避免列舉帳號。
   if (exists.length > 0) throw new ApiError(400, 'register_failed', '無法用這組資料註冊，請改用登入或換一個 Email');
@@ -64,6 +67,9 @@ auth.post('/login', async (c) => {
   const password = typeof b.password === 'string' ? b.password : '';
   if (!email || !password || password.length > 200) throw unauthorized_login();
   const d = db(c);
+  // 同一個 IP 換不同帳號嘗試（撞庫）也要擋；每個帳號另有 5 次失敗上限。
+  const ip = clientIp(c);
+  if (ip) await limit(d, `ip:login:${ip}`, 30, 15 * MINUTE);
   const since = new Date(Date.now() - WINDOW_MS).toISOString();
   const fails = await d
     .select({ id: s.loginAttempts.id })

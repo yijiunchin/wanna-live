@@ -61,6 +61,16 @@ export function makeEnv(overrides: Partial<Env> = {}): TestEnv {
       if (!o) return null;
       return { body: o.body, httpMetadata: o.contentType ? { contentType: o.contentType } : undefined };
     },
+    /** 每頁最多 2 筆，讓分頁邏輯也被測到；cursor 是上一頁最後一個 key（和 R2 一樣不受刪除影響）。 */
+    async list(opts: { prefix?: string; cursor?: string } = {}) {
+      const keys = [...uploads.keys()].filter((k) => k.startsWith(opts.prefix ?? '') && (!opts.cursor || k > opts.cursor)).sort();
+      const page = keys.slice(0, 2);
+      const truncated = keys.length > 2;
+      return { objects: page.map((key) => ({ key })), truncated, cursor: truncated ? page.at(-1) : undefined };
+    },
+    async delete(keys: string | string[]) {
+      for (const k of Array.isArray(keys) ? keys : [keys]) uploads.delete(k);
+    },
   };
   const env = {
     DB: db as unknown as D1Database,

@@ -400,7 +400,9 @@ describe('members 與 invites', () => {
     expect((await patient.client.post(`${base}/members`, { email: 'ghost@example.com', role: 'family' })).status).toBe(404);
     const r = await manager.client.post(`${base}/members`, { email: other.email.toUpperCase(), role: 'family' });
     expect(r.status).toBe(201);
-    expect(r.body.member).toMatchObject({ userId: other.user.id, role: 'family', relation: null, scopes: expect.arrayContaining(['finance']) });
+    // 個管師加入的家屬：範圍不超過個管師自己的（個管師預設看不到財務）
+    expect(r.body.member).toMatchObject({ userId: other.user.id, role: 'family', relation: null });
+    expect(r.body.member.scopes).not.toContain('finance');
     // 重複加入不報錯
     expect((await manager.client.post(`${base}/members`, { email: other.email, role: 'friend' })).status).toBe(201);
     expect(t.db.query<{ role: string }>('SELECT role FROM circle_members WHERE user_id = ?', other.user.id)).toEqual([{ role: 'family' }]);

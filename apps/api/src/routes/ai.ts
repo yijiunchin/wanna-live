@@ -9,6 +9,7 @@ import { patientPrefs } from '../lib/circle-data';
 import { newId } from '../lib/crypto';
 import { badRequest, forbidden, notFound, readJson } from '../lib/http';
 import { detectRedFlags, redFlagPreamble } from '../lib/redflags';
+import { actorKey, isDemoUser, limit, MINUTE } from '../lib/ratelimit';
 import { isRole, parseScopes } from '../lib/scopes';
 import { db, requireUser } from '../lib/session';
 import { taipeiDate } from '../lib/time';
@@ -46,6 +47,10 @@ ai.post('/chat', async (c) => {
   if (!mem || !isRole(mem.m.role)) throw notFound('找不到這個照護圈');
   const role = mem.m.role;
   if (mode === 'assist-manager' && role !== 'case_manager') throw forbidden('assist-manager 模式只給個管師使用');
+  // Workers AI 的用量算在我們帳上：每人（示範帳號以 IP 計）10 分鐘 20 則。
+  await limit(d, `${actorKey(c, user)}:ai`, 20, 10 * MINUTE);
+  // 示範帳號是所有訪客共用的，不保存對話，避免下一位訪客讀到。
+  const keep = !isDemoUser(user);
   const scopes = parseScopes(mem.m.scopes);
   const prefs = await patientPrefs(d, mem.patientUserId);
   const locale = (c.req.header('Accept-Language') ?? '').startsWith('en') || user.locale === 'en' ? 'en' : 'zh-TW';
@@ -74,7 +79,7 @@ ai.post('/chat', async (c) => {
   const preamble = redFlagPreamble(hits, locale);
 
   const userMsgId = newId();
-  await d.insert(s.aiMessages).values({ id: userMsgId, circleId, userId: user.id, role: 'user', content: lastUser.content, provider, createdAt: new Date().toISOString() });
+  if (keep) await d.insert(s.aiMessages).values({ id: userMsgId, circleId, userId: user.id, role: 'user', content: lastUser.content, provider, createdAt: new Date().toISOString() });
 
   return streamSSE(c, async (stream) => {
     let text = '';
@@ -112,7 +117,7 @@ ai.post('/chat', async (c) => {
     }
     const id = newId();
     try {
-      await d.insert(s.aiMessages).values({ id, circleId, userId: user.id, role: 'assistant', content: text, provider: fallback ? `${provider}:fallback` : `${provider}:${model}`, createdAt: new Date().toISOString() });
+      if (keep) await d.insert(s.aiMessages).values({ id, circleId, userId: user.id, role: 'assistant', content: text, provider: fallback ? `${provider}:fallback` : `${provider}:${model}`, createdAt: new Date().toISOString() });
     } catch {
       /* 存檔失敗不影響回覆 */
     }
@@ -122,6 +127,7 @@ ai.post('/chat', async (c) => {
 
 /** 用使用者的金鑰列出可選模型，也當作「測試連線」。金鑰只放在這次請求的 header。 */
 ai.get('/models', async (c) => {
+  await limit(db(c), `${actorKey(c, c.get('user'))}:models`, 30, 10 * MINUTE);
   const provider = parseProvider(c.req.query('provider') ?? c.req.header('X-WL-Provider'));
   const key = c.req.header('X-WL-Key') || undefined;
   try {
@@ -135,6 +141,7 @@ ai.get('/models', async (c) => {
 
 /** 對話紀錄（只看自己在該圈子的）。 */
 ai.get('/history', async (c) => {
+  if (isDemoUser(c.get('user'))) return c.json({ messages: [] });
   const circleId = c.req.query('circleId') ?? '';
   const rows = await db(c)
     .select()

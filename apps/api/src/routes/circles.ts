@@ -1,6 +1,7 @@
 import { Hono, type Context } from 'hono';
 import { and, desc, eq, gte, inArray, lte } from 'drizzle-orm';
 import * as s from '../db/schema';
+import type { Role, Scope } from '@wannalive/care';
 import type { AppEnv } from '../env';
 import { buildAllergySummary } from '../lib/allergy';
 import { appointmentsOf, patientPrefs } from '../lib/circle-data';
@@ -10,6 +11,7 @@ import { buildNutritionPlan, phaseOn } from '../lib/nutrition';
 import { familyNudges } from '../lib/reminders';
 import { buildSchedule } from '../lib/schedule';
 import { defaultScopes, filterOverview, filterSymptoms, isRole, parseScopes, sanitizeScopes, symptomScope } from '../lib/scopes';
+import { actorKey, HOUR, hits, limit, record, tooMany } from '../lib/ratelimit';
 import { db, needScope, requireMember, requireUser } from '../lib/session';
 import { isDate, isHhmm, taipeiDate, taipeiToIso } from '../lib/time';
 import { circleSnapshot } from '../lib/circle-data';
@@ -236,6 +238,7 @@ circles.post('/:id/uploads', async (c) => {
   if (!ext) throw badRequest('只接受 JPEG、PNG、WebP 圖片');
   const len = Number(c.req.header('Content-Length') ?? '0');
   if (len > MAX_UPLOAD) throw new ApiError(413, 'too_large', '圖片最大 5 MB');
+  await limit(db(c), `${actorKey(c, c.get('user'))}:upload`, 30, HOUR);
   const buf = await c.req.arrayBuffer();
   if (buf.byteLength === 0 || buf.byteLength > MAX_UPLOAD) throw new ApiError(413, 'too_large', '圖片最大 5 MB');
   const key = `${c.get('member').circleId}/${newId()}.${ext}`;
@@ -329,6 +332,15 @@ circles.get('/:id/members', async (c) => {
   return c.json({ members: rows.map((r) => ({ ...r, scopes: parseScopes(r.scopes) })) });
 });
 
+/**
+ * 新成員拿到的範圍：該角色的預設範圍，但不能超過邀請人自己看得到的。
+ * 只有病人本人能放寬範圍（PATCH members）；其他人邀請或加人時不能借此擴權。
+ */
+function grantedScopes(role: Role, inviter: { role: string; scopes: Scope[] }): Scope[] {
+  const base = defaultScopes(role);
+  return inviter.role === 'patient' ? base : base.filter((x) => inviter.scopes.includes(x));
+}
+
 const canInvite = (role: string) => role === 'patient' || role === 'family' || role === 'case_manager';
 
 /** 以 Email 直接加入已註冊的使用者（病人或個管師）。 */
@@ -338,11 +350,14 @@ circles.post('/:id/members', async (c) => {
   const b = await readJson(c);
   if (!isRole(b.role) || b.role === 'patient') throw badRequest('role 不正確');
   const email = reqStr(b.email, 'email', 254).toLowerCase();
+  // 回應會透露這個 Email 有沒有註冊，限制次數避免被拿來大量查帳號。
+  await limit(db(c), `${actorKey(c, c.get('user'))}:add-member`, 20, HOUR);
   const [u] = await db(c).select({ id: s.users.id }).from(s.users).where(eq(s.users.email, email)).limit(1);
   if (!u) throw notFound('找不到這個使用者，請改用邀請碼');
-  const row = { circleId: m.circleId, userId: u.id, role: b.role, scopes: JSON.stringify(defaultScopes(b.role)), relation: str(b.relation, 30) ?? null, invitedAt: new Date().toISOString() };
+  const scopes = grantedScopes(b.role, m);
+  const row = { circleId: m.circleId, userId: u.id, role: b.role, scopes: JSON.stringify(scopes), relation: str(b.relation, 30) ?? null, invitedAt: new Date().toISOString() };
   await db(c).insert(s.circleMembers).values(row).onConflictDoNothing();
-  return c.json({ member: { ...row, scopes: defaultScopes(b.role) } }, 201);
+  return c.json({ member: { ...row, scopes } }, 201);
 });
 
 circles.post('/:id/invites', async (c) => {
@@ -378,15 +393,30 @@ circles.patch('/:id/members/:userId', async (c) => {
 export const invites = new Hono<AppEnv>();
 invites.post('/:code/accept', requireUser, async (c) => {
   const code = c.req.param('code').toUpperCase();
-  if (!/^[A-Z0-9]{6,12}$/.test(code)) throw notFound('邀請碼無效或已過期');
   const d = db(c);
-  const [inv] = await d.select().from(s.invites).where(eq(s.invites.code, code)).limit(1);
-  if (!inv || inv.expiresAt < new Date().toISOString() || !isRole(inv.role)) throw notFound('邀請碼無效或已過期');
   const u = c.get('user');
+  // 猜錯邀請碼的次數有上限，避免暴力嘗試
+  const failKey = `${actorKey(c, u)}:invite-fail`;
+  if ((await hits(d, failKey, HOUR)) >= 10) throw tooMany();
+  const invalid = async () => {
+    await record(d, failKey);
+    return notFound('邀請碼無效或已過期');
+  };
+  if (!/^[A-Z0-9]{6,12}$/.test(code)) throw await invalid();
+  const [inv] = await d.select().from(s.invites).where(eq(s.invites.code, code)).limit(1);
+  if (!inv || inv.expiresAt < new Date().toISOString() || !isRole(inv.role)) throw await invalid();
+  // 範圍以邀請人「現在」的權限為準；邀請人已不在圈子裡，邀請就失效。
+  const [inviter] = await d
+    .select({ role: s.circleMembers.role, scopes: s.circleMembers.scopes })
+    .from(s.circleMembers)
+    .where(and(eq(s.circleMembers.circleId, inv.circleId), eq(s.circleMembers.userId, inv.createdBy)))
+    .limit(1);
+  if (!inviter) throw await invalid();
+  const scopes = grantedScopes(inv.role, { role: inviter.role, scopes: parseScopes(inviter.scopes) });
   const b = await readJson(c).catch(() => ({}) as Record<string, unknown>);
-  const row = { circleId: inv.circleId, userId: u.id, role: inv.role, scopes: JSON.stringify(defaultScopes(inv.role)), relation: str(b.relation, 30) ?? null, invitedAt: new Date().toISOString() };
+  const row = { circleId: inv.circleId, userId: u.id, role: inv.role, scopes: JSON.stringify(scopes), relation: str(b.relation, 30) ?? null, invitedAt: new Date().toISOString() };
   await d.batch([d.insert(s.circleMembers).values(row).onConflictDoNothing(), d.delete(s.invites).where(eq(s.invites.code, code))]);
-  return c.json({ circleId: inv.circleId, role: inv.role, scopes: defaultScopes(inv.role) });
+  return c.json({ circleId: inv.circleId, role: inv.role, scopes });
 });
 
 // ---------- doses（掛在 /api/medications） ----------
