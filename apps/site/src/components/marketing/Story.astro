@@ -20,6 +20,7 @@ const days = [0, 4, 8, 12];
 const low = WBC_SERIES.find((p) => p.day === 4)!;
 const end = WBC_SERIES.at(-1)!;
 // 確診前的就醫日（2025-04-01 起算第幾天），取自 xiaolu.json nhiUsage.preDiagnosis 的健保存摺門診紀錄；最後兩點是發現脾臟腫大與住院確診。
+const MONTH_X = [0, 30, 61, 91, 122].map((d) => (d / 152) * 100);
 const BEFORE: [number, boolean][] = ['04-20', '04-25', '04-25', '06-06', '06-09', '07-09', '07-10', '07-11', '08-11', '08-23', '08-25', '08-27'].map((md, i, a) => [
   Math.round((Date.parse(`2025-${md}T00:00:00Z`) - Date.parse('2025-04-01T00:00:00Z')) / 86_400_000),
   i >= a.length - 2,
@@ -133,7 +134,7 @@ const BEFORE: [number, boolean][] = ['04-20', '04-25', '04-25', '06-06', '06-09'
         <h3 class="h3">{d.before.title}</h3>
         <div class="strip" role="img" aria-label={d.before.stripLabel}>
           {BEFORE.map(([day, end]) => <i class:list={[{ end }]} style={`--x:${(day / 152) * 100}%`} />)}
-          <ol class="months" aria-hidden="true">{d.before.months.map((m, i) => <li style={`--x:${([0, 30, 61, 91, 122][i]! / 152) * 100}%`}>{m}</li>)}</ol>
+          <ol class="months" aria-hidden="true">{d.before.months.map((m, i) => <li style={`--x:${MONTH_X[i]}%`}>{m}</li>)}</ol>
         </div>
         <p class="muted">{d.before.body}</p>
         <p class="fine">{d.before.note}</p>
