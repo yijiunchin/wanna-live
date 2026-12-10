@@ -7,7 +7,7 @@
     "build": "turbo run build && node scripts/assemble.mjs",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
-    "lint": "biome lint",
+    "lint": "biome lint --error-on-warnings",
     "deploy": "pnpm build && pnpm --filter @wannalive/api run deploy",
     "prepare": "lefthook install",
     "coverage": "node scripts/coverage.mjs"

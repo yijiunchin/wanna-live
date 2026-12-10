@@ -30,7 +30,7 @@ addEventListener('DOMContentLoaded', () => {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function shot(n, { role, url, light = true }, actions) {
+async function shot(n, { role, url }, actions) {
   if (only.length && !only.includes(n)) return;
   const target = (DUR[n] + 2.5) * 1000;
   for (let attempt = 1; attempt <= 3; attempt++) {

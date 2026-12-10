@@ -5,7 +5,7 @@ pre-commit:
   commands:
     lint:
       glob: "*.{js,mjs,cjs,ts,tsx,jsx,json,jsonc}"
-      run: pnpm exec biome lint --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+      run: pnpm exec biome lint --error-on-warnings --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
     typecheck:
       glob: "*.{ts,tsx,astro}"
       run: pnpm typecheck
