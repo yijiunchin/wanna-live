@@ -1,6 +1,6 @@
 {
-  "TESTS": "75",
-  "TESTS_DETAIL": "費用模型 33、後端 API 27、文件名詞提示 13、前端 2，全部通過；push 到 main 後由 GitHub Actions 自動檢查並部署",
+  "TESTS": "95",
+  "TESTS_DETAIL": "費用模型 33、後端 API 28、文件名詞提示 13、前端 21，全部通過；push 到 main 後由 GitHub Actions 自動檢查並部署",
   "CROSSCHECK": "TypeScript 費用模型逐項對照舊版 R 模型輸出與手算案例：12 個情境的期初需備金額、P90／P95／ES95 準備金全部相符",
   "FEEDBACK": "",
   "TEAM": [
