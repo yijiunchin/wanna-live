@@ -17,6 +17,7 @@ import { StageNextCard } from '../components/StageSetup';
 import DocLink from '../components/DocLink';
 import ReferenceBadge from '../components/ReferenceBadge';
 import { currentMenu, fetchMenu, mealFor, type Meal, type Slot } from '../features/health/nutrition/plan';
+import { radioKeys } from '../lib/a11y';
 
 export const MOODS = ['😄', '🙂', '😐', '😟', '😣'];
 
@@ -118,7 +119,8 @@ export default function Today() {
   if (!view && data.error) return <ErrorNote onRetry={data.reload} />;
   if (!view) return <TodaySkeleton />;
   const [ov, sched] = view;
-  const items = withDishes(sched?.items ?? [...(ov.today?.meds ?? []), ...(ov.today?.meals ?? []), ...(ov.today?.appointments ?? [])]
+  // 不論來自排程 API 或總覽，都先依時間排序：「下一件事」取的是現在之後的第一筆
+  const items = withDishes([...(sched?.items ?? [...(ov.today?.meds ?? []), ...(ov.today?.meals ?? []), ...(ov.today?.appointments ?? [])])]
     .sort((a, b) => a.time.localeCompare(b.time)), menu, lang === 'en');
 
   const role = s.role;
@@ -146,7 +148,7 @@ export default function Today() {
         <p className="wl-hero-line">{heroLine[role]}</p>
         <DocLink />
         {showRedFlag && (
-          <button className="wl-btn wl-btn-alert" onClick={() => setRedOpen(true)}>
+          <button type="button" className="wl-btn wl-btn-alert" onClick={() => setRedOpen(true)}>
             <Siren size={18} aria-hidden="true" />{t('redFlagBtn')}
           </button>
         )}
@@ -224,7 +226,7 @@ function ScheduleCard({ items, canLog }: { items: (ScheduleItem & { dishes?: str
                   {i.detail && <span className="wl-muted wl-small">{i.detail}</span>}
                 </div>
                 {i.kind === 'med' && canLog && (
-                  <button className="wl-take" data-on={done} onClick={() => take(i)} disabled={done}
+                  <button type="button" className="wl-take" data-on={done} onClick={() => take(i)} disabled={done}
                     aria-label={done ? `${i.title} ✓` : `${i.title}`} aria-pressed={done}>
                     <Check size={16} aria-hidden="true" />
                   </button>
@@ -255,9 +257,9 @@ export function MoodCard({ ov, cid, editable, alias }: { ov: Overview; cid: stri
       </h2>
       {editable && (
         <>
-          <div className="wl-mood-row" role="radiogroup" aria-label={t('moodTitle')}>
+          <div className="wl-mood-row" role="radiogroup" onKeyDown={radioKeys} aria-label={t('moodTitle')}>
             {MOODS.map((m, i) => (
-              <motion.button key={i} role="radio" aria-checked={picked === i} aria-label={t(`mood${i}` as DictKey)}
+              <motion.button key={m} role="radio" aria-checked={picked === i} aria-label={t(`mood${i}` as DictKey)}
                 className="wl-mood-btn" data-on={picked === i} onClick={() => pick(i)}
                 whileTap={reduce ? undefined : { scale: 0.85 }} whileHover={reduce ? undefined : { y: -3 }}>
                 <span aria-hidden="true">{m}</span>
@@ -275,8 +277,10 @@ export function MoodCard({ ov, cid, editable, alias }: { ov: Overview; cid: stri
         </>
       )}
       {trend.length > 0 && (
-        <div className="wl-mood-trend" aria-label={t('cmMood')}>
+        <div className="wl-mood-trend">
+          <span className="wl-sr">{t('cmMood')}</span>
           {trend.map((p, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: a fixed seven-day window, read only
             <motion.div key={i} className="wl-mood-bar" title={new Date(p.date).toLocaleDateString(lang)}
               initial={reduce ? false : { scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: 0.2 + i * 0.05, duration: 0.5 }}
               style={{ ['--h' as string]: `${(5 - p.severity) * 18 + 10}%` }}>
@@ -328,7 +332,7 @@ function CaseloadCard({ ov, items, alias }: { ov: Overview; items: ScheduleItem[
         <div><dt>{t('cmMood')}</dt><dd>{lastMood ? MOODS[Math.min(4, Math.max(0, lastMood.severity))] : '—'}</dd></div>
         {lab && <div><dt>{t('cmLabs')}</dt><dd>WBC {lab.wbc.toLocaleString()}</dd></div>}
       </dl>
-      <button className="wl-btn wl-btn-primary" onClick={() => navigate('/ai/brief')}>
+      <button type="button" className="wl-btn wl-btn-primary" onClick={() => navigate('/ai/brief')}>
         <Bot size={18} aria-hidden="true" />{t('cmBriefingBtn')}
       </button>
     </Card>

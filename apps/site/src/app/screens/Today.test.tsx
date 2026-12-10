@@ -86,6 +86,16 @@ describe('Today', () => {
     await waitFor(() => expect(sessionStorage.getItem(`wl-today-cache:${CIRCLE_ID}:${DATE}:zh-TW`)).not.toBeNull());
   });
 
+  it('排程 API 回傳的順序是亂的：仍依時間排序，下一件事取現在之後最早的一筆', async () => {
+    server({ [`GET ${SCHED}`]: { ...schedule, items: [...schedule.items].reverse() } });
+    const { container } = render('patient');
+    await screen.findByText('Ponatinib 15mg', { selector: '.wl-sched-list *' });
+    const next = container.querySelector('.wl-nextup') as HTMLElement;
+    expect(within(next).getByText('11:00')).toBeTruthy();
+    const times = [...container.querySelectorAll('.wl-sched-item')].map((el) => el.textContent!.match(/\d\d:\d\d/)![0]);
+    expect(times).toEqual(['09:00', '10:00', '11:00', '12:00', '21:00']);
+  });
+
   it('病人：天數、紅旗按鈕、下一件事、可記錄心情與服藥', async () => {
     const srv = server();
     saveStageLocal(USER.id, { stage: 'maintenance', transplantOn: '2026-03-11', savedAt: '' });

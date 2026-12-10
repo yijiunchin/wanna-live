@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type SubmitEvent, useRef } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Activity, Droplet, HeartPulse, Plus, RotateCcw, ShieldAlert, Sprout, TrendingDown, TrendingUp } from 'lucide-react';
 import { CartesianGrid, ComposedChart, Line, ReferenceArea, ReferenceDot, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
@@ -120,7 +120,7 @@ function dayFromDate(date: string): number {
 
 function normalizeLabs(json: unknown): Point[] | null {
   const arr = pickArray(json, 'labs', 'items', 'data');
-  if (!arr || !arr.length) return null;
+  if (!arr?.length) return null;
   const pts: Point[] = [];
   for (const raw of arr) {
     const r = raw as Record<string, unknown>;
@@ -147,10 +147,11 @@ export default function LabsPage({ circleId, lang }: { circleId: string; lang: '
   const [show, setShow] = useState<Record<Key, boolean>>({ wbc: true, plt: true, hb: false });
   const [play, setPlay] = useState(0);
   const [sel, setSel] = useState(SEED_SERIES.length - 1);
+  // 這次開頁後使用者自己新增的紀錄。載入回來時以它們為準，避免載入完成蓋掉剛新增的那筆。
+  const added = useRef<Point[]>([]);
 
   useEffect(() => {
     let alive = true;
-    const extra = loadLocal<Point[]>(localKey, []);
     apiGet(`/circles/${encodeURIComponent(circleId)}/labs`).then((json) => {
       if (!alive) return;
       const list = normalizeLabs(json);
@@ -158,10 +159,18 @@ export default function LabsPage({ circleId, lang }: { circleId: string; lang: '
       if (json === null) setOffline(true);
       else if (!list) setEmpty(true);
       const base = list ?? SEED_SERIES;
-      const merged = [...base, ...extra.filter((e) => !base.some((b) => b.day === e.day))].sort((a, b) => a.day - b.day);
+      // 在載入完成時才讀本機紀錄，才會包含載入期間新增的資料
+      const extra = loadLocal<Point[]>(localKey, []);
+      const mine = added.current;
+      const merged = [...base, ...extra.filter((e) => !base.some((b) => b.day === e.day))]
+        .filter((p) => !mine.some((m) => m.day === p.day))
+        .concat(mine)
+        .sort((a, b) => a.day - b.day);
       setSeries(merged);
       const win = inWin(merged);
-      setSel(win.findIndex((p) => p.day === 12) >= 0 ? win.findIndex((p) => p.day === 12) : win.length - 1);
+      const last = mine.at(-1);
+      const pick = last ? win.findIndex((p) => p.day === last.day) : win.findIndex((p) => p.day === 12);
+      setSel(pick >= 0 ? pick : win.length - 1);
     });
     return () => {
       alive = false;
@@ -220,13 +229,13 @@ export default function LabsPage({ circleId, lang }: { circleId: string; lang: '
           <SectionTitle icon={<Activity size={18} />} hint={t.chartHint}>
             {t.chartTitle}
           </SectionTitle>
-          <button className={ui.btnGhost} onClick={() => setPlay((n) => n + 1)} aria-label={t.replay}>
+          <button type="button" className={ui.btnGhost} onClick={() => setPlay((n) => n + 1)} aria-label={t.replay}>
             <RotateCcw size={16} aria-hidden /> <span className={s.hideXs}>{t.replay}</span>
           </button>
         </div>
-        <div className={ui.chips} role="group">
+        <div className={ui.chips}>
           {(['wbc', 'plt', 'hb'] as Key[]).map((k) => (
-            <button
+            <button type="button"
               key={k}
               className={`${ui.chip} ${s.seriesChip}`}
               aria-pressed={show[k]}
@@ -387,6 +396,7 @@ export default function LabsPage({ circleId, lang }: { circleId: string; lang: '
       <LabForm
         lang={lang}
         onAdd={(p) => {
+          added.current = [...added.current.filter((x) => x.day !== p.day), p];
           const next = [...series.filter((x) => x.day !== p.day), p].sort((a, b) => a.day - b.day);
           setSeries(next);
           const idx = inWin(next).findIndex((x) => x.day === p.day);
@@ -425,7 +435,7 @@ function LabForm({ lang, onAdd }: { lang: Lang; onAdd: (p: Point) => void }) {
   const [plt, setPlt] = useState('');
   const [done, setDone] = useState(false);
   const day = dayFromDate(date);
-  const submit = (e: FormEvent) => {
+  const submit = (e: SubmitEvent) => {
     e.preventDefault();
     // 檢驗單常用 k/µL（例如 3.46）；白血球小於 200、血小板小於 2,000 視為 k/µL，乘 1,000 換成 /µL。
     const perUl = (v: string, kLimit: number) => (v ? (Number(v) < kLimit ? Math.round(Number(v) * 1000) : Number(v)) : null);

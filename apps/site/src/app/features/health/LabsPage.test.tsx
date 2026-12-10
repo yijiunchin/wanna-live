@@ -160,10 +160,26 @@ describe('新增一筆檢驗', () => {
     expect(inputs().nums.map((i) => i.value)).toEqual(['', '', '']);
   });
 
+  it('初次載入還沒回來就新增紀錄：載入完成後，新增的那筆仍在而且維持選取', async () => {
+    let answer: (r: Response) => void = () => {};
+    const api = fakeApi();
+    api.fetchMock.mockImplementationOnce(() => new Promise<Response>((r) => { answer = r; }));
+    renderWithLang(<LabsPage circleId={C} lang="zh-TW" />);
+    fireEvent.change(inputs().date, { target: { value: '2026-03-16' } });
+    fireEvent.change(inputs().nums[0]!, { target: { value: '0.15' } });
+    fireEvent.submit(form().querySelector('form')!);
+    expect(dayCard().head.querySelector('strong')!.textContent).toBe('D+5');
+
+    // 後端這時才回應：沒有任何紀錄
+    answer(new Response(JSON.stringify([]), { status: 200, headers: { 'content-type': 'application/json' } }));
+    expect(await screen.findByText(/照護圈還沒有檢驗紀錄/)).toBeTruthy();
+    expect(dayCard().head.querySelector('strong')!.textContent).toBe('D+5');
+    expect(dayCard().vals.白血球!.value).toBe('150 /µL');
+  });
+
   it('移植第 20 天以後的紀錄：畫在長期趨勢圖，並顯示說明', async () => {
     offlineApi();
     renderWithLang(<LabsPage circleId={C} lang="zh-TW" />);
-    // 先等初次載入完成：載入結果會整個覆蓋 series（見回報的競態問題）
     await screen.findByText('目前用示範資料顯示，離線也能看');
     const [wbc, , plt] = inputs().nums;
     fireEvent.change(wbc!, { target: { value: '4200' } });
