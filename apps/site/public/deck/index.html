@@ -136,10 +136,12 @@ html.is-exporting *, html.is-exporting *::before, html.is-exporting *::after {
 .slide.visible .sun-glow { opacity: 1; }
 .pulse { stroke-dasharray: 2600; stroke-dashoffset: 2600; transition: stroke-dashoffset 1.9s cubic-bezier(.6,.05,.3,1) .25s; }
 .slide.visible .pulse { stroke-dashoffset: 0; }
+.pulse-under { opacity: .85; }
+.pulse-line { filter: drop-shadow(0 0 10px rgba(255,214,110,.75)) drop-shadow(0 0 2px rgba(255,248,241,.9)); }
 .cover-text { position: absolute; left: 0; right: 0; top: 190px; text-align: center; color: var(--night-text); z-index: 3; }
 .cover-text h1 { font-size: 104px; letter-spacing: .06em; text-shadow: 0 6px 40px rgba(10,16,38,.55); }
 .cover-text .en { display: block; font-size: 40px; margin-top: 22px; color: #ffe0c2; }
-.cover-foot { position: absolute; left: 0; right: 0; top: 790px; text-align: center; color: var(--night-text); z-index: 3; }
+.cover-foot { position: absolute; left: 0; right: 0; top: 812px; text-align: center; color: var(--night-text); z-index: 3; }
 .cover-foot .wordmark { font-family: var(--font-en); font-size: 64px; font-weight: 600; letter-spacing: .01em; }
 .cover-foot .wordmark b { color: var(--night-sunrise); font-weight: 600; }
 .cover-foot p { font-size: 32px; margin-top: 10px; color: var(--night-text); }
@@ -332,8 +334,9 @@ html.is-exporting *, html.is-exporting *::before, html.is-exporting *::after {
    DECK UI（舞台外）
    =========================================== */
 .progress { position: fixed; left: 0; top: 0; height: 4px; background: linear-gradient(90deg, #f7b32b, #f26b3a); z-index: 1001; transition: width .5s var(--ease); }
-/* 檢視列：仿線上簡報的公開檢視。點選或拖曳換頁，滑過進度線預覽目標頁，右下角全螢幕 */
+/* 檢視列：仿線上簡報的公開檢視（滑鼠靜止 1 秒後連同游標一起隱藏）。點選或拖曳換頁，滑過進度線預覽目標頁，右下角全螢幕 */
 .deck-viewport { cursor: pointer; }
+body.idle, body.idle * { cursor: none !important; }
 .deck-viewport.dragging { cursor: grabbing; }
 .viewer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1002; padding: 28px 20px 14px; display: flex; align-items: center; gap: 14px; font-family: "Noto Sans TC", system-ui, sans-serif; color: #fff; background: linear-gradient(180deg, transparent, rgba(8,12,28,.72)); opacity: 0; transition: opacity .35s ease; user-select: none; -webkit-user-select: none; }
 .viewer.show, .viewer:hover, .viewer.scrubbing { opacity: 1; }
@@ -390,11 +393,15 @@ html.is-exporting .viewer { display: none; }
       <g class="sun"><circle cx="960" cy="760" r="230" fill="url(#sunFill)"/></g>
     </g>
     <!-- 心跳線最後拉平，成為地平線 -->
-    <path class="pulse" d="M0 760 H700 L760 690 L830 815 L900 520 L960 760 H1920" fill="none" stroke="#FF8A5B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- 跟 Logo 一樣：深藍描邊墊底、暖白線在上，壓在橘色太陽與晨光上也看得清楚 -->
+    <g class="pulse-g">
+      <path class="pulse pulse-under" d="M0 760 H700 L755 705 L815 790 L885 570 L945 760 H1920" fill="none" stroke="#0E1630" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="pulse pulse-line" d="M0 760 H700 L755 705 L815 790 L885 570 L945 760 H1920" fill="none" stroke="#FFF8F1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
   </svg>
   <div class="chrome"><span class="brand" style="color:#f5ede6"></span><span class="page">01 / 08</span></div>
   <div class="cover-text">
-    <h1 class="reveal d2">想活下去的每一天，<br>都有人記得。</h1>
+    <h1 class="reveal d2">想活下去的每一天<br>都有人記得</h1>
     <span class="en reveal d4">Every day you want to live, someone remembers.</span>
   </div>
   <div class="cover-foot">
@@ -799,9 +806,13 @@ class SlidePresentation {
       full.querySelector('.i-in').style.display = on ? 'none' : '';
       full.querySelector('.i-out').style.display = on ? '' : 'none';
     });
-    // 滑鼠一動就顯示檢視列，靜止 2.5 秒後收起
+    // 滑鼠一動就顯示檢視列和游標，靜止 1 秒後兩者一起收起
     let idle;
-    const wake = () => { bar.classList.add('show'); clearTimeout(idle); idle = setTimeout(() => bar.classList.remove('show'), 2500); };
+    const rest = () => {
+      if (bar.matches(':hover') || bar.classList.contains('scrubbing')) { idle = setTimeout(rest, 1000); return; }
+      bar.classList.remove('show'); document.body.classList.add('idle');
+    };
+    const wake = () => { bar.classList.add('show'); document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(rest, 1000); };
     addEventListener('pointermove', e => { if (e.pointerType === 'mouse') wake(); });
     bar.addEventListener('focusin', wake);
     wake();
