@@ -1,0 +1,4 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--wl-bg); color: var(--wl-text); font-family: var(--wl-font-sans); line-height: 1.6; -webkit-font-smoothing: antialiased; transition: background var(--wl-dur) var(--wl-ease), color var(--wl-dur) var(--wl-ease); }
+a { color: var(--wl-sunrise); }
+:focus-visible { outline: 3px solid var(--wl-gold); outline-offset: 2px; }

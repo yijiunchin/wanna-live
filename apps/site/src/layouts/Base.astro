@@ -1,0 +1,25 @@
+---
+import '@wannalive/brand/tokens.css';
+import '../styles/global.css';
+interface Props { title: string; description?: string; lang?: 'zh-TW' | 'en' }
+const { title, description = '口袋裡的 AI 個案管理師，把病人、家屬、醫護串成一個照護圈。', lang = 'zh-TW' } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#F26B3A" />
+    <script is:inline>
+      (() => { const t = localStorage.getItem('wl-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
