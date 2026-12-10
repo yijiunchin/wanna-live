@@ -18,7 +18,8 @@ body.mk { overflow-x: hidden; text-rendering: optimizeLegibility; }
   font-family: var(--wl-font-display); font-weight: 650; letter-spacing: -0.01em;
   font-size: clamp(1.9rem, 4.6vw, 3.4rem); line-height: 1.15; margin: 14px 0 18px; text-wrap: balance;
 }
-@media (min-width: 700px) { :lang(zh-TW) :is(h1, h2, h3) { word-break: keep-all; overflow-wrap: anywhere; } }
+/* 中文標題與主標語只在標點或預留斷點（U+200B）換行，避免斷在詞中間 */
+:lang(zh-TW) :is(h1, h2, h3, .sub, .principle, .eyebrow, .close, .quote) { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 :is(h1, h2, h3, .num, .amount) { font-variant-numeric: lining-nums; }
 .lead { font-size: clamp(1.02rem, 1.6vw, 1.2rem); color: var(--wl-text-muted); max-width: 62ch; text-wrap: pretty; }
 .muted { color: var(--wl-text-muted); }

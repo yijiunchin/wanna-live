@@ -18,7 +18,7 @@ const zh = {
   langSwitch: { zh: '中文', en: 'EN', label: '語言' },
   hero: {
     eyebrow: '口袋裡的 AI 個案管理師',
-    title: ['想活下去的每一天，', '都有人記得。'],
+    title: ['想活下去的​每一天，', '都有人記得。'],
     sub: 'WannaLive 替病人記住每顆藥、每一餐和每一次過敏，再把家人、朋友、個管師和醫師連成一個照護圈。',
     principle: 'AI 負責記得、提醒、翻譯；情感永遠來自真人。',
     short: '分享網址',
@@ -72,7 +72,7 @@ const zh = {
   },
   problem: {
     kicker: '我們看到的問題',
-    title: '病人最累的，常常是沒人整理的資訊',
+    title: '病人最累的，常常是​沒人整理的資訊',
     items: [
       {
         problem: '單子很多，還互相矛盾',
@@ -83,7 +83,7 @@ const zh = {
       {
         problem: '家人不知道什麼時候該聯絡',
         problemBody: '怕打擾，又怕錯過。移植隔離時想關心，卻不知道能做什麼。',
-        solution: '照護圈提醒每個人現在能做的事',
+        solution: '照護圈提醒每個人​現在能做的事',
         solutionBody: '依病程階段提醒家人和朋友：現在適合留言、適合打電話，或是先讓病人休息。',
       },
       {
@@ -96,7 +96,7 @@ const zh = {
   },
   features: {
     kicker: '功能',
-    title: '一個 App，替你記得照護裡的大小事',
+    title: '一個 App，替你記得​照護裡的大小事',
     items: [
       { icon: 'pill', title: '用藥提醒與漏藥處理', body: '依處方排好每天的服藥時間。忘了吃，就照用藥教育單告訴你能不能補吃，絕不會叫你一次吃兩倍。', tag: '8 種出院藥' },
       { icon: 'bowl', title: '住院營養規劃', body: '依飲食禁忌、喜好和目前的治療階段排出一日菜單，到了用餐時間提醒你。', tag: '少量多餐' },
@@ -110,7 +110,7 @@ const zh = {
   },
   roles: {
     kicker: '照護圈',
-    title: '同一個病人，每個人看到自己需要的',
+    title: '同一個病人，每個人​看到自己需要的',
     body: '病人決定誰能看什麼。切換角色看看：',
     list: [
       { id: 'patient', label: '病人', who: '小盧', items: ['08:00 Ponatinib 15mg，今天還沒吃', '午餐：清淡少量，避開葡萄柚', '媽媽在留言牆留了一句話給你'] },
@@ -160,6 +160,12 @@ const zh = {
     tagline: '口袋裡的 AI 個案管理師。',
     disclaimer:
       'WannaLive 不是醫療器材，不提供診斷或治療建議。身體有任何不適，請聯絡你的醫療團隊；發燒、喘、流血不止請立即就醫。',
+    care: {
+      lead: 'WannaLive 陪你記得、提醒、整理，但它不是醫療器材，不做診斷，也不給治療建議。',
+      normal: '身體不舒服時，先聯絡你的醫療團隊。',
+      urgent: '出現這些狀況，請立即就醫：',
+      signs: ['發燒', '呼吸喘', '流血不止'],
+    },
     license: '以 AGPL-3.0 授權開源',
     links: { app: 'App', docs: '文件', github: 'GitHub' },
   },
@@ -328,6 +334,12 @@ const en: Dict = {
     tagline: 'An AI care manager in your pocket.',
     disclaimer:
       'WannaLive is not a medical device and does not diagnose or recommend treatment. If you feel unwell, contact your care team. For fever, breathlessness or bleeding that won’t stop, seek care immediately.',
+    care: {
+      lead: 'WannaLive helps you remember, get reminders and make sense of things. It is not a medical device and does not diagnose or recommend treatment.',
+      normal: 'If you feel unwell, contact your care team first.',
+      urgent: 'Seek care right away for:',
+      signs: ['Fever', 'Breathlessness', 'Bleeding that won’t stop'],
+    },
     license: 'Open source under AGPL-3.0',
     links: { app: 'App', docs: 'Docs', github: 'GitHub' },
   },

@@ -1,0 +1,116 @@
+---
+// 「標誌的意思」：用動畫把 icon 的理念演一次——夜裡的心跳撐過去，太陽就升起。
+import type { Lang } from './i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = {
+  'zh-TW': {
+    kicker: '標誌的意思',
+    title: ['撐過黑夜，', '太陽就會升起'],
+    items: [
+      { key: 'night', name: '深藍', text: '夜裡守在病床邊的時間。最難熬，也最需要有人陪。' },
+      { key: 'beat', name: '心電圖', text: '每一次撐過去的心跳。化療的第三天，等血球回升的那幾晚，都算。' },
+      { key: 'sun', name: '太陽', text: '明天。小盧移植後第 12 天，白血球從 20 回到 5,100，那天就是日出。' },
+    ],
+    close: 'WannaLive 想做的事很簡單：陪你把夜熬過去，再一起看日出。',
+    label: 'WannaLive 標誌：深藍底上，一條白色心電圖跳過之後，金色太陽從地平線升起。',
+  },
+  en: {
+    kicker: 'What the mark means',
+    title: ['Get through the night,', 'and the sun comes up'],
+    items: [
+      { key: 'night', name: 'Deep blue', text: 'The hours at a bedside through the night. The hardest ones, when company matters most.' },
+      { key: 'beat', name: 'Heartbeat', text: 'Every beat that made it through. Day three of chemo, the nights waiting for counts to recover.' },
+      { key: 'sun', name: 'Sun', text: 'Tomorrow. Twelve days after Lu’s transplant, his white cells climbed from 20 back to 5,100. That was sunrise.' },
+    ],
+    close: 'WannaLive wants to keep you company through the night, then watch the sunrise with you.',
+    label: 'The WannaLive mark: on deep blue, a white heartbeat line is followed by a golden sun rising over the horizon.',
+  },
+}[lang];
+const P = 'M6 44H14L18 37L22 50L26 30L30 44H58';
+---
+<section id="mark" class="section mark" aria-labelledby="mark-title">
+  <div class="wrap layout">
+    <figure class="stage reveal" data-mark>
+      <svg viewBox="0 0 64 64" role="img" aria-label={copy.label}>
+        <defs>
+          <linearGradient id="mk-sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD66E" /><stop offset="1" stop-color="#F59E2A" /></linearGradient>
+          <radialGradient id="mk-glow" cx="0.56" cy="0.6" r="0.6"><stop offset="0" stop-color="#F7B32B" stop-opacity=".55" /><stop offset="1" stop-color="#F7B32B" stop-opacity="0" /></radialGradient>
+          <clipPath id="mk-above"><rect x="0" y="0" width="64" height="44" /></clipPath>
+          <clipPath id="mk-tile"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15" /></clipPath>
+        </defs>
+        <rect class="night" x="0.75" y="0.75" width="62.5" height="62.5" rx="15" fill="#0E1630" stroke="#2E3B6B" stroke-width="1.5" />
+        <g clip-path="url(#mk-tile)"><rect class="glow" x="0" y="0" width="64" height="64" fill="url(#mk-glow)" /></g>
+        <g class="stars" fill="#FFF8F1"><circle cx="12" cy="13" r=".7" /><circle cx="22" cy="8" r=".5" /><circle cx="48" cy="11" r=".6" /><circle cx="55" cy="20" r=".45" /><circle cx="9" cy="25" r=".45" /></g>
+        <g clip-path="url(#mk-above)"><circle class="sun" cx="36" cy="38" r="15" fill="url(#mk-sun)" /></g>
+        <path class="halo" d={P} fill="none" stroke="#0E1630" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+        <path class="beat" d={P} pathLength="1" fill="none" stroke="#FFF8F1" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <button class="replay" type="button" data-replay aria-label={lang === 'en' ? 'Play again' : '再看一次'}>↻</button>
+    </figure>
+    <div class="text">
+      <span class="kicker reveal">{copy.kicker}</span>
+      <h2 id="mark-title" class="h2 reveal">{copy.title.map((l) => <span class="ph">{l}</span>)}</h2>
+      <ol class="legend">
+        {copy.items.map((it, i) => (
+          <li class={`reveal item ${it.key}`} style={`--i:${i + 1}`}>
+            <span class="sw" aria-hidden="true"></span>
+            <div><strong>{it.name}</strong><p>{it.text}</p></div>
+          </li>
+        ))}
+      </ol>
+      <p class="close reveal" style="--i:4">{copy.close}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const fig = document.querySelector<HTMLElement>('[data-mark]');
+  const btn = document.querySelector<HTMLButtonElement>('[data-replay]');
+  const play = () => { if (!fig) return; fig.classList.remove('play'); void fig.offsetWidth; fig.classList.add('play'); };
+  if (fig) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { play(); io.disconnect(); } }), { threshold: 0.45 });
+    io.observe(fig);
+  }
+  btn?.addEventListener('click', play);
+</script>
+
+<style>
+  .mark { background: linear-gradient(180deg, var(--wl-bg), color-mix(in srgb, #0E1630 10%, var(--wl-bg)) 55%, var(--wl-bg)); }
+  .layout { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 900px) { .layout { grid-template-columns: minmax(280px, 420px) 1fr; gap: 72px; } }
+  .stage { position: relative; margin: 0 auto; width: min(100%, 360px); aspect-ratio: 1; filter: drop-shadow(0 30px 50px rgba(14, 22, 48, .35)); }
+  .stage svg { width: 100%; height: 100%; display: block; }
+  .kicker { color: var(--wl-sunrise); }
+  .ph { display: inline-block; }
+  .legend { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 16px; }
+  .item { display: grid; grid-template-columns: 18px 1fr; gap: 14px; align-items: start; }
+  .item strong { font-size: 1.05rem; }
+  .item p { margin: 2px 0 0; color: var(--wl-text-muted); text-wrap: pretty; }
+  .sw { width: 18px; height: 18px; border-radius: 6px; margin-top: 4px; box-shadow: 0 0 0 1px var(--wl-border); }
+  .night .sw { background: #0E1630; }
+  .beat .sw { background: #FFF8F1; box-shadow: 0 0 0 3px #0E1630; }
+  .sun .sw { background: linear-gradient(#FFD66E, #F59E2A); border-radius: 999px; }
+  .close { margin-top: 24px; font-family: var(--wl-font-display); font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--wl-text); }
+  .replay { position: absolute; right: 6px; bottom: 6px; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--wl-border); background: var(--wl-bg-elevated); color: var(--wl-text); cursor: pointer; font-size: 1.1rem; opacity: .75; }
+  .replay:hover { opacity: 1; border-color: var(--wl-sunrise); }
+
+  /* 動畫：夜（星星）→ 心跳畫出 → 太陽升起、光暈亮起 */
+  .stars { opacity: .9; }
+  .beat { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .halo { stroke-dasharray: 1; }
+  .play .stars { animation: twinkle 1.6s ease-out both; }
+  .play .beat { stroke-dashoffset: 1; animation: draw 1.5s var(--wl-ease) .5s forwards; }
+  .play .halo { stroke-dashoffset: 1; animation: draw 1.5s var(--wl-ease) .5s forwards; }
+  .play .sun { transform-box: fill-box; transform-origin: center; transform: translateY(80%); animation: rise 1.6s var(--wl-ease) 1.9s forwards; }
+  .play .glow { opacity: 0; animation: glow 1.8s ease-out 2.2s forwards; }
+  .halo { stroke-dashoffset: 0; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes rise { to { transform: none; } }
+  @keyframes glow { to { opacity: 1; } }
+  @keyframes twinkle { from { opacity: 0; } to { opacity: .9; } }
+  @media (prefers-reduced-motion: reduce) {
+    .play .stars, .play .beat, .play .halo, .play .sun, .play .glow { animation: none; stroke-dashoffset: 0; transform: none; opacity: 1; }
+    .replay { display: none; }
+  }
+</style>

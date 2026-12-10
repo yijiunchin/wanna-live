@@ -238,3 +238,6 @@ html, body { overflow-x: clip; }
   header .right-group .wl-home span { display: none; }
   header .right-group .wl-home { padding: 0.45rem; }
 }
+
+/* 中文標題與首頁標語只在標點或預留斷點換行，避免斷在詞中間 */
+:lang(zh-TW) :is(h1, h2, h3, .hero .tagline) { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }

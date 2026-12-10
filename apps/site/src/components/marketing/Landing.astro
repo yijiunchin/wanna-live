@@ -8,6 +8,7 @@ import Problem from './Problem.astro';
 import Features from './Features.astro';
 import Roles from './Roles.astro';
 import Human from './Human.astro';
+import Mark from './Mark.astro';
 import Trust from './Trust.astro';
 import Footer from './Footer.astro';
 import { t, type Lang } from './i18n';
@@ -28,6 +29,7 @@ const alternatePath = lang === 'en' ? '/' : '/en/';
       <Features lang={lang} />
       <Roles lang={lang} />
       <Human lang={lang} />
+      <Mark lang={lang} />
       <Trust lang={lang} />
     </main>
     <Footer lang={lang} />

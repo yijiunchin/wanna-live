@@ -32,7 +32,14 @@ const d = all.footer;
       <a href={GITHUB_URL} rel="noopener">{d.links.github}</a>
       <a href={lang === 'en' ? '/' : '/en/'} lang={lang === 'en' ? 'zh-TW' : 'en'}>{lang === 'en' ? '中文' : 'English'}</a>
     </nav>
-    <p class="disc">{d.disclaimer}</p>
+    <aside class="disc" aria-label={lang === 'en' ? 'Medical notice' : '醫療提醒'}>
+      <p class="care-lead">{d.care.lead}</p>
+      <p class="care-normal">{d.care.normal}</p>
+      <div class="urgent">
+        <span class="urgent-label">{d.care.urgent}</span>
+        <ul>{d.care.signs.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    </aside>
     <p class="fine bottom">© 2026 WannaLive · {d.license}</p>
   </div>
 </footer>
@@ -49,6 +56,12 @@ const d = all.footer;
   .links { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
   .links a { color: var(--wl-text); text-decoration: none; font-weight: 600; }
   .links a:hover { color: var(--wl-sunrise-strong); }
-  .disc { margin: 0; padding: 16px 18px; border-radius: var(--wl-radius); background: var(--wl-surface); color: var(--wl-text-muted); font-size: 0.88rem; border-left: 3px solid var(--wl-alert); }
+  .disc { margin: 8px 0 0; padding-top: 22px; border-top: 1px dashed var(--wl-border); display: grid; gap: 6px; color: var(--wl-text-muted); font-size: 0.9rem; }
+  .disc p { margin: 0; text-wrap: pretty; }
+  .care-lead { color: var(--wl-text); }
+  .urgent { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 6px; }
+  .urgent-label { font-weight: 600; color: var(--wl-text); }
+  .urgent ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .urgent li { padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; color: var(--wl-alert); background: color-mix(in srgb, var(--wl-alert) 10%, transparent); }
   .bottom { margin: 0; }
 </style>

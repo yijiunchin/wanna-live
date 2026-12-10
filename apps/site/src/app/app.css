@@ -416,3 +416,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .wl-switch::after { content: ''; position: absolute; inset: -0.45rem -0.2rem; }
 .wl-tag button::after { content: ''; position: absolute; inset: -0.7rem; }
 .wl-link { min-height: 2.75rem; }
+
+/* 中文標題只在標點或預留斷點換行 */
+:lang(zh-TW) :is(h1, h2, h3) { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
