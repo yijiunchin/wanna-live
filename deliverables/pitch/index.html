@@ -540,7 +540,7 @@ body:hover .deck-controls { opacity: 1; }
           <text class="t2" x="20" y="530">BYOK 金鑰只用在當次請求，不寫進資料庫，也不進日誌。</text>
         </svg>
         <div class="stack">
-          <span><b>TypeScript</b> monorepo</span><span><b>packages/care</b> 照護領域與種子</span><span><b>packages/finance</b> 費用模型</span><span><b>GitHub Actions</b> CI/CD</span><span><b>AI-DLC</b> 開發紀錄 aidlc/</span>
+          <span><b>TypeScript</b> monorepo</span><span><b>packages/care</b> 照護領域與種子</span><span><b>packages/finance</b> 費用模型</span><span><b>GitHub Actions</b> CI/CD</span><span><b>Conventional Commits</b> 並行分支開發</span>
         </div>
       </div>
     </div>
@@ -555,7 +555,7 @@ body:hover .deck-controls { opacity: 1; }
     <p class="subtitle en reveal d1">Evidence you can rerun, not just a demo that looks right.</p>
     <div class="s6-grid">
       <div class="ev reveal d2"><span class="big num">{{TESTS}}</span><h3>個自動化測試通過<span class="en">automated tests passing</span></h3><p>{{TESTS_DETAIL}}。每個 PR 都要通過 CI 的 typecheck、test、build 才能合併。</p></div>
-      <div class="ev leaf reveal d3"><span class="big zh">對帳</span><h3>費用模型交叉驗證<span class="en">Cross-checked against R</span></h3><p>TypeScript 版費用估算與先前的 R、JS 模型用同一組輸入比對：{{CROSSCHECK}}</p></div>
+      <div class="ev leaf reveal d3"><span class="big zh">對帳</span><h3>費用模型交叉驗證<span class="en">Cross-checked against R</span></h3><p>{{CROSSCHECK}}</p></div>
       <div class="ev reveal d4"><span class="big zh">小盧</span><h3>去識別化真實病程<span class="en">De-identified, with consent</span></h3><p>示範只用化名小盧。姓名、病歷號、生日、醫師姓名、電話、QR code 全部移除，原件不進 repo。</p></div>
       <div class="ev alertc reveal d5"><span class="big zh">紅旗</span><h3>危險症狀優先<span class="en">Red flags come first</span></h3><p>發燒、呼吸急促、癲癇、出血不止等症狀寫成固定清單。只要對到，回覆第一句就是請使用者就醫或聯絡病房。</p></div>
       <div class="ta reveal d6">
@@ -613,7 +613,7 @@ body:hover .deck-controls { opacity: 1; }
     <div class="s8-grid">
       <div>
         <div class="team-grid reveal d2">{{TEAM}}</div>
-        <p class="aidlc reveal d4">開發流程採 <b>AI-DLC</b>：每個階段的需求、設計與決策都留在 <b>aidlc/</b>，每一步都經過組員核可。</p>
+        <p class="aidlc reveal d4">需求訪談、跨模組契約 <b>CONTRACT.md</b> 與每一次提交都留在 repo，可以逐條追溯。</p>
       </div>
       <div class="qr-card reveal d3">
         <img src="qr-wannalive.png" alt="https://wannalive.yijiun.com 的 QR code">

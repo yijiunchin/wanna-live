@@ -1,0 +1,10 @@
+{
+  "TESTS": "75",
+  "TESTS_DETAIL": "費用模型 33、後端 API 27、文件名詞提示 13、前端 2，全部通過；push 到 main 後由 GitHub Actions 自動檢查並部署",
+  "CROSSCHECK": "TypeScript 費用模型逐項對照舊版 R 模型輸出與手算案例：12 個情境的期初需備金額、P90／P95／ES95 準備金全部相符",
+  "FEEDBACK": "",
+  "TEAM": [
+    { "name": "盧立辰（北大）", "role": "病友經驗與精算模型", "work": "提供病友經驗與去識別化病歷資料、建立原版 R／Excel 精算模型、驗證需求與照護流程" },
+    { "name": "秦翊竣 yijiun（臺科）", "role": "產品、設計與技術", "work": "產品定位與品牌設計、系統架構與 Cloudflare 部署、AI 協作開發與整合" }
+  ]
+}
