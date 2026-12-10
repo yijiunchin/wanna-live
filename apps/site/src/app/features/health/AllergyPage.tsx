@@ -116,6 +116,8 @@ function normalizeEntries(json: unknown): Entry[] | null {
         loggedAt: String(r.loggedAt ?? r.logged_at ?? new Date().toISOString()),
       };
     })
+    // 交接日誌（handoff-*）也存在症狀紀錄裡，但不屬於過敏與症狀，不列在這頁。
+    .filter((e) => !e.kind.startsWith('handoff-'))
     .sort((a, b) => b.loggedAt.localeCompare(a.loggedAt));
 }
 

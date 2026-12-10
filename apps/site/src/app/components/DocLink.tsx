@@ -8,7 +8,7 @@ const DOC: Record<string, string> = {
   journey: 'labs-and-journey', history: 'labs-and-journey', labs: 'labs-and-journey',
   meds: 'medication-reminders', nutrition: 'nutrition-planning', allergy: 'allergy-and-symptoms',
   finance: 'care-cost-estimate', ai: 'ai-case-manager', circle: 'care-circle', invite: 'care-circle', wall: 'care-circle',
-  settings: 'preferences', permissions: 'care-circle', data: 'preferences',
+  settings: 'preferences', permissions: 'care-circle', handoff: 'care-circle', data: 'preferences',
 };
 
 export function docHref(slug: string, lang: string) {

@@ -526,3 +526,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .wl-hero .wl-skel-line { width: 70%; height: 14px; margin-top: 10px; }
 @keyframes wl-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 @media (prefers-reduced-motion: reduce) { .wl-skel { animation: none; } }
+
+.wl-handoff-list { list-style: none; margin: 6px 0 10px; padding: 0; display: grid; gap: 6px; }
+.wl-handoff-list li { display: flex; gap: 10px; align-items: baseline; font-size: 0.95rem; }
+.wl-handoff-list li > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.wl-handoff-time { font-variant-numeric: tabular-nums; color: var(--wl-muted, #777); font-size: 0.85rem; flex: none; }
+.wl-handoff-ok { color: var(--wl-leaf-strong, #2f7d4f); display: inline-flex; gap: 3px; align-items: center; flex: none; }
+.wl-handoff-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.wl-handoff-form { display: flex; gap: 8px; }
+.wl-handoff-form input { flex: 1; min-width: 0; }

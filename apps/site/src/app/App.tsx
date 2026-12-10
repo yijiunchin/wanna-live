@@ -18,6 +18,7 @@ import HeaderControls from './components/HeaderControls';
 import Welcome from './screens/Welcome';
 import Today from './screens/Today';
 import DataTransfer from './screens/DataTransfer';
+import Handoff from './screens/Handoff';
 import Permissions from './screens/Permissions';
 import History from './screens/History';
 import Journey from './screens/Journey';
@@ -122,7 +123,7 @@ const NAV: NavItem[] = [
   { path: '/circle', key: 'nav_circle', icon: Users },
   { path: '/more', key: 'nav_more', icon: Grid2x2 },
 ];
-const MORE_PATHS = ['/more', '/data', '/permissions', '/history', '/labs', '/allergy', '/finance', '/wall'];
+const MORE_PATHS = ['/more', '/handoff', '/data', '/permissions', '/history', '/labs', '/allergy', '/finance', '/wall'];
 
 function Shell() {
   const { t } = useI18n();
@@ -225,6 +226,7 @@ function Route({ path }: { path: string }) {
     case 'nutrition': return <Guard scope="nutrition">{feature(<NutritionPage circleId={circleId} lang={lang} />)}</Guard>;
     case 'permissions': return <Permissions />;
     case 'data': return <DataTransfer />;
+    case 'handoff': return <Handoff />;
     case 'history': return <Guard scope="timeline"><History /></Guard>;
     case 'labs': return <Guard scope="labs">{feature(<LabsPage circleId={circleId} lang={lang} />)}</Guard>;
     case 'allergy': return <Guard scope="allergy">{feature(<AllergyPage circleId={circleId} lang={lang} />)}</Guard>;

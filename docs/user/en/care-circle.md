@@ -42,6 +42,18 @@ Open "Data access" under "More" to see, in one table, what each person in the ca
 - "Apply role defaults" resets everyone of one role at once; for example, doctors see the journey, medicines, labs and allergies by default.
 - Only the patient can change these settings; other members see them read-only.
 
+## Care handoff log
+
+When you take over a shift, open More → Care handoff log. It puts today's details in one place so the next person doesn't have to ask around:
+
+- **Medicines today**: when each medicine is due and whether it was taken.
+- **Mood**: moods logged today.
+- **Bowel movements**: tap Normal, Soft, Diarrhoea, Constipated or None yet today.
+- **Food requests**: for example a lunch box or snack the patient would like.
+- **Care team instructions**: what the doctor or nurse asked you to watch for.
+
+Each entry shows the time and who wrote it. Whether you can add entries depends on the Allergies permission the patient gives you under Data access; people without the Medicines or Mood permission don't see those sections.
+
 ## Next steps
 
 - [Medicine reminders and missed doses](/docs/en/user/medication-reminders/)

@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react';
-import { BookOpen, CalendarSearch, ChevronRight, ExternalLink, FileJson, KeyRound, FlaskConical, Lock, MessageCircleHeart, ShieldAlert, Wallet, type LucideIcon } from 'lucide-react';
+import { BookOpen, CalendarSearch, ClipboardList, ChevronRight, ExternalLink, FileJson, KeyRound, FlaskConical, Lock, MessageCircleHeart, ShieldAlert, Wallet, type LucideIcon } from 'lucide-react';
 import type { Scope } from '@wannalive/care';
 import { useI18n, type DictKey } from '../i18n';
 import { href } from '../lib/router';
@@ -9,6 +9,7 @@ import { Page, PageHeader, rise, stagger } from '../components/ui';
 const ITEMS: { path: string; key: DictKey; desc: DictKey; icon: LucideIcon; tone: string; scope?: Scope }[] = [
   { path: '/data', key: 'nav_data', desc: 'more_data', icon: FileJson, tone: 'var(--wl-sky)' },
   { path: '/permissions', key: 'nav_permissions', desc: 'more_permissions', icon: KeyRound, tone: 'var(--wl-sunrise)' },
+  { path: '/handoff', key: 'nav_handoff', desc: 'more_handoff', icon: ClipboardList, tone: 'var(--wl-rose)' },
   { path: '/history', key: 'nav_history', desc: 'more_history', icon: CalendarSearch, tone: 'var(--wl-leaf)', scope: 'timeline' },
   { path: '/labs', key: 'nav_labs', desc: 'more_labs', icon: FlaskConical, tone: 'var(--wl-sky)', scope: 'labs' },
   { path: '/allergy', key: 'nav_allergy', desc: 'more_allergy', icon: ShieldAlert, tone: 'var(--wl-alert)', scope: 'allergy' },
