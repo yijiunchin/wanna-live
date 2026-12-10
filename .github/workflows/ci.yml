@@ -28,6 +28,10 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+      - name: App tests also pass far from UTC (UTC+14)
+        run: pnpm --filter @wannalive/site test
+        env:
+          TZ: Pacific/Kiritimati
       - name: Coverage stays at 85% or above
         run: pnpm coverage --min 85
       - run: pnpm build

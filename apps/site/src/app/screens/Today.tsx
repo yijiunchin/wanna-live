@@ -25,7 +25,13 @@ export const todayISO = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 const nowHHMM = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
-export const daysSince = (iso: string) => Math.max(1, Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000) + 1);
+/** 從某一天（含當天）到今天是第幾天。用本地日曆日相減，不受時區與日光節約時間影響。 */
+export const daysSince = (iso: string) => {
+  const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
+  const now = new Date();
+  const diff = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(y, m - 1, d)) / 86_400_000);
+  return Math.max(1, diff + 1);
+};
 
 const KIND_ICON = { med: Pill, meal: Utensils, appointment: CalendarClock } as const;
 const KIND_TONE = { med: 'var(--wl-sunrise)', meal: 'var(--wl-leaf)', appointment: 'var(--wl-sky)' } as const;

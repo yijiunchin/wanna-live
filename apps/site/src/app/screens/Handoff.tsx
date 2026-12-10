@@ -42,7 +42,8 @@ const T = {
 } as const;
 
 const hhmm = (iso: string) => new Date(iso).toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Taipei' });
-const isToday = (iso: string, date: string) => new Date(iso).toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' }) === date;
+// 和 todayISO 一樣用裝置的本地日期，兩邊的「今天」才會一致
+const isToday = (iso: string, date: string) => new Date(iso).toLocaleDateString('sv-SE') === date;
 
 export default function Handoff() {
   const { lang, t: tr } = useI18n();

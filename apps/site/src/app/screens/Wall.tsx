@@ -13,6 +13,8 @@ const KIND_TONE = { cheer: 'var(--wl-rose)', diary: 'var(--wl-sky)', milestone: 
 
 /** deliverOn：YYYY-MM-DD 或 event:chemo-day:3／event:discharge／event:transplant-day:7 */
 export function describeDelivery(d: string, t: ReturnType<typeof useI18n>['t'], lang: string): string {
+  // 只有日期的字串要當本地日期解析；直接 new Date('2026-05-01') 會被當成 UTC 午夜，台灣以西的時區會差一天
+  if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return new Date(`${d}T00:00:00`).toLocaleDateString(lang, { month: 'long', day: 'numeric' });
   if (/^\d{4}-\d{2}-\d{2}/.test(d)) return new Date(d).toLocaleDateString(lang, { month: 'long', day: 'numeric' });
   const [, ev, n] = d.split(':');
   if (ev === 'chemo-day') return t('deliverEventChemo', { n: n ?? 1 });
