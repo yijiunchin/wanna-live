@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { KeyRound, RefreshCw } from 'lucide-react';
+import { BookOpen, ExternalLink, KeyRound, RefreshCw } from 'lucide-react';
 import { useI18n } from '../i18n';
 import { aiModelFor, aiSettings, ApiError, fetchAiModels, PROVIDERS, saveAiSettings, SUGGESTED_MODELS, type ModelInfo, type Provider } from '../lib/api';
 
@@ -8,7 +8,7 @@ const NAMES: Record<Provider, string> = {
 };
 
 export default function AiProviderSettings({ onSaved }: { onSaved?: () => void }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const listId = useId();
   const init = aiSettings();
   const [provider, setProvider] = useState<Provider>(init.provider);
@@ -40,6 +40,11 @@ export default function AiProviderSettings({ onSaved }: { onSaved?: () => void }
 
   return (
     <div className="wl-ai-provider">
+      <a className="wl-ai-help" href={lang === 'en' ? '/docs/en/user/ai-api-key/' : '/docs/user/ai-api-key/'} target="_blank" rel="noopener">
+        <BookOpen size={18} aria-hidden="true" />
+        <span><strong>{t('aiHelpTitle')}</strong><small>{t('aiHelpSub')}</small></span>
+        <ExternalLink size={14} aria-hidden="true" />
+      </a>
       <label className="wl-field"><span>{t('aiProvider')}</span>
         <select value={provider} onChange={(e) => pickProvider(e.target.value as Provider)}>
           {PROVIDERS.map((p) => <option key={p} value={p}>{p === 'workers-ai' ? t('aiProviderDefault') : NAMES[p]}</option>)}

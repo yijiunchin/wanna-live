@@ -30,7 +30,7 @@ If you're a hospital case manager, you can switch to assist mode. The AI summari
 
 ## Free by default, or bring your own key
 
-By default WannaLive uses Cloudflare's Workers AI at no cost. If you'd rather use another model, you can bring your own key (BYOK). OpenRouter, Anthropic, OpenAI and Gemini are planned.
+By default WannaLive uses Cloudflare's Workers AI at no cost. If you'd rather use another model, you can bring your own key (BYOK). OpenRouter, Anthropic, OpenAI and Gemini are supported. If you have never done this before, see [How to get an AI key](/docs/en/user/ai-api-key/).
 
 Your key is used only for that one request. It isn't written to the database or to any log.
 

@@ -198,6 +198,20 @@ h1#_top {
   transition-delay: 0s;
   pointer-events: auto;
 }
+/* 提示框要壓在後面的標題、提示框（aside）、表格之上：
+   展開中的名詞與它的每一層祖先都拉到較高的疊層，避免被後面有定位的元素蓋住。 */
+.wl-term:is(:hover, :focus, :focus-within) {
+  z-index: 1000;
+}
+.wl-term__tip {
+  z-index: 1000;
+}
+:where(main, .main-pane):has(.wl-term:is(:hover, :focus, :focus-within)),
+.sl-markdown-content :has(> .wl-term:is(:hover, :focus, :focus-within)),
+.sl-markdown-content :has(.wl-term:is(:hover, :focus, :focus-within)) {
+  position: relative;
+  z-index: 1000;
+}
 .wl-term.wl-term--dismissed .wl-term__tip {
   display: none;
   visibility: hidden;

@@ -30,7 +30,7 @@ WannaLive 仍在開發中，本頁依介面契約（`CONTRACT.md`）說明，實
 
 ## 免費使用，或自備金鑰
 
-WannaLive 預設使用 Cloudflare 的 Workers AI，不用付費。如果你想改用其他模型，可以自備金鑰（BYOK），目前規劃支援 OpenRouter、Anthropic、OpenAI 和 Gemini。
+WannaLive 預設使用 Cloudflare 的 Workers AI，不用付費。如果你想改用其他模型，可以自備金鑰（BYOK），支援 OpenRouter、Anthropic、OpenAI 和 Gemini。不知道怎麼申請，請看[怎麼取得 AI 金鑰](/docs/user/ai-api-key/)。
 
 你的金鑰只在當次對話請求中使用，不會寫進資料庫，也不會記錄在日誌裡。
 
