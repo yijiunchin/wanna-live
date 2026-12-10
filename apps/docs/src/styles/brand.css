@@ -222,3 +222,16 @@ h1#_top {
 }
 /* 首頁光暈不撐開水平捲動 */
 html, body { overflow-x: clip; }
+
+/* GitHub 圖示保留官方黑白配色，不套用品牌色 */
+.social-icons a[href*="github.com"] { color: #181717; opacity: 1; }
+:root[data-theme="dark"] .social-icons a[href*="github.com"] { color: #ffffff; }
+.social-icons a[href*="github.com"]:hover { color: #181717; opacity: 0.75; }
+:root[data-theme="dark"] .social-icons a[href*="github.com"]:hover { color: #ffffff; }
+
+/* 手機版也在頁首顯示主題按鈕（Starlight 預設在 50rem 以下隱藏整個右側群組） */
+@media (max-width: 49.99rem) {
+  header .right-group { display: flex !important; }
+  header .right-group .social-icons,
+  header .right-group starlight-lang-select { display: none !important; }
+}

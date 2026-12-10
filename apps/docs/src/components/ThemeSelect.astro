@@ -1,0 +1,57 @@
+---
+// 取代 Starlight 的主題下拉選單：和產品首頁一樣，按一下就在「跟隨系統 → 淺色 → 深色」之間切換。
+const en = Astro.url.pathname.startsWith('/docs/en');
+const l = en
+  ? { label: 'Theme', system: 'System', light: 'Light', dark: 'Dark' }
+  : { label: '主題', system: '跟隨系統', light: '淺色', dark: '深色' };
+---
+<button class="wl-theme" type="button" data-wl-theme
+  data-l-label={l.label} data-l-system={l.system} data-l-light={l.light} data-l-dark={l.dark}
+  aria-label={`${l.label}: ${l.system}`} title={`${l.label}: ${l.system}`}>
+  <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" /></svg>
+  <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+  <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 1 0 16Z" class="fill" /></svg>
+</button>
+
+<script>
+  const ST = 'starlight-theme';
+  const WL = 'wl-theme';
+  const order = ['system', 'light', 'dark'] as const;
+  type Mode = (typeof order)[number];
+  const mq = window.matchMedia('(prefers-color-scheme: light)');
+  const read = (): Mode => {
+    try { const v = localStorage.getItem(ST) || localStorage.getItem(WL); return v === 'light' || v === 'dark' ? v : 'system'; } catch { return 'system'; }
+  };
+  const apply = (m: Mode) => {
+    const resolved = m === 'system' ? (mq.matches ? 'light' : 'dark') : m;
+    document.documentElement.dataset.theme = resolved;
+    try {
+      if (m === 'system') { localStorage.setItem(ST, ''); localStorage.removeItem(WL); }
+      else { localStorage.setItem(ST, m); localStorage.setItem(WL, m); }
+    } catch {}
+    document.querySelectorAll<HTMLButtonElement>('[data-wl-theme]').forEach((btn) => {
+      btn.dataset.mode = m;
+      const name = m === 'light' ? btn.dataset.lLight : m === 'dark' ? btn.dataset.lDark : btn.dataset.lSystem;
+      const label = `${btn.dataset.lLabel}: ${name}`;
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    });
+  };
+  apply(read());
+  document.querySelectorAll<HTMLButtonElement>('[data-wl-theme]').forEach((btn) =>
+    btn.addEventListener('click', () => apply(order[(order.indexOf(read()) + 1) % order.length]!)),
+  );
+  mq.addEventListener('change', () => { if (read() === 'system') apply('system'); });
+</script>
+
+<style>
+  .wl-theme { width: 2.4rem; height: 2.4rem; flex: none; border-radius: 999px; border: 1px solid var(--wl-border); background: var(--wl-bg-elevated); color: var(--wl-text); display: grid; place-items: center; cursor: pointer; transition: transform 300ms var(--wl-ease), border-color 200ms; }
+  .wl-theme:hover { border-color: var(--wl-sunrise); transform: rotate(-20deg); }
+  .wl-theme:focus-visible { outline: 3px solid var(--wl-gold); outline-offset: 2px; }
+  .wl-theme svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; grid-area: 1 / 1; opacity: 0; transform: scale(.6) rotate(-40deg); transition: opacity 300ms, transform 400ms var(--wl-ease); }
+  .wl-theme .fill { fill: currentColor; stroke: none; }
+  .wl-theme[data-mode="light"] .i-sun, .wl-theme[data-mode="dark"] .i-moon, .wl-theme[data-mode="system"] .i-auto, .wl-theme:not([data-mode]) .i-auto { opacity: 1; transform: none; }
+  .wl-theme .i-sun { color: var(--wl-sunrise); }
+  .wl-theme .i-moon { color: var(--wl-gold); }
+  @media (prefers-reduced-motion: reduce) { .wl-theme, .wl-theme svg { transition: none; } }
+</style>

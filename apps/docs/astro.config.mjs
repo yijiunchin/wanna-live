@@ -30,7 +30,7 @@ export default defineConfig({
       },
       social: { github: 'https://github.com/yijiunchin/wanna-live' },
       customCss: ['@wannalive/brand/tokens.css', './src/styles/brand.css'],
-      components: { Head: './src/components/Head.astro' },
+      components: { Head: './src/components/Head.astro', ThemeSelect: './src/components/ThemeSelect.astro' },
       sidebar: [
         {
           label: '使用者指南',
