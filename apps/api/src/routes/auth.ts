@@ -50,7 +50,7 @@ auth.post('/register', async (c) => {
   if (role === 'patient') {
     const circleId = newId();
     await d.batch([
-      d.insert(s.circles).values({ id: circleId, patientUserId: user.id, name: `${displayName} 的照護圈`, createdAt: now }),
+      d.insert(s.circles).values({ id: circleId, patientUserId: user.id, name: `${displayName}的照護圈`, createdAt: now }),
       d.insert(s.circleMembers).values({ circleId, userId: user.id, role, scopes: JSON.stringify(defaultScopes('patient')), relation: '本人', invitedAt: now }),
     ]);
   }

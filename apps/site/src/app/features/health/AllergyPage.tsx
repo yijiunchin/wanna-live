@@ -159,10 +159,13 @@ export default function AllergyPage({ circleId, lang }: { circleId: string; lang
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const entry: Entry = { id: `local-${Date.now()}`, kind, severity: sev, note: note.trim(), loggedAt: new Date().toISOString() };
-    const next = [entry, ...entries];
-    setEntries(next);
-    saveLocal(localKey, [entry, ...loadLocal<Entry[]>(localKey, [])].slice(0, 100));
-    void apiPost(`/circles/${encodeURIComponent(circleId)}/symptoms`, { kind: entry.kind, severity: entry.severity, note: entry.note, loggedAt: entry.loggedAt });
+    setEntries((prev) => [entry, ...prev]);
+    // 後端存成功就換成後端的 id；只有失敗（離線）才留在本機，避免重新整理後出現重複紀錄。
+    void apiPost<{ symptom?: { id?: string } }>(`/circles/${encodeURIComponent(circleId)}/symptoms`, { kind: entry.kind, severity: entry.severity, note: entry.note, loggedAt: entry.loggedAt }).then((res) => {
+      const sid = res?.symptom?.id;
+      if (sid) setEntries((prev) => prev.map((x) => (x.id === entry.id ? { ...x, id: sid } : x)));
+      else saveLocal(localKey, [entry, ...loadLocal<Entry[]>(localKey, [])].slice(0, 100));
+    });
     setNote('');
     setJustSaved(true);
     window.setTimeout(() => setJustSaved(false), 1800);
@@ -282,7 +285,7 @@ export default function AllergyPage({ circleId, lang }: { circleId: string; lang
                 >
                   <span className={s.entrySev}>{en.severity}</span>
                   <div>
-                    <strong>{t.kinds[en.kind] ?? en.kind}</strong> <span className={s.muted}>{fmtTime(en.loggedAt, lang)}</span>
+                    <strong>{t.kinds[en.kind] ?? (en.kind === 'trigger' ? (lang === 'zh-TW' ? '可疑觸發' : 'Suspected trigger') : en.kind)}</strong> <span className={s.muted}>{fmtTime(en.loggedAt, lang)}</span>
                     {en.note && <p className={s.entryNote}>{en.note}</p>}
                   </div>
                 </motion.li>
@@ -382,7 +385,7 @@ function Summary({ lang, entries, serverText, onClose }: { lang: Lang; entries: 
           <ul>
             {allergyEntries.map((e) => (
               <li key={e.id}>
-                {fmtTime(e.loggedAt, lang)} · {t.kinds[e.kind] ?? e.kind} · {e.severity}/5{e.note ? ` · ${e.note}` : ''}
+                {fmtTime(e.loggedAt, lang)} · {t.kinds[e.kind] ?? (e.kind === 'trigger' ? (lang === 'zh-TW' ? '可疑觸發' : 'Suspected trigger') : e.kind)} · {e.severity}/5{e.note ? ` · ${e.note}` : ''}
               </li>
             ))}
           </ul>

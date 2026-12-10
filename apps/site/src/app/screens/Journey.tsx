@@ -83,14 +83,14 @@ export default function Journey() {
     <Page className="wl-journey">
       <PageHeader title={t('journeyTitle')} lead={t('journeyLead')} />
 
-      <motion.section className="wl-journey-hero" variants={rise} aria-label={t('journeySince')}>
+      {events.length > 0 && <motion.section className="wl-journey-hero" variants={rise} aria-label={t('journeySince')}>
         <div className="wl-journey-sun" aria-hidden="true" />
         <p className="wl-journey-count"><span className="wl-journey-num"><CountUp to={daysSince(start)} /></span><span>{lang === 'en' ? ' days' : ' 天'}</span></p>
         <p className="wl-muted">{t('journeySince')} · {fmtDate(start)}</p>
         <ul className="wl-phase-legend">
           {phases.map((p) => <li key={p} style={{ ['--tone' as string]: PHASE_TONE[p] ?? 'var(--wl-sunrise)' }}>{phaseLabel(p, t)}</li>)}
         </ul>
-      </motion.section>
+      </motion.section>}
 
       <div className="wl-tl-wrap">
         <div className="wl-tl-rail" aria-hidden="true">

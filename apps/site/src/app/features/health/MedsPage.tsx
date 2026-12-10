@@ -22,7 +22,7 @@ const T = {
     noon: '中午',
     evening: '晚上',
     tapTaken: '點一下標記已吃',
-    taken: (at: string) => `${at} 吃了`,
+    taken: (at: string) => (at ? `${at} 吃了` : '已吃'),
     missed: '這次沒吃',
     undo: '取消',
     forgot: '我忘了吃',
@@ -46,7 +46,7 @@ const T = {
     noon: 'Midday',
     evening: 'Evening',
     tapTaken: 'Tap to mark as taken',
-    taken: (at: string) => `Taken at ${at}`,
+    taken: (at: string) => (at ? `Taken at ${at}` : 'Taken'),
     missed: 'Missed this time',
     undo: 'Undo',
     forgot: 'I forgot a dose',
@@ -152,16 +152,35 @@ export default function MedsPage({ circleId, lang }: { circleId: string; lang: '
     setPrnLog(loadLocal<Record<string, string[]>>(prnKey, {}));
     setDoneDays(loadLocal<string[]>(streakKey, []));
     let alive = true;
-    apiGet(`/circles/${encodeURIComponent(circleId)}/medications`).then((json) => {
+    Promise.all([
+      apiGet(`/circles/${encodeURIComponent(circleId)}/medications`),
+      apiGet<{ items?: { kind: string; medicationId?: string; time: string; status?: Status | null }[] }>(
+        `/circles/${encodeURIComponent(circleId)}/schedule?date=${date}`,
+      ),
+    ]).then(([json, sched]) => {
       if (!alive) return;
-      const list = normalizeMeds(json);
-      if (list) setMeds(list);
-      else setOffline(true);
+      if (json === null) {
+        setOffline(true);
+        return;
+      }
+      // 後端在線：以後端為準（即使是空清單），服藥時間與打勾狀態也取自後端 schedule。
+      const list = normalizeMeds(json) ?? [];
+      const medItems = (sched?.items ?? []).filter((i) => i.kind === 'med' && i.medicationId);
+      const timesOf = new Map<string, string[]>();
+      for (const it of medItems) timesOf.set(it.medicationId!, [...(timesOf.get(it.medicationId!) ?? []), it.time]);
+      setMeds(list.map((m) => (!m.prn && timesOf.has(m.id) ? { ...m, times: [...new Set(timesOf.get(m.id))].sort() } : m)));
+      const server: DoseState = {};
+      for (const it of medItems) if (it.status) server[`${it.medicationId}@${it.time}`] = { status: it.status, at: '' };
+      setDoses((prev) => {
+        const next = { ...server };
+        for (const [k, v] of Object.entries(prev)) if (next[k]) next[k] = { ...next[k]!, at: v.at };
+        return next;
+      });
     });
     return () => {
       alive = false;
     };
-  }, [circleId, storeKey, prnKey, streakKey]);
+  }, [circleId, date, storeKey, prnKey, streakKey]);
 
   const slots = useMemo(() => buildSlots(meds), [meds]);
   const prnMeds = meds.filter((m) => m.prn);
@@ -268,11 +287,16 @@ export default function MedsPage({ circleId, lang }: { circleId: string; lang: '
         </Card>
       ))}
 
-      <div className={s.forgotBar}>
+      {meds.length === 0 && (
+        <Card>
+          <p className={ui.hint}>{lang === 'zh-TW' ? '照護圈裡還沒有用藥。請醫療團隊或家人把出院藥單加進來後，這裡就會出現每天的服藥時間。' : 'No medicines in this circle yet. Once the care team or family adds the discharge list, daily doses show up here.'}</p>
+        </Card>
+      )}
+      {meds.length > 0 && <div className={s.forgotBar}>
         <button className={ui.btnSoft} onClick={() => (helper === false ? openHelper(null) : setHelper(false))} aria-expanded={helper !== false}>
           <AlarmClockOff size={18} aria-hidden /> {t.forgot}
         </button>
-      </div>
+      </div>}
 
       <AnimatePresence>
         {helper !== false && (

@@ -392,3 +392,27 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* 尚未加入照護圈的步驟說明 */
+.wl-steps { margin: 0.5rem 0 0.75rem; padding-left: 1.25rem; display: grid; gap: 0.5rem; line-height: 1.6; }
+
+/* ---- 響應式與觸控修正（整合 QA） ---- */
+/* 格線子項預設 min-width:auto，長 Email 等不可斷字內容會把整頁撐寬；改成可縮。 */
+.wl-page { grid-template-columns: minmax(0, 1fr); }
+.wl-page > *, .wl-grid > * { min-width: 0; }
+.wl-account p, .wl-code-link, .wl-member-name { overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+  .wl-account { flex-wrap: wrap; }
+}
+/* 點擊區域至少 44px */
+.wl-take { width: 2.75rem; height: 2.75rem; }
+.wl-seg-btn { min-height: 2.75rem; }
+.wl-chip-btn { height: 2.75rem; }
+.wl-icon-btn { width: 2.75rem; height: 2.75rem; flex-shrink: 0; }
+.wl-chip { min-height: 2.75rem; }
+.wl-top-brand, .wl-rail-brand { min-height: 2.75rem; }
+/* 視覺尺寸較小的控制項，以透明延伸區把點擊範圍擴到 44px */
+.wl-switch, .wl-tag button { position: relative; }
+.wl-switch::after { content: ''; position: absolute; inset: -0.45rem -0.2rem; }
+.wl-tag button::after { content: ''; position: absolute; inset: -0.7rem; }
+.wl-link { min-height: 2.75rem; }

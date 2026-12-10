@@ -76,7 +76,7 @@
   appearance: none; border: 0; background: none; font: inherit;
   font-size: 0.8rem; color: var(--wl-text-muted);
   text-decoration: underline; text-underline-offset: 3px;
-  cursor: pointer; padding: 8px 4px; flex: none;
+  cursor: pointer; padding: 8px 4px; flex: none; min-height: 44px;
 }
 
 .forgotBar { display: flex; justify-content: center; }

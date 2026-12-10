@@ -121,6 +121,18 @@ export default function NutritionPage({ circleId, lang }: { circleId: string; la
       if (p) {
         setPlan(p);
         setExtras(planExtras(json));
+        // 後端記錄的進食比例（其他裝置或家人看到的也是這份）覆蓋本機暫存。
+        void apiGet<{ meals?: { slot: string; plan?: string | null; eatenPct?: number | null }[] }>(
+          `/circles/${encodeURIComponent(circleId)}/meals?date=${date}`,
+        ).then((mj) => {
+          if (!alive || !mj?.meals?.length) return;
+          const eaten: Record<string, number> = {};
+          for (const row of [...mj.meals].reverse()) {
+            const m = p.find((x) => x.slot === row.slot && (x.zh === row.plan || x.en === row.plan));
+            if (m && typeof row.eatenPct === 'number') eaten[m.id] = row.eatenPct;
+          }
+          if (Object.keys(eaten).length) setLog((l) => ({ ...l, eaten: { ...l.eaten, ...eaten } }));
+        });
       } else setOffline(true);
     });
     return () => {

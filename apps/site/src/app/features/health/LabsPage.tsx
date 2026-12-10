@@ -128,6 +128,7 @@ export default function LabsPage({ circleId, lang }: { circleId: string; lang: '
   const localKey = `wl-labs-${circleId}`;
   const [series, setSeries] = useState<Point[]>(SEED_SERIES);
   const [offline, setOffline] = useState(false);
+  const [empty, setEmpty] = useState(false);
   const [show, setShow] = useState<Record<Key, boolean>>({ wbc: true, plt: true, hb: false });
   const [play, setPlay] = useState(0);
   const [sel, setSel] = useState(SEED_SERIES.length - 1);
@@ -138,7 +139,9 @@ export default function LabsPage({ circleId, lang }: { circleId: string; lang: '
     apiGet(`/circles/${encodeURIComponent(circleId)}/labs`).then((json) => {
       if (!alive) return;
       const list = normalizeLabs(json);
-      if (!list) setOffline(true);
+      // json 為 null 才是後端連不上；後端在線但還沒有資料時，以示範曲線當範例並明確標示。
+      if (json === null) setOffline(true);
+      else if (!list) setEmpty(true);
       const base = list ?? SEED_SERIES;
       const merged = [...base, ...extra.filter((e) => !base.some((b) => b.day === e.day))].sort((a, b) => a.day - b.day);
       setSeries(merged);
@@ -188,6 +191,11 @@ export default function LabsPage({ circleId, lang }: { circleId: string; lang: '
       </PageHero>
 
       <OfflineNote lang={lang} show={offline} />
+      {empty && (
+        <p className={ui.hint} role="status">
+          {lang === 'zh-TW' ? '照護圈還沒有檢驗紀錄。下面先用小盧的示範曲線說明怎麼看，你可以在下方加入自己的數值。' : 'No lab results in this circle yet. The curve below is Lu’s demo data; add your own values below.'}
+        </p>
+      )}
 
       <Card aria-label={t.chartTitle}>
         <div className={s.chartHead}>

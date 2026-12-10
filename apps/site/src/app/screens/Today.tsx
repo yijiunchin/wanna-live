@@ -42,8 +42,9 @@ export default function Today() {
   const role = s.role;
   const h = new Date().getHours();
   const greet = t(h < 11 ? 'goodMorning' : h < 18 ? 'goodAfternoon' : 'goodEvening');
-  const alias = lang === 'en' ? (ov.patient?.aliasEn ?? 'Lu') : (ov.patient?.alias ?? '小盧');
-  const dayN = daysSince(ov.patient?.diagnosedOn ?? DIAGNOSED_ON);
+  const alias = (lang === 'en' ? ov.patient?.aliasEn : ov.patient?.alias) || (lang === 'en' ? 'Lu' : '小盧');
+  const diagnosedOn = ov.patient?.diagnosedOn ?? (s.circle?.id === DEMO_CIRCLE_ID ? DIAGNOSED_ON : undefined);
+  const dayN = diagnosedOn ? daysSince(diagnosedOn) : null;
   const heroLine: Record<string, string> = {
     patient: t('patientHero'), family: t('familyHero'), friend: t('friendHero'),
     case_manager: t('cmHero'), doctor: t('doctorHero'), caregiver: t('caregiverHero'),
@@ -55,7 +56,7 @@ export default function Today() {
     <Page className="wl-today">
       <motion.section className="wl-hero" variants={rise}>
         <div className="wl-hero-glow" aria-hidden="true" />
-        <p className="wl-eyebrow">{t('dayOfJourney', { n: dayN })}</p>
+        {dayN !== null && <p className="wl-eyebrow">{t('dayOfJourney', { n: dayN })}</p>}
         <h1>{greet}{lang === 'en' ? ', ' : '，'}{s.user.displayName}</h1>
         <p className="wl-hero-line">{heroLine[role]}</p>
         {showRedFlag && (
@@ -226,7 +227,11 @@ function CaseloadCard({ ov, items, alias }: { ov: Overview; items: ScheduleItem[
     <Card className="wl-caseload wl-span2" tone="var(--wl-sky)" aria-labelledby="cl-h">
       <div className="wl-caseload-head">
         <h2 id="cl-h" className="wl-card-title"><ShieldAlert size={18} aria-hidden="true" />{t('cmCaseload')} · {alias}</h2>
-        <span className="wl-pill">{ov.patient?.diagnosis} · {ov.patient?.status}</span>
+        {(ov.patient?.diagnosis || ov.patient?.status) && (
+          <span className="wl-pill">
+            {[ov.patient?.diagnosis, ov.patient?.status ? t(`phase_${ov.patient.status}` as DictKey) : null].filter(Boolean).join(' · ')}
+          </span>
+        )}
       </div>
       <dl className="wl-stats">
         <div><dt>{t('cmMeds')}</dt><dd>{taken}/{meds.length}</dd></div>

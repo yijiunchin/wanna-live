@@ -10,7 +10,13 @@ export interface Preferences {
   hydrationTargetMl?: number;
   /** 住院中：改用住院餐時間並加上住院營養提醒。 */
   inpatient?: boolean;
-  tone?: 'gentle' | 'direct' | 'cheerful';
+  tone?: 'gentle' | 'direct' | 'cheerful' | 'concise';
+  /** App 顯示偏好（跨裝置同步）。 */
+  theme?: 'light' | 'dark' | 'system';
+  fontSize?: 'sm' | 'md' | 'lg' | 'xl';
+  /** 睡覺時間：提醒避開這段。 */
+  sleepTime?: string;
+  notifications?: boolean;
   fontScale?: number;
   aiProvider?: string;
   locale?: 'zh-TW' | 'en';
@@ -53,7 +59,11 @@ export function sanitizePreferences(v: unknown): Preferences | null {
   }
   if (typeof i.hydrationTargetMl === 'number' && i.hydrationTargetMl > 0 && i.hydrationTargetMl < 10_000) out.hydrationTargetMl = Math.round(i.hydrationTargetMl);
   if (typeof i.inpatient === 'boolean') out.inpatient = i.inpatient;
-  if (i.tone === 'gentle' || i.tone === 'direct' || i.tone === 'cheerful') out.tone = i.tone;
+  if (i.tone === 'gentle' || i.tone === 'direct' || i.tone === 'cheerful' || i.tone === 'concise') out.tone = i.tone;
+  if (i.theme === 'light' || i.theme === 'dark' || i.theme === 'system') out.theme = i.theme;
+  if (i.fontSize === 'sm' || i.fontSize === 'md' || i.fontSize === 'lg' || i.fontSize === 'xl') out.fontSize = i.fontSize;
+  if (isHhmm(i.sleepTime)) out.sleepTime = i.sleepTime;
+  if (typeof i.notifications === 'boolean') out.notifications = i.notifications;
   if (typeof i.fontScale === 'number' && i.fontScale >= 0.5 && i.fontScale <= 3) out.fontScale = i.fontScale;
   if (typeof i.aiProvider === 'string' && i.aiProvider.length <= 32) out.aiProvider = i.aiProvider;
   if (i.locale === 'zh-TW' || i.locale === 'en') out.locale = i.locale;

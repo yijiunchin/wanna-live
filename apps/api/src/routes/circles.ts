@@ -25,6 +25,23 @@ const dateParam = (c: Context<AppEnv>) => {
 };
 const limitParam = (c: Context<AppEnv>, def = 100) => Math.min(Math.max(Number(c.req.query('limit')) || def, 1), 500);
 
+/** 標上當天已記錄的服藥狀態（scheduledAt 為台北時間換算的 ISO）。 */
+async function withDoseStatus<T extends { kind: string; time: string; medicationId?: string }>(d: ReturnType<typeof db>, date: string, items: T[]) {
+  const medIds = [...new Set(items.filter((i) => i.kind === 'med' && i.medicationId).map((i) => i.medicationId!))];
+  const logs = medIds.length
+    ? await d
+        .select()
+        .from(s.doseLogs)
+        .where(and(inArray(s.doseLogs.medicationId, medIds), gte(s.doseLogs.scheduledAt, taipeiToIso(date, '00:00')), lte(s.doseLogs.scheduledAt, taipeiToIso(date, '23:59'))))
+    : [];
+  return items.map((it) => {
+    if (it.kind !== 'med') return it;
+    const at = taipeiToIso(date, it.time);
+    const log = logs.find((l) => l.medicationId === it.medicationId && l.scheduledAt === at);
+    return { ...it, scheduledAt: at, status: log?.status ?? null };
+  });
+}
+
 // ---------- overview ----------
 circles.get('/:id/overview', async (c) => {
   const m = c.get('member');
@@ -42,16 +59,28 @@ circles.get('/:id/overview', async (c) => {
     .where(and(eq(s.symptomLogs.circleId, m.circleId), eq(s.symptomLogs.kind, 'mood')))
     .orderBy(desc(s.symptomLogs.loggedAt))
     .limit(14);
-  const wallRows = await d.select().from(s.wallPosts).where(eq(s.wallPosts.circleId, m.circleId)).orderBy(desc(s.wallPosts.createdAt)).limit(10);
+  const wallRows = (
+    await d
+      .select({ post: s.wallPosts, authorName: s.users.displayName, authorRole: s.circleMembers.role })
+      .from(s.wallPosts)
+      .innerJoin(s.users, eq(s.users.id, s.wallPosts.authorUserId))
+      .leftJoin(s.circleMembers, and(eq(s.circleMembers.circleId, s.wallPosts.circleId), eq(s.circleMembers.userId, s.wallPosts.authorUserId)))
+      .where(eq(s.wallPosts.circleId, m.circleId))
+      .orderBy(desc(s.wallPosts.createdAt))
+      .limit(10)
+  ).map((r) => ({ ...r.post, authorName: r.authorName, authorRole: r.authorRole ?? null }));
   // 指定日期送出的留言，送出日前不讓病人看到。
   const wall = wallRows.filter((w) => m.role !== 'patient' || !w.deliverOn || w.deliverOn <= taipeiDate()).slice(0, 3);
   const snap = await circleSnapshot(d, m.circleId);
   const nudges = snap && (m.role === 'family' || m.role === 'friend') ? familyNudges(date, snap) : [];
   const upcoming = appts.filter((a) => a.date >= date).slice(0, 3);
+  // 病程資訊：確診日（第一筆 diagnosis 事件）與目前階段，讓首頁顯示「確診後第 N 天」。
+  const tl = await d.select({ date: s.timelineEvents.date, phase: s.timelineEvents.phase }).from(s.timelineEvents).where(eq(s.timelineEvents.circleId, m.circleId)).orderBy(s.timelineEvents.date);
+  const diagnosedOn = tl.find((e) => e.phase === 'diagnosis')?.date ?? null;
   const out = filterOverview(
     {
-      patient: patient ?? null,
-      today: { meds: sched.items.filter((i) => i.kind === 'med'), meals: sched.items.filter((i) => i.kind === 'meal'), appointments: upcoming },
+      patient: patient ? { ...patient, diagnosedOn, phase: tl.length ? phaseOn(date, tl) : null } : null,
+      today: { meds: await withDoseStatus(d, date, sched.items.filter((i) => i.kind === 'med')), meals: sched.items.filter((i) => i.kind === 'meal'), appointments: upcoming },
       latestLabs: lab ?? null,
       moodTrend: moods.reverse(),
       wallHighlights: wall,
@@ -125,20 +154,7 @@ circles.get('/:id/schedule', async (c) => {
   const meds = m.scopes.includes('meds') ? await d.select().from(s.medications).where(eq(s.medications.circleId, m.circleId)) : [];
   const appts = m.scopes.includes('timeline') ? await appointmentsOf(d, m.circleId) : [];
   const sched = buildSchedule(date, meds, appts, prefs, { meds: m.scopes.includes('meds'), meals: m.scopes.includes('nutrition'), appointments: m.scopes.includes('timeline') });
-  // 標上當天已記錄的服藥狀態
-  const medIds = meds.map((x) => x.id);
-  const logs = medIds.length
-    ? await d
-        .select()
-        .from(s.doseLogs)
-        .where(and(inArray(s.doseLogs.medicationId, medIds), gte(s.doseLogs.scheduledAt, taipeiToIso(date, '00:00')), lte(s.doseLogs.scheduledAt, taipeiToIso(date, '23:59'))))
-    : [];
-  const items = sched.items.map((it) => {
-    if (it.kind !== 'med') return it;
-    const at = taipeiToIso(date, it.time);
-    const log = logs.find((l) => l.medicationId === it.medicationId && l.scheduledAt === at);
-    return { ...it, scheduledAt: at, status: log?.status ?? null };
-  });
+  const items = await withDoseStatus(d, date, sched.items);
   return c.json({ ...sched, items, wakeTime: prefs.wakeTime ?? '07:00', inpatient: prefs.inpatient === true });
 });
 
@@ -278,25 +294,28 @@ circles.get('/:id/wall', async (c) => {
   needScope(c, 'wall');
   const m = c.get('member');
   const rows = await db(c)
-    .select({ post: s.wallPosts, authorName: s.users.displayName })
+    .select({ post: s.wallPosts, authorName: s.users.displayName, authorRole: s.circleMembers.role })
     .from(s.wallPosts)
     .innerJoin(s.users, eq(s.users.id, s.wallPosts.authorUserId))
+    .leftJoin(s.circleMembers, and(eq(s.circleMembers.circleId, s.wallPosts.circleId), eq(s.circleMembers.userId, s.wallPosts.authorUserId)))
     .where(eq(s.wallPosts.circleId, m.circleId))
     .orderBy(desc(s.wallPosts.createdAt))
     .limit(limitParam(c));
   const today = taipeiDate();
   // 指定日期才送出的留言：送出日前只有作者和病人以外的人看得到（避免先被病人看到）。
   const visible = rows.filter((r) => !r.post.deliverOn || r.post.deliverOn <= today || r.post.authorUserId === c.get('user').id || m.role !== 'patient');
-  return c.json({ posts: visible.map((r) => ({ ...r.post, authorName: r.authorName })) });
+  return c.json({ posts: visible.map((r) => ({ ...r.post, authorName: r.authorName, authorRole: r.authorRole ?? null })) });
 });
 circles.post('/:id/wall', async (c) => {
   needScope(c, 'wall');
   const b = await readJson(c);
   const kind = b.kind === 'diary' || b.kind === 'milestone' ? b.kind : 'cheer';
-  if (b.deliverOn !== undefined && b.deliverOn !== null && !isDate(b.deliverOn)) throw badRequest('deliverOn 格式為 YYYY-MM-DD');
+  // deliverOn：指定日期（YYYY-MM-DD），或指定事件（event:chemo-day:3、event:transplant-day:1、event:discharge）。
+  const isEvent = (v: unknown) => typeof v === 'string' && /^event:(chemo-day|transplant-day|discharge)(:\d{1,3})?$/.test(v);
+  if (b.deliverOn !== undefined && b.deliverOn !== null && !isDate(b.deliverOn) && !isEvent(b.deliverOn)) throw badRequest('deliverOn 格式為 YYYY-MM-DD 或 event:…');
   const row = { id: newId(), circleId: c.get('member').circleId, authorUserId: c.get('user').id, body: reqStr(b.body, 'body', 2000), kind, deliverOn: (b.deliverOn as string | undefined) ?? null, createdAt: new Date().toISOString() };
   await db(c).insert(s.wallPosts).values(row);
-  return c.json({ post: row }, 201);
+  return c.json({ post: { ...row, authorName: c.get('user').displayName, authorRole: c.get('member').role } }, 201);
 });
 
 // ---------- members & invites ----------

@@ -1,6 +1,6 @@
 // 由 app-core 負責：殼層、路由（自寫 hash router）、登入、照護圈。
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   Activity, Bot, CloudOff, Grid2x2, Pill, Sun, Users, Utensils,
   type LucideIcon,
@@ -18,7 +18,7 @@ import HeaderControls from './components/HeaderControls';
 import Welcome from './screens/Welcome';
 import Today from './screens/Today';
 import Journey from './screens/Journey';
-import Circle from './screens/Circle';
+import Circle, { NoCircle } from './screens/Circle';
 import Wall from './screens/Wall';
 import Chat from './screens/Chat';
 import Settings from './screens/Settings';
@@ -69,9 +69,29 @@ function Gate() {
   if (!session) return <Welcome onAuthed={load} />;
   return (
     <SessionContext.Provider value={session}>
-      <Shell />
+      <PatientNameI18n>
+        <Shell />
+      </PatientNameI18n>
     </SessionContext.Provider>
   );
+}
+
+/** 介面文案以示範病人「小盧／Lu」撰寫；在真實照護圈裡換成該圈病人的稱呼。 */
+function PatientNameI18n({ children }: { children: ReactNode }) {
+  const base = useI18n();
+  const s = useSession();
+  const name = s.circle && s.circle.id !== DEMO_CIRCLE_ID
+    ? s.circle.name.replace(/（示範）$/, '').replace(/\s*的照護圈$/, '').replace(/['’]s care circle$/i, '').trim()
+    : '';
+  const value = useMemo(() => {
+    if (!name) return base;
+    return {
+      ...base,
+      t: (k: DictKey, v?: Record<string, string | number>) =>
+        base.t(k, v).replace(/小盧/g, name).replace(/\bLu(?=\b|’|')/g, name),
+    };
+  }, [base, name]);
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 
 interface NavItem { path: string; key: DictKey; icon: LucideIcon; scope?: Scope }
@@ -93,7 +113,7 @@ function Shell() {
   const reduce = useReducedMotion();
   const [offline, setOffline] = useState(isOffline());
   useEffect(() => onOfflineChange(setOffline), []);
-  const nav = NAV.filter((n) => !n.scope || s.can(n.scope));
+  const nav = s.circle ? NAV.filter((n) => !n.scope || s.can(n.scope)) : NAV.filter((n) => n.path === '/today' || n.path === '/more');
   const base = '/' + (path.split('/')[1] ?? 'today');
   const activeFor = (p: string) => base === p || (p === '/more' && MORE_PATHS.includes(base));
 
@@ -121,15 +141,14 @@ function Shell() {
         {offline && isDemo() && (
           <div className="wl-offline" role="status"><CloudOff size={16} aria-hidden="true" />{t('offlineBanner')}</div>
         )}
-        <AnimatePresence mode="wait">
-          <motion.main
+        {/* 不用 AnimatePresence mode="wait"：某些頁面（例如用藥頁的 layout 動畫）會讓離場動畫卡住，導致換頁後畫面停在舊頁。 */}
+        <motion.main
             id="wl-main" key={path} className="wl-main" tabIndex={-1}
-            initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -6 }}
+            initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
             <Route path={path} />
           </motion.main>
-        </AnimatePresence>
       </div>
 
       <nav className="wl-tabbar" aria-label={t('mainNav')}>
@@ -166,6 +185,8 @@ function Route({ path }: { path: string }) {
   const circleId = s.circle?.id ?? DEMO_CIRCLE_ID;
   const [, seg, arg] = path.split('/');
   const feature = (node: ReactNode) => <div className="wl-page wl-feature">{node}</div>;
+  // 還沒加入照護圈：除了設定頁，其他頁面都改顯示加入說明（避免用示範圈 id 打 API 而全部 404）。
+  if (!s.circle && seg !== 'settings' && seg !== 'more') return <NoCircle inviteCode={seg === 'invite' ? arg : undefined} />;
   switch (seg) {
     case 'journey': return <Guard scope="timeline"><Journey /></Guard>;
     case 'meds': return <Guard scope="meds">{feature(<MedsPage circleId={circleId} lang={lang} />)}</Guard>;

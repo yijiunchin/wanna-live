@@ -9,14 +9,9 @@ import { useAsync, useSession } from '../lib/session';
 import { AiBadge, Card, Page, PageHeader, Segmented, Sheet, rise } from '../components/ui';
 import AiProviderSettings from '../components/AiProvider';
 import { MOODS } from './Today';
+import { splitDraft } from '../lib/draft';
 
 interface Msg extends ChatMessage { offline?: boolean; error?: boolean }
-
-const DRAFT_MARKERS = ['給小盧的草稿：', '給小盧的草稿:', 'Draft for Lu:', '草稿：', 'Draft:'];
-function splitDraft(text: string): string {
-  for (const m of DRAFT_MARKERS) { const i = text.lastIndexOf(m); if (i >= 0) return text.slice(i + m.length).trim(); }
-  return '';
-}
 
 export default function Chat() {
   const { t, lang } = useI18n();
@@ -59,15 +54,18 @@ export default function Chat() {
     setBusy(false);
   };
 
+  const pName = s.circle && s.circle.id !== DEMO_CIRCLE_ID ? s.circle.name.replace(/\s*的照護圈$/, '') : lang === 'en' ? 'Lu' : '小盧';
   const briefingPrompt = lang === 'en'
-    ? "Summarise Lu's status this week, list what I should follow up on, and draft a short message for Lu."
-    : '整理小盧這週的近況，列出我該追問的事，並草擬一段給小盧的話。';
+    ? `Summarise ${pName}'s status this week, list what I should follow up on, and draft a short message for ${pName}.`
+    : `整理${pName}這週的近況，列出我該追問的事，並草擬一段給${pName}的話。`;
 
   useEffect(() => {
     if (!autoRan.current && path === '/ai/brief' && isCM) { autoRan.current = true; void send(briefingPrompt, 'assist-manager'); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [path]);
 
+  // AI 標示由下方徽章顯示，串流結束後就不在泡泡裡重複。
+  const busyIdx = (i: number) => busy && i === msgs.length - 1;
   const submit = (e: FormEvent) => { e.preventDefault(); void send(input); };
   const starters = mode === 'assist-manager'
     ? [briefingPrompt, ...(lang === 'en'
@@ -76,7 +74,10 @@ export default function Chat() {
     : [t('aiStarter1'), t('aiStarter2'), t('aiStarter3')];
 
   const confirmDraft = async () => {
-    try { await api.postWall(cid, { body: draft, kind: 'cheer' }); setDraftSent(true); } catch {}
+    // 以「個管師的話」標註送到留言牆；留言牆也會依作者角色顯示「由個管師確認後送出」。
+    const prefix = t('aiDraftPrefix');
+    const body = draft.trim().startsWith(prefix.trim()) ? draft.trim() : `${prefix}${draft.trim()}`;
+    try { await api.postWall(cid, { body, kind: 'cheer' }); setDraftSent(true); } catch {}
   };
 
   return (
@@ -110,7 +111,7 @@ export default function Chat() {
                 initial={reduce ? false : { opacity: 0, y: 10, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.3 }}>
                 <span className="wl-msg-avatar" aria-hidden="true">{m.role === 'user' ? <User size={16} /> : <Bot size={16} />}</span>
                 <div className="wl-msg-bubble">
-                  {m.content ? <p>{m.content}</p> : <span className="wl-typing" aria-label={t('loading')}><i /><i /><i /></span>}
+                  {m.content ? <p>{m.role === 'assistant' && !busyIdx(i) ? m.content.replace(/\s*[（(]\s*AI[^）)]*[）)]\s*$/, '') : m.content}</p> : <span className="wl-typing" aria-label={t('loading')}><i /><i /><i /></span>}
                   {m.role === 'assistant' && !m.error && <AiBadge offline={m.offline} />}
                 </div>
               </motion.div>

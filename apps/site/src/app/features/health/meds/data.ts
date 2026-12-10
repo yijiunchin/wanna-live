@@ -133,8 +133,9 @@ export function buildSlots(meds: Med[]): Slot[] {
   return slots.sort((a, b) => a.time.localeCompare(b.time) || a.med.name.localeCompare(b.med.name));
 }
 
+/** 服藥時間一律以台北時間計算，與後端 schedule 的 scheduledAt 對得上。 */
 export function scheduledISO(date: string, time: string): string {
-  return new Date(`${date}T${time}:00`).toISOString();
+  return new Date(`${date}T${time}:00+08:00`).toISOString();
 }
 
 export function hoursSince(date: string, time: string, now = new Date()): number {

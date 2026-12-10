@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { CalendarHeart, Clock, Feather, Flag, Heart, Send } from 'lucide-react';
+import { CalendarHeart, Clock, Feather, Flag, Heart, Send, ShieldCheck } from 'lucide-react';
 import type { Role } from '@wannalive/care';
 import { roleKey, useI18n, type DictKey } from '../i18n';
 import { api, type WallKind, type WallPost } from '../lib/api';
@@ -42,6 +42,9 @@ export function WallCard({ post, index = 0, compact }: { post: WallPost; index?:
         </div>
         <span className="wl-post-kind"><Icon size={14} aria-hidden="true" />{t(`wallKind_${kind}` as DictKey)}</span>
       </header>
+      {role === 'case_manager' && (
+        <p className="wl-post-sched wl-post-cm"><ShieldCheck size={14} aria-hidden="true" />{t('wallFromCM')}</p>
+      )}
       <p className="wl-post-body">{post.body}</p>
       {post.deliverOn && (
         <p className="wl-post-sched"><Clock size={14} aria-hidden="true" />{t('scheduledFor', { when: describeDelivery(post.deliverOn, t, lang) })}</p>

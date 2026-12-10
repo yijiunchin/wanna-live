@@ -146,7 +146,7 @@ function InviteCard({ cid }: { cid: string }) {
   );
 }
 
-function AcceptInvite({ initial = '', highlight }: { initial?: string; highlight?: boolean }) {
+export function AcceptInvite({ initial = '', highlight }: { initial?: string; highlight?: boolean }) {
   const { t } = useI18n();
   const s = useSession();
   const [code, setCode] = useState(initial);
@@ -171,5 +171,28 @@ function AcceptInvite({ initial = '', highlight }: { initial?: string; highlight
       </form>
       {msg && <p className={msg.ok ? 'wl-ok' : 'wl-form-err'} role="status">{msg.text}</p>}
     </Card>
+  );
+}
+
+/** 還沒加入任何照護圈的使用者（家屬、個管師、醫師等）：說明如何用邀請碼加入。 */
+export function NoCircle({ inviteCode }: { inviteCode?: string }) {
+  const { t } = useI18n();
+  const s = useSession();
+  return (
+    <Page className="wl-circle">
+      <PageHeader title={t('noCircleTitle')} lead={t('noCircleLead')} />
+      <div className="wl-grid">
+        <AcceptInvite initial={inviteCode ?? ''} highlight />
+        <Card tone="var(--wl-sky)" aria-labelledby="nc-h">
+          <h2 id="nc-h" className="wl-card-title"><Share2 size={18} aria-hidden="true" />{t('noCircleHowTitle')}</h2>
+          <ol className="wl-steps">
+            <li>{t('noCircleStep1')}</li>
+            <li>{t('noCircleStep2')}</li>
+            <li>{t('noCircleStep3')}</li>
+          </ol>
+          <p className="wl-muted wl-small">{t(roleKey(s.role))} · {s.user.email}</p>
+        </Card>
+      </div>
+    </Page>
   );
 }

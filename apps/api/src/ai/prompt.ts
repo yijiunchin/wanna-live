@@ -27,6 +27,7 @@ const TONE: Record<string, string> = {
   gentle: '語氣溫和、慢慢說，先肯定對方的感受。',
   direct: '語氣直接、條列重點，不繞圈子。',
   cheerful: '語氣輕鬆、帶點鼓勵，但不輕忽問題。',
+  concise: '回答精簡，三句話以內講完重點。',
 };
 
 /** 依呼叫者的 scopes 組系統提示：看不到的資料不放進去。 */

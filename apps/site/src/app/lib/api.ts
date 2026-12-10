@@ -1,6 +1,6 @@
 // 依 CONTRACT.md 的型別化 API client。
 // 示範模式下，/api 連不上或回 404／5xx 時，改由瀏覽器內的離線資料（xiaolu.json）回應，確保展示不中斷。
-import { DEFAULT_SCOPES, type Role, type Scope } from '@wannalive/care';
+import { DEFAULT_SCOPES, seed, type Role, type Scope } from '@wannalive/care';
 import { offlineHandle, offlineChat } from './offline';
 
 export type Locale = 'zh-TW' | 'en';
@@ -125,11 +125,14 @@ export const api = {
     setOffline(false);
     return request<{ user: User }>('POST', '/demo/login', { role }, true);
   },
-  overview: (cid: string) => request<Overview>('GET', `/circles/${cid}/overview`),
-  timeline: (cid: string) => request<unknown>('GET', `/circles/${cid}/timeline`).then(unwrap<TimelineEvent[]>('events')).then(unwrap<TimelineEvent[]>('timeline')),
+  overview: (cid: string) => request<RawOverview>('GET', `/circles/${cid}/overview`).then(adaptOverview),
+  timeline: (cid: string) => request<unknown>('GET', `/circles/${cid}/timeline`).then(unwrap<TimelineEvent[]>('events')).then(unwrap<TimelineEvent[]>('timeline'))
+    .then((evs) => evs.map(withSeedTimelineEn)),
   schedule: (cid: string, date: string) =>
-    request<unknown>('GET', `/circles/${cid}/schedule?date=${date}`).then((d) =>
-      Array.isArray(d) ? { date, items: d as ScheduleItem[] } : (d as Schedule)),
+    request<unknown>('GET', `/circles/${cid}/schedule?date=${date}`).then((d) => {
+      const sc = Array.isArray(d) ? { date, items: d as ScheduleItem[] } : (d as Schedule);
+      return { ...sc, items: (sc.items ?? []).map(withSeedMedEn) };
+    }),
   logDose: (medId: string, b: { scheduledAt: string; status: 'taken' | 'missed' | 'skipped' }) =>
     request<unknown>('POST', `/medications/${medId}/doses`, b),
   symptoms: (cid: string) => request<unknown>('GET', `/circles/${cid}/symptoms`).then(unwrap<SymptomLog[]>('symptoms')),
@@ -145,10 +148,68 @@ export const api = {
   acceptInvite: (code: string) => request<unknown>('POST', `/invites/${encodeURIComponent(code)}/accept`),
   setScopes: (cid: string, userId: string, scopes: Scope[]) =>
     request<unknown>('PATCH', `/circles/${cid}/members/${userId}`, { scopes }),
-  preferences: () => request<unknown>('GET', '/me/preferences').then((d) => unwrap<Preferences>('preferences')(d) ?? {}),
-  savePreferences: (p: Preferences) => request<unknown>('PUT', '/me/preferences', p),
+  // 後端欄位：locale、tone（見 apps/api/src/lib/preferences.ts）；畫面用 lang、aiTone。
+  preferences: () => request<unknown>('GET', '/me/preferences').then((d) => {
+    const raw = (unwrap<Record<string, unknown>>('preferences')(d) ?? {}) as Preferences & { locale?: Locale; tone?: Preferences['aiTone'] };
+    const { locale, tone, ...rest } = raw;
+    return { ...rest, lang: raw.lang ?? locale, aiTone: raw.aiTone ?? tone } as Preferences;
+  }),
+  savePreferences: (p: Preferences) => {
+    const { lang, aiTone, ...rest } = p;
+    return request<unknown>('PUT', '/me/preferences', { ...rest, locale: lang, tone: aiTone });
+  },
   labs: (cid: string) => request<unknown>('GET', `/circles/${cid}/labs`).then(unwrap<LabPoint[]>('labs')),
 };
+
+// 後端的示範資料只有中文；英文介面時，用種子檔（xiaolu.json）裡的英文對照補上，避免中文混進英文畫面。
+const curLang = () => { try { return localStorage.getItem('wl-lang') === 'en' ? 'en' : 'zh-TW'; } catch { return 'zh-TW'; } };
+function withSeedTimelineEn(e: TimelineEvent): TimelineEvent {
+  const m = seed.timeline.find((x) => x.date === e.date && x.titleZh === e.title);
+  return m ? { ...e, titleZh: m.titleZh, titleEn: m.titleEn, detailZh: m.detailZh, detailEn: m.detailEn } : e;
+}
+function withSeedMedEn(i: ScheduleItem): ScheduleItem {
+  if (i.kind !== 'med' || curLang() !== 'en') return i;
+  const m = seed.medications.find((x) => i.title.startsWith(x.name) && i.detail?.startsWith(x.purposeZh));
+  return m ? { ...i, detail: [m.purposeEn, m.notesEn].filter(Boolean).join('. ') } : i;
+}
+
+// 後端 overview 的實際形狀（apps/api/src/routes/circles.ts）與畫面用的 Overview 不同，在這裡轉換。
+interface RawOverview {
+  patient?: { id?: string; displayName?: string; alias?: string; aliasEn?: string; diagnosedOn?: string | null; phase?: string | null; diagnosis?: string; status?: string } | null;
+  today?: { meds?: ScheduleItem[]; meals?: ScheduleItem[]; appointments?: (ScheduleItem | { id: string; date: string; time?: string; dept?: string; note?: string })[] };
+  latestLabs?: LabPoint | null;
+  moodTrend?: { date?: string; loggedAt?: string; severity: number | null }[];
+  wallHighlights?: WallPost[];
+  nudges?: { kind?: string; key?: string; text?: string; zh?: string; en?: string }[];
+}
+const stripDemo = (n: string) => n.replace(/（示範）$/, '').replace(/ \(demo\)$/i, '');
+function adaptOverview(o: RawOverview): Overview {
+  const lang = (() => { try { return localStorage.getItem('wl-lang') === 'en' ? 'en' : 'zh-TW'; } catch { return 'zh-TW'; } })();
+  const name = o.patient?.displayName ? stripDemo(o.patient.displayName) : undefined;
+  const demo = o.patient?.id === 'demo-patient';
+  return {
+    patient: {
+      alias: o.patient?.alias ?? name ?? '',
+      aliasEn: o.patient?.aliasEn ?? (demo ? 'Lu' : name),
+      diagnosedOn: o.patient?.diagnosedOn ?? undefined,
+      diagnosis: o.patient?.diagnosis ?? (demo ? 'Ph+ ALL' : undefined),
+      // status 為階段代碼（maintenance 等），由畫面翻譯。
+      status: o.patient?.status ?? o.patient?.phase ?? undefined,
+    },
+    today: {
+      meds: (o.today?.meds ?? []).map(withSeedMedEn),
+      meals: o.today?.meals ?? [],
+      appointments: (o.today?.appointments ?? []).map((a) => ('kind' in a ? a : {
+        id: a.id, time: a.time ?? '09:00', kind: 'appointment' as const,
+        title: [a.date, a.dept].filter(Boolean).join(' '), detail: a.note,
+      })),
+    },
+    latestLabs: o.latestLabs ?? null,
+    moodTrend: (o.moodTrend ?? []).filter((p) => p.severity != null).map((p) => ({ date: p.date ?? p.loggedAt ?? '', severity: p.severity as number })),
+    wallHighlights: o.wallHighlights ?? [],
+    nudges: (o.nudges ?? []).map((n) => ({ kind: n.kind ?? n.key ?? 'nudge', text: n.text ?? (lang === 'en' ? n.en : n.zh) ?? '' })),
+  };
+}
 
 function parseScopes(s: unknown, role: Role): Scope[] {
   if (Array.isArray(s)) return s as Scope[];
