@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { AlertTriangle, Ban, BedDouble, Check, CupSoda, Drumstick, FileWarning, GlassWater, Leaf, Minus, Pencil, Plus, RotateCcw, Scale, Soup, Sparkles, UtensilsCrossed, X, Zap } from 'lucide-react';
+import { AlertTriangle, Ban, BedDouble, Check, CupSoda, Drumstick, FileText, GlassWater, Leaf, Minus, Pencil, Plus, RotateCcw, Scale, Soup, Sparkles, UtensilsCrossed, X } from 'lucide-react';
 import { apiGet, apiPost, loadLocal, saveLocal, todayISO, type Lang } from './shared/api';
 import { Card, OfflineNote, Page, PageHero, SectionTitle, SourceTag, ui } from './shared/ui';
 import {
@@ -40,16 +40,13 @@ const T = {
     weightHint: '每天量一次，留意有沒有水腫。',
     weightSave: '記下',
     kg: '公斤',
-    conflictTitle: '資訊打架了',
-    docA: '出院叮囑單',
-    docAText: '「飲食無特殊限制」',
+    conflictTitle: '吃的禁忌從哪來',
     docB: '藥物衛教單',
     docBText: (n: number) => `列了 ${n} 項禁忌`,
     avoidTitle: '先不要吃',
     avoidHint: '每一項都附上原因與出處。',
     principlesTitle: '吃的原則',
     disclaimer: '飲食建議僅供參考，以醫療團隊與營養師的指示為準。',
-    vs: '對照',
     edit: '改菜單',
     customTag: '自訂',
     resetAll: '全部恢復建議菜單',
@@ -93,16 +90,13 @@ const T = {
     weightHint: 'Once a day, to catch fluid build-up.',
     weightSave: 'Save',
     kg: 'kg',
-    conflictTitle: 'The papers disagree',
-    docA: 'Discharge sheet',
-    docAText: '"No dietary restrictions"',
+    conflictTitle: 'Where the food rules come from',
     docB: 'Drug leaflets',
     docBText: (n: number) => `List ${n} things to avoid`,
     avoidTitle: 'Avoid for now',
     avoidHint: 'Each with its reason and source.',
     principlesTitle: 'Eating principles',
     disclaimer: 'For reference only. Follow your care team and dietitian.',
-    vs: 'vs',
     edit: 'Edit menu',
     customTag: 'Custom',
     resetAll: 'Reset all to suggested',
@@ -258,18 +252,11 @@ export default function NutritionPage({ circleId, lang }: { circleId: string; la
       <ReferenceBadge />
       <Card className={s.conflict} aria-label={t.conflictTitle}>
         <div className={s.conflictHead}>
-          <FileWarning size={22} aria-hidden />
+          <FileText size={22} aria-hidden />
           <h2>{t.conflictTitle}</h2>
         </div>
         <div className={s.docs}>
-          <motion.div className={`${s.doc} ${s.docA}`} initial={reduce ? false : { rotate: -4, x: -10, opacity: 0 }} whileInView={{ rotate: -2, x: 0, opacity: 1 }} viewport={{ once: true }}>
-            <span className={s.docLabel}>{t.docA}</span>
-            <strong>{t.docAText}</strong>
-          </motion.div>
-          <span className={s.vs} aria-hidden>
-            <Zap size={22} />
-          </span>
-          <motion.div className={`${s.doc} ${s.docB}`} initial={reduce ? false : { rotate: 4, x: 10, opacity: 0 }} whileInView={{ rotate: 2, x: 0, opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.15 }}>
+          <motion.div className={`${s.doc} ${s.docB}`} initial={reduce ? false : { y: 8, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }}>
             <span className={s.docLabel}>{t.docB}</span>
             <strong>{t.docBText(AVOID.length)}</strong>
           </motion.div>

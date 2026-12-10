@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-Lu's discharge sheet said "no dietary restrictions", while his drug leaflets listed several. His family didn't know which to follow. WannaLive puts both side by side so you can see them clearly.
+Lu came home from hospital with a stack of papers, and the food rules were on his drug leaflet. WannaLive pulls those rules together and keeps them out of the meal plan.
 
 :::note
 WannaLive is under active development. This page follows the interface contract (`CONTRACT.md`); screens may change.

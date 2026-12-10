@@ -36,7 +36,7 @@
 }
 .conflictHead { display: flex; align-items: center; gap: 8px; color: var(--wl-sunrise-strong); }
 .conflictHead h2 { margin: 0; font-size: 1.2rem; font-family: var(--wl-font-display); }
-.docs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; margin: 14px 0 10px; }
+.docs { display: grid; grid-template-columns: 1fr; align-items: center; gap: 6px; margin: 14px 0 10px; }
 .doc {
   background: var(--wl-bg);
   border: 1px solid var(--wl-border);
@@ -47,10 +47,8 @@
   min-height: 92px;
 }
 .doc strong { font-size: 0.98rem; line-height: 1.4; }
-.docA strong { color: var(--wl-leaf); }
 .docB strong { color: var(--wl-alert); }
 .docLabel { font-size: 0.74rem; color: var(--wl-text-muted); font-weight: 700; letter-spacing: 0.04em; }
-.vs { color: var(--wl-gold); display: grid; place-items: center; }
 .conflictText { margin: 0; font-size: 0.95rem; line-height: 1.6; }
 
 .inpatientWrap { overflow: hidden; }

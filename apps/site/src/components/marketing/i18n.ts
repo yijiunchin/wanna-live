@@ -93,10 +93,10 @@ const zh = {
     title: '病人最累的，常常是​沒人整理的資訊',
     items: [
       {
-        problem: '單子很多，還互相矛盾',
-        problemBody: '出院叮囑單寫「飲食無特殊限制」，藥物衛教單卻列了葡萄柚、生食、酒精、中草藥。',
-        solution: '放在一起看，矛盾直接標出來',
-        solutionBody: '出院單、處方和衛教單整理成同一份清單，說法不一致的地方會標示，提醒你回診時問清楚。',
+        problem: '單子很多，重點散在各張',
+        problemBody: '出院時帶回一疊單子。吃的禁忌寫在藥物衛教單上：葡萄柚、生食、酒精、中草藥。',
+        solution: '整理成同一份清單',
+        solutionBody: '出院單、處方和衛教單整理在一起，排菜單時會避開衛教單上的禁忌。',
       },
       {
         problem: '家人不知道什麼時候該聯絡',
@@ -285,10 +285,10 @@ const en: Dict = {
     title: 'The hardest part is often the paperwork nobody puts together',
     items: [
       {
-        problem: 'Lots of sheets, and they disagree',
-        problemBody: 'The discharge sheet said “no dietary restrictions”. The drug leaflets listed grapefruit, raw food, alcohol and herbal remedies.',
-        solution: 'Side by side, with conflicts flagged',
-        solutionBody: 'Discharge notes, prescriptions and leaflets become one list. Where they disagree, WannaLive flags it so you can ask at the next visit.',
+        problem: 'Lots of sheets, the key points scattered',
+        problemBody: 'You come home with a stack of papers. The food rules sit on the drug leaflet: grapefruit, raw food, alcohol, herbal remedies.',
+        solution: 'One list instead of many',
+        solutionBody: 'Discharge notes, prescriptions and leaflets come together in one place, and meal plans steer clear of what the leaflet rules out.',
       },
       {
         problem: 'Family never know when to reach out',

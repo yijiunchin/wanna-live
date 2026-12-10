@@ -162,8 +162,8 @@
       { "zh": "噁心、腹瀉時補充水分與電解質", "en": "Replace fluids and electrolytes when nauseous or with diarrhoea" }
     ],
     "conflictNote": {
-      "zh": "出院叮囑單寫「飲食無特殊限制」，藥物衛教單卻列了好幾項禁忌。WannaLive 把兩份資訊放在一起看。",
-      "en": "The discharge sheet said “no dietary restrictions”, while the drug leaflets listed several. WannaLive puts both side by side."
+      "zh": "這些禁忌來自小盧的藥物衛教單。WannaLive 排菜單時會避開它們；拿不準的地方，回診時再問醫療團隊。",
+      "en": "These rules come from Lu's drug leaflet. WannaLive keeps them out of the meal plan; anything you're unsure about, ask the care team at the next visit."
     }
   },
   "redFlags": [
