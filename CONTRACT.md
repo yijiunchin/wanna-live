@@ -83,3 +83,14 @@
 ## 種子資料
 
 `packages/care/src/seed/achen.json`：阿辰（化名）的去識別化真實病程。示範模式全部用這份資料；任何地方都不得出現真實姓名、病歷號、醫師姓名。
+
+## 後端實作後補充（2026-12-10）
+
+- 新增表 `login_attempts`：登入失敗 5 次鎖 15 分鐘。
+- `GET/POST /api/circles/:id/appointments`：回診存於 `reminders`（`kind=appointment`）。
+- `GET/POST /api/circles/:id/uploads`：症狀照片上傳到 R2。
+- `GET /api/ai/history`；`GET /api/me/reminders`；`POST /api/me/reminders/:id/done`。
+- 偏好設定欄位定義見 `apps/api/src/lib/preferences.ts`。
+- `/api/ai/chat` SSE 事件：`meta`、`delta`、`done`。預設模型 `@cf/meta/llama-3.3-70b-instruct-fp8-fast`，可用 `WL_AI_MODEL` 覆寫；`X-WL-Model` 可指定外部供應商模型。
+- 寫入請求必須是 JSON 且 Origin 同源（CSRF 防護）。
+- 示範資料可寫入，每小時自動重設；示範留言標註「（示範留言）」；示範用藥開始日設為當天。
