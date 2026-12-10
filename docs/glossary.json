@@ -95,16 +95,16 @@
     "explanation_en": "High-dose treatment first clears the patient's bone marrow, then blood-forming stem cells from a donor (or the patient) are infused so the marrow can grow healthy blood cells again."
   },
   {
-    "id": "haplo",
-    "term_zh": "半相合移植",
-    "term_en": "haploidentical transplant",
+    "id": "matched-transplant",
+    "term_zh": "全合移植",
+    "term_en": "matched transplant",
     "aliases": [
-      "半相合幹細胞移植",
-      "haploidentical stem-cell transplant",
-      "haplo transplant"
+      "全合幹細胞移植",
+      "全合造血幹細胞移植",
+      "matched stem-cell transplant"
     ],
-    "explanation_zh": "捐贈者的組織配對只有一半相合，通常是父母、子女或兄弟姊妹。找不到完全相合的捐贈者時，這是常見的選擇。",
-    "explanation_en": "A transplant from a donor who is a half match, usually a parent, child or sibling. It is a common option when no fully matched donor is available."
+    "explanation_zh": "捐贈者和病人的組織配對（HLA）完全相合。捐贈者可能是兄弟姊妹，也可能是骨髓資料庫裡的非親屬。",
+    "explanation_en": "A transplant from a donor whose tissue type (HLA) fully matches the patient's. The donor may be a sibling or an unrelated volunteer from a marrow registry."
   },
   {
     "id": "engraftment",

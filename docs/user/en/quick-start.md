@@ -13,7 +13,7 @@ WannaLive is under active development. The features on this page follow the proj
 
 ## What you'll see
 
-Lu is one of our teammates. He was diagnosed with Ph+ ALL, received a haploidentical stem-cell transplant on 11 March 2026, and now takes one targeted pill a day as maintenance therapy. The timeline, medicines, blood counts, allergy history and food restrictions in the demo all come from records he shared, with personal details removed.
+Lu is one of our teammates. He was diagnosed with Ph+ ALL, received a matched stem-cell transplant on 11 March 2026, and now takes one targeted pill a day as maintenance therapy. The timeline, medicines, blood counts, allergy history and food restrictions in the demo all come from records he shared, with personal details removed.
 
 ## Try it
 
