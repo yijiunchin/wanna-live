@@ -35,6 +35,8 @@ Each care circle member has `scopes`. A new member gets the `DEFAULT_SCOPES` for
 
 Available scopes: `timeline`, `meds`, `labs`, `nutrition`, `allergy`, `mood`, `wall`, `finance`.
 
+When a member other than the patient (for example family or a case manager) creates an invite code or adds someone by email, the new member gets the intersection of the role's defaults and the inviter's current scopes. A family member who loses a scope can't get it back by inviting a second account. Scopes are computed when the invite is accepted; if the inviter has left the circle, the code no longer works.
+
 ## Sessions
 
 - After sign-in, the server sets the `wl_session` cookie with `HttpOnly`, `Secure` and `SameSite=Lax`.
@@ -42,7 +44,40 @@ Available scopes: `timeline`, `meds`, `labs`, `nutrition`, `allergy`, `mood`, `w
 
 ## Uploads
 
-Uploads such as symptom photos are stored in R2 (`wannalive-uploads`); `symptom_logs` stores only the object key `photo_key`.
+Uploads such as symptom photos are stored in R2 (`wannalive-uploads`); `symptom_logs` stores only the object key `photo_key`. Only JPEG, PNG and WebP are accepted, up to 5 MB each.
+
+## Demo accounts
+
+All visitors share the demo accounts, so:
+
+- Conversations with the AI case manager aren't saved, and `GET /api/ai/history` always returns an empty list.
+- Resetting the demo data also deletes the demo circle's photos from R2.
+
+## Rate limits
+
+Over a limit, the API returns `429` with the code `rate_limited` (`too_many_attempts` for repeated failed sign-ins). Counts live in the D1 table `login_attempts`, and the cron job deletes entries older than one day.
+
+| Action | Limit | Counted per |
+|---|---|---|
+| `POST /api/auth/register` | 10 per hour | IP |
+| `POST /api/auth/login` | 30 per 15 minutes; 5 failures per account in 15 minutes | IP; email |
+| `POST /api/demo/login` | 60 per hour | IP |
+| `POST /api/ai/chat` | 20 per 10 minutes | Account (IP for demo accounts) |
+| `GET /api/ai/models` | 30 per 10 minutes | Account (IP for demo accounts) |
+| `POST /api/circles/:id/uploads` | 30 per hour | Account (IP for demo accounts) |
+| `POST /api/circles/:id/members` | 20 per hour | Account (IP for demo accounts) |
+| `POST /api/invites/:code/accept` | 10 wrong codes per hour | Account (IP for demo accounts) |
+
+The IP comes from Cloudflare's `CF-Connecting-IP`. Local development has no such header, so the per-IP limits are skipped there.
+
+## Request size
+
+Photo uploads can be up to 5 MB; every other request body up to 256 KB. Larger requests get `413` with the code `too_large`.
+
+## Security headers
+
+- `/api/*`: the Worker adds `Content-Security-Policy: default-src 'none'`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Strict-Transport-Security` and `Cache-Control: no-store`.
+- Site, app, docs and deck: set in `apps/site/public/_headers`. The CSP's `connect-src 'self'` lets pages talk only to their own `/api`, so even injected code can't send out an AI key stored in the browser. `frame-ancestors 'none'` and `X-Frame-Options: DENY` stop other sites from embedding the pages.
 
 ## Secrets and keys
 

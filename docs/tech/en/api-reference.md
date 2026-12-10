@@ -18,6 +18,8 @@ This page lists the API defined in `CONTRACT.md`. Except for `GET /api/health`, 
   { "error": { "code": "string", "message": "string" } }
   ```
 
+- Too many requests return `429` (`rate_limited`); oversized bodies return `413` (`too_large`). See the limits in [Privacy and de-identification](/docs/en/tech/privacy/#rate-limits).
+
 ## Health check
 
 | Method | Path | Description |
@@ -87,7 +89,7 @@ Valid `status` values: `taken`, `missed`, `skipped`.
 | `POST` | `/api/invites/:code/accept` | — | — |
 | `PATCH` | `/api/circles/:id/members/:userId` | `{scopes}` | — |
 
-Only the patient can change a member's `scopes`.
+Only the patient can change a member's `scopes`. People invited or added by anyone other than the patient never get more than the inviter's own scopes; see [Privacy and de-identification](/docs/en/tech/privacy/#who-can-see-what).
 
 ## Preferences
 

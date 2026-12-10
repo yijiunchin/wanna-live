@@ -30,6 +30,8 @@ An invite code works like a ticket in. Share it only with people you trust, neve
 
 Only the patient can change what members see. Want family to see blood counts, or keep costs hidden from friends? Switch each item on or off.
 
+Family and case managers can invite people too, but whoever they invite never sees more than the inviter can. If you turn off Costs for a family member, the people they invite can't see costs either.
+
 ## The wall: messages at the right moment
 
 The wall holds three kinds of posts: cheers, diary entries and milestones. You can also schedule a post for a particular day or event, such as transplant day. WannaLive may remind family to get in touch with the patient, but it never writes messages on their behalf.

@@ -35,6 +35,8 @@ sidebar:
 
 可用的範圍：`timeline`、`meds`、`labs`、`nutrition`、`allergy`、`mood`、`wall`、`finance`。
 
+病人以外的成員（例如家屬或個管師）發邀請碼或用 Email 加人時，新成員拿到的範圍是「角色預設值」和「邀請人目前的範圍」的交集。家屬某一項被病人收回後，就不能靠邀請另一個帳號再拿回來。範圍在接受邀請的當下計算；如果邀請人已經不在照護圈裡，邀請碼就失效。
+
 ## Session
 
 - 登入後，伺服器設定 cookie `wl_session`，屬性為 `HttpOnly`、`Secure`、`SameSite=Lax`。
@@ -42,7 +44,40 @@ sidebar:
 
 ## 上傳檔案
 
-症狀照片等上傳檔案存在 R2（`wannalive-uploads`），`symptom_logs` 只記錄物件鍵 `photo_key`。
+症狀照片等上傳檔案存在 R2（`wannalive-uploads`），`symptom_logs` 只記錄物件鍵 `photo_key`。只接受 JPEG、PNG、WebP，單張最大 5 MB。
+
+## 示範帳號
+
+示範帳號由所有訪客共用，所以：
+
+- 和 AI 個管師的對話不存檔，`GET /api/ai/history` 一律回空清單。
+- 示範資料重設時，一併刪掉示範圈子在 R2 的照片。
+
+## 用量限制
+
+超過上限時，API 回 `429`，錯誤碼 `rate_limited`（登入失敗次數過多是 `too_many_attempts`）。計數存在 D1 的 `login_attempts` 表，cron 每天清掉一天前的紀錄。
+
+| 動作 | 上限 | 計數對象 |
+|---|---|---|
+| `POST /api/auth/register` | 每小時 10 次 | IP |
+| `POST /api/auth/login` | 15 分鐘 30 次；同一帳號 15 分鐘內失敗 5 次 | IP；Email |
+| `POST /api/demo/login` | 每小時 60 次 | IP |
+| `POST /api/ai/chat` | 10 分鐘 20 則 | 帳號（示範帳號以 IP 計） |
+| `GET /api/ai/models` | 10 分鐘 30 次 | 帳號（示範帳號以 IP 計） |
+| `POST /api/circles/:id/uploads` | 每小時 30 張 | 帳號（示範帳號以 IP 計） |
+| `POST /api/circles/:id/members` | 每小時 20 次 | 帳號（示範帳號以 IP 計） |
+| `POST /api/invites/:code/accept` | 每小時猜錯 10 次 | 帳號（示範帳號以 IP 計） |
+
+IP 取自 Cloudflare 的 `CF-Connecting-IP`。本機開發沒有這個標頭，以 IP 計的限制會略過。
+
+## 請求大小
+
+照片上傳最大 5 MB，其他請求的內容最大 256 KB。超過時回 `413`，錯誤碼 `too_large`。
+
+## 安全標頭
+
+- `/api/*`：由 Worker 加上 `Content-Security-Policy: default-src 'none'`、`X-Frame-Options: DENY`、`X-Content-Type-Options: nosniff`、`Strict-Transport-Security` 與 `Cache-Control: no-store`。
+- 網站、App、文件與簡報：由 `apps/site/public/_headers` 設定。CSP 的 `connect-src 'self'` 讓頁面只能連回自己的 `/api`，就算頁面被注入程式碼，也送不出存在瀏覽器裡的 AI 金鑰。`frame-ancestors 'none'` 與 `X-Frame-Options: DENY` 防止頁面被嵌進其他網站。
 
 ## 祕密與金鑰
 

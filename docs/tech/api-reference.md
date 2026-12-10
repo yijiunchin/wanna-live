@@ -18,6 +18,8 @@ sidebar:
   { "error": { "code": "string", "message": "string" } }
   ```
 
+- 操作太頻繁回 `429`（`rate_limited`），請求內容太大回 `413`（`too_large`）。上限見 [隱私與去識別化](/docs/tech/privacy/#用量限制)。
+
 ## 健康檢查
 
 | 方法 | 路徑 | 說明 |
@@ -87,7 +89,7 @@ sidebar:
 | `POST` | `/api/invites/:code/accept` | — | — |
 | `PATCH` | `/api/circles/:id/members/:userId` | `{scopes}` | — |
 
-只有病人可以修改成員的 `scopes`。
+只有病人可以修改成員的 `scopes`。病人以外的成員邀請或加入的人，範圍不會超過邀請人自己的，見 [隱私與去識別化](/docs/tech/privacy/#誰能看到什麼)。
 
 ## 個人化設定
 
