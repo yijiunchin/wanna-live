@@ -437,3 +437,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .wl-demobar-short { display: block; }
   .wl-demobar-exit { min-height: 2rem; padding: 0 0.75rem; }
 }
+@media (max-width: 400px) {
+  .wl-topbar .wl-chip-btn span { display: none; }
+  .wl-topbar .wl-chip-btn { width: 2.75rem; padding: 0; justify-content: center; }
+  .wl-topbar .wl-controls { gap: 0.4rem; }
+}
