@@ -174,7 +174,7 @@ function Briefing({ cid }: { cid: string }) {
       <h2 id="br-h" className="wl-card-title"><ClipboardList size={18} aria-hidden="true" />{t('aiBriefing')}</h2>
       <dl className="wl-stats">
         <div><dt>{t('cmMeds')}</dt><dd>{meds.filter((m) => m.status === 'taken').length}/{meds.length}</dd></div>
-        <div><dt>{t('cmMood')}</dt><dd className="wl-mood-mini">{mood.slice(-7).map((m, i) => <span key={i}>{MOODS[m.severity]}</span>)}</dd></div>
+        <div><dt>{t('cmMood')}</dt><dd className="wl-mood-mini">{mood.slice(-7).map((m, i) => <span key={i}>{MOODS[Math.min(4, Math.max(0, m.severity))]}</span>)}</dd></div>
         {o.latestLabs && <div><dt>{t('cmLabs')}</dt><dd>WBC {o.latestLabs.wbc.toLocaleString()}</dd></div>}
       </dl>
     </Card>

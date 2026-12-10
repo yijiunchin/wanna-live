@@ -319,7 +319,7 @@ function CaseloadCard({ ov, items, alias }: { ov: Overview; items: ScheduleItem[
       </div>
       <dl className="wl-stats">
         <div><dt>{t('cmMeds')}</dt><dd>{taken}/{meds.length}</dd></div>
-        <div><dt>{t('cmMood')}</dt><dd>{lastMood ? MOODS[lastMood.severity] : '—'}</dd></div>
+        <div><dt>{t('cmMood')}</dt><dd>{lastMood ? MOODS[Math.min(4, Math.max(0, lastMood.severity))] : '—'}</dd></div>
         {lab && <div><dt>{t('cmLabs')}</dt><dd>WBC {lab.wbc.toLocaleString()}</dd></div>}
       </dl>
       <button className="wl-btn wl-btn-primary" onClick={() => navigate('/ai/brief')}>

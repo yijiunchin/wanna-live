@@ -47,7 +47,7 @@ export default function Settings() {
   const [p, setP] = useState<Preferences>({});
   const [status, setStatus] = useState<'' | 'saving' | 'saved' | 'error'>('');
 
-  useEffect(() => { api.preferences().then((x) => setP(x ?? {}), () => {}); }, []);
+  useEffect(() => { api.preferences().then((x) => setP((cur) => ({ ...(x ?? {}), ...cur })), () => {}); }, []);
 
   const merged = { ...DEFAULTS, ...p, diet: { ...DEFAULTS.diet, ...(p.diet ?? {}) } };
   const update = (patch: Partial<Preferences>) => setP((cur) => ({ ...cur, ...patch }));
