@@ -442,3 +442,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .wl-topbar .wl-chip-btn { width: 2.75rem; padding: 0; justify-content: center; }
   .wl-topbar .wl-controls { gap: 0.4rem; }
 }
+
+/* AI 設定：模型選擇 */
+.wl-ai-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.wl-ai-actions .wl-btn { min-height: 2.75rem; }
+.wl-ok { color: var(--wl-leaf); }
+.wl-spin { animation: wl-spin 0.9s linear infinite; }
+@keyframes wl-spin { to { transform: rotate(360deg); } }
+.wl-model-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; max-height: 10rem; overflow-y: auto; }
+.wl-model-chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0.35rem 0.7rem; min-height: 2.25rem; border-radius: 999px; border: 1px solid var(--wl-border); background: var(--wl-bg-elevated); color: var(--wl-text); font: inherit; font-size: 0.8rem; cursor: pointer; }
+.wl-model-chip.on { border-color: var(--wl-sky); background: color-mix(in srgb, var(--wl-sky) 14%, var(--wl-bg-elevated)); font-weight: 600; }

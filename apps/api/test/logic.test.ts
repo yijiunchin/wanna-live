@@ -8,7 +8,7 @@ import { buildAllergySummary } from '../src/lib/allergy';
 import { remindersForDay, familyNudges, type CircleSnapshot } from '../src/lib/reminders';
 import { sanitizePreferences } from '../src/lib/preferences';
 import { taipeiToIso, taipeiDate } from '../src/lib/time';
-import { extractDelta, sseData } from '../src/ai/providers';
+import { cleanModel, extractDelta, sseData } from '../src/ai/providers';
 import { buildSystemPrompt } from '../src/ai/prompt';
 import { DEFAULT_SCOPES, seed } from '@wannalive/care';
 
@@ -242,5 +242,16 @@ describe('AI plumbing', () => {
     expect(p).not.toContain('WBC 20');
     const m = buildSystemPrompt({ mode: 'assist-manager', role: 'case_manager', scopes: DEFAULT_SCOPES.case_manager, locale: 'zh-TW', patientName: '小盧', prefs: {}, redFlagHits: [], today: '2026-12-10' });
     expect(m).toContain('給病人的訊息草稿');
+  });
+});
+
+describe('cleanModel', () => {
+  it('keeps real model ids and rejects junk', () => {
+    expect(cleanModel(' anthropic/claude-haiku-5-5 ')).toBe('anthropic/claude-haiku-5-5');
+    expect(cleanModel('meta-llama/llama-3.3-70b-instruct:free')).toBe('meta-llama/llama-3.3-70b-instruct:free');
+    expect(cleanModel('@cf/qwen/qwen3-30b-a3b-fp8')).toBe('@cf/qwen/qwen3-30b-a3b-fp8');
+    expect(cleanModel('')).toBeUndefined();
+    expect(cleanModel('a b')).toBeUndefined();
+    expect(cleanModel('x'.repeat(121))).toBeUndefined();
   });
 });

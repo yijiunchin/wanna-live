@@ -3,7 +3,7 @@ import { streamSSE } from 'hono/streaming';
 import { and, desc, eq } from 'drizzle-orm';
 import * as s from '../db/schema';
 import { AI_NAME, AI_TAG_EN, AI_TAG_ZH, buildSystemPrompt, type ChatMode } from '../ai/prompt';
-import { parseProvider, streamChat, type ChatMsg } from '../ai/providers';
+import { cleanModel, listModels, parseProvider, ProviderError, streamChat, type ChatMsg } from '../ai/providers';
 import type { AppEnv } from '../env';
 import { patientPrefs } from '../lib/circle-data';
 import { newId } from '../lib/crypto';
@@ -69,7 +69,7 @@ ai.post('/chat', async (c) => {
 
   const provider = parseProvider(c.req.header('X-WL-Provider'));
   const key = c.req.header('X-WL-Key') || undefined;
-  const modelOverride = c.req.header('X-WL-Model')?.slice(0, 100) || undefined;
+  const modelOverride = cleanModel(c.req.header('X-WL-Model'));
   const tag = locale === 'en' ? AI_TAG_EN : AI_TAG_ZH;
   const preamble = redFlagPreamble(hits, locale);
 
@@ -98,7 +98,9 @@ ai.post('/chat', async (c) => {
     } catch (e) {
       fallback = true;
       console.error('ai provider failed', provider, e instanceof Error ? e.message.slice(0, 200) : 'unknown');
-      const fb = locale === 'en' ? FALLBACK_EN : FALLBACK_ZH;
+      // 只回報供應商的狀態碼（ProviderError 訊息不含金鑰），方便使用者知道是金鑰還是模型的問題。
+      const why = e instanceof ProviderError ? (locale === 'en' ? `\n\n(Reason: ${e.message.replace('回應', 'returned')}. Check the API key and model in Settings.)` : `\n\n（原因：${e.message}。請到設定檢查 API 金鑰與模型。）`) : '';
+      const fb = (locale === 'en' ? FALLBACK_EN : FALLBACK_ZH) + why;
       text += fb;
       await stream.writeSSE({ event: 'delta', data: JSON.stringify({ text: fb }) });
     }
@@ -116,6 +118,19 @@ ai.post('/chat', async (c) => {
     }
     await stream.writeSSE({ event: 'done', data: JSON.stringify({ id, aiGenerated: true, tag, fallback, model }) });
   });
+});
+
+/** 用使用者的金鑰列出可選模型，也當作「測試連線」。金鑰只放在這次請求的 header。 */
+ai.get('/models', async (c) => {
+  const provider = parseProvider(c.req.query('provider') ?? c.req.header('X-WL-Provider'));
+  const key = c.req.header('X-WL-Key') || undefined;
+  try {
+    return c.json({ provider, models: await listModels(provider, key) });
+  } catch (e) {
+    const status = e instanceof ProviderError ? e.status : 502;
+    const message = e instanceof ProviderError ? e.message : 'provider unreachable';
+    return c.json({ error: { code: 'provider', status, message } }, 502);
+  }
 });
 
 /** 對話紀錄（只看自己在該圈子的）。 */

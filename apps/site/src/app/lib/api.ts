@@ -220,16 +220,38 @@ function parseScopes(s: unknown, role: Role): Scope[] {
 // ---- AI 串流 ----
 export type Provider = 'workers-ai' | 'openrouter' | 'anthropic' | 'openai' | 'gemini';
 export const PROVIDERS: Provider[] = ['workers-ai', 'openrouter', 'anthropic', 'openai', 'gemini'];
-export function aiSettings(): { provider: Provider; key: string } {
+/** 各供應商建議的模型（使用者也可以按「載入可用模型」拿到自己帳號實際能用的清單，或自行輸入）。 */
+export const SUGGESTED_MODELS: Record<Provider, string[]> = {
+  'workers-ai': ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-4-scout-17b-16e-instruct', '@cf/qwen/qwen3-30b-a3b-fp8', '@cf/mistralai/mistral-small-3.1-24b-instruct'],
+  openrouter: ['openrouter/auto', 'anthropic/claude-haiku-5-5', 'anthropic/claude-sonnet-5-5', 'google/gemini-2.5-flash', 'openai/gpt-4o-mini'],
+  anthropic: ['claude-haiku-5-5', 'claude-sonnet-5-5', 'claude-opus-5-5'],
+  openai: ['gpt-4o-mini', 'gpt-4o', 'gpt-4.1-mini'],
+  gemini: ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'],
+};
+const modelKey = (p: Provider) => `wl-ai-model:${p}`;
+export function aiModelFor(p: Provider): string { try { return localStorage.getItem(modelKey(p)) ?? ''; } catch { return ''; } }
+export function aiSettings(): { provider: Provider; key: string; model: string } {
   try {
-    return { provider: (localStorage.getItem('wl-ai-provider') as Provider) || 'workers-ai', key: localStorage.getItem('wl-ai-key') ?? '' };
-  } catch { return { provider: 'workers-ai', key: '' }; }
+    const provider = (localStorage.getItem('wl-ai-provider') as Provider) || 'workers-ai';
+    return { provider, key: localStorage.getItem('wl-ai-key') ?? '', model: aiModelFor(provider) };
+  } catch { return { provider: 'workers-ai', key: '', model: '' }; }
 }
-export function saveAiSettings(provider: Provider, key: string) {
+export function saveAiSettings(provider: Provider, key: string, model = '') {
   try {
     localStorage.setItem('wl-ai-provider', provider);
     if (key) localStorage.setItem('wl-ai-key', key); else localStorage.removeItem('wl-ai-key');
+    if (model.trim()) localStorage.setItem(modelKey(provider), model.trim()); else localStorage.removeItem(modelKey(provider));
   } catch {}
+}
+export interface ModelInfo { id: string; name?: string }
+/** 用目前填的金鑰向後端要可用模型清單；同時當作「測試連線」。 */
+export async function fetchAiModels(provider: Provider, key: string): Promise<ModelInfo[]> {
+  const headers: Record<string, string> = { 'X-WL-Provider': provider };
+  if (key) headers['X-WL-Key'] = key;
+  const res = await fetch(`/api/ai/models?provider=${provider}`, { credentials: 'same-origin', headers });
+  const j = (await res.json().catch(() => ({}))) as { models?: ModelInfo[]; error?: { status?: number; message?: string } };
+  if (!res.ok || !j.models) throw new ApiError(j.error?.status ?? res.status, 'provider', j.error?.message ?? res.statusText);
+  return j.models;
 }
 
 /** 從 SSE 的單一 data 行抽出文字，相容 Workers AI、OpenAI 與自訂格式。 */
@@ -255,9 +277,10 @@ export async function streamChat(
 ): Promise<ChatStreamResult> {
   const runOffline = async () => { setOffline(true); await offlineChat(b, onDelta, signal); return { offline: true }; };
   if (isDemo() && offline) return runOffline();
-  const { provider, key } = aiSettings();
+  const { provider, key, model } = aiSettings();
   const headers: Record<string, string> = { 'content-type': 'application/json', accept: 'text/event-stream' };
   if (provider !== 'workers-ai' && key) { headers['X-WL-Provider'] = provider; headers['X-WL-Key'] = key; }
+  if (model && (provider === 'workers-ai' || key)) headers['X-WL-Model'] = model;
   let res: Response;
   try {
     res = await fetch('/api/ai/chat', {

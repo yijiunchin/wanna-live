@@ -17,10 +17,59 @@ export interface ChatMsg {
 export const DEFAULT_WORKERS_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 export const DEFAULT_MODELS: Record<Exclude<ProviderId, 'workers-ai'>, string> = {
   openrouter: 'meta-llama/llama-3.3-70b-instruct:free',
-  anthropic: 'claude-haiku-4-5',
+  anthropic: 'claude-haiku-5-5',
   openai: 'gpt-4o-mini',
   gemini: 'gemini-2.5-flash',
 };
+
+/** 使用者可在設定頁選的 Workers AI 模型（白名單，避免任意呼叫高成本模型）。 */
+export const WORKERS_MODELS: { id: string; name: string }[] = [
+  { id: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', name: 'Llama 3.3 70B（預設）' },
+  { id: '@cf/meta/llama-4-scout-17b-16e-instruct', name: 'Llama 4 Scout 17B' },
+  { id: '@cf/qwen/qwen3-30b-a3b-fp8', name: 'Qwen3 30B A3B' },
+  { id: '@cf/mistralai/mistral-small-3.1-24b-instruct', name: 'Mistral Small 3.1 24B' },
+];
+
+/** 清理使用者填的模型 ID：只留常見字元，過長或空白回傳 undefined。 */
+export function cleanModel(v: string | undefined): string | undefined {
+  const m = (v ?? '').trim();
+  if (!m || m.length > 120 || !/^[\w@./:+-]+$/.test(m)) return undefined;
+  return m;
+}
+
+export interface ModelInfo { id: string; name?: string }
+
+/** 用使用者自己的金鑰列出可用模型；金鑰不寫入日誌。 */
+export async function listModels(provider: ProviderId, key?: string): Promise<ModelInfo[]> {
+  if (provider === 'workers-ai') return WORKERS_MODELS;
+  if (provider === 'openrouter') {
+    const res = await fetch('https://openrouter.ai/api/v1/models', { headers: key ? { Authorization: `Bearer ${key}` } : {} });
+    if (!res.ok) throw new ProviderError(res.status, `openrouter 回應 ${res.status}`);
+    const j = (await res.json()) as { data?: { id: string; name?: string }[] };
+    const all = (j.data ?? []).map((m) => ({ id: m.id, name: m.name }));
+    return [...all.filter((m) => m.id.endsWith(':free')), ...all.filter((m) => !m.id.endsWith(':free'))];
+  }
+  if (!key) throw new ProviderError(400, '需要 API 金鑰');
+  if (provider === 'openai') {
+    const res = await fetch('https://api.openai.com/v1/models', { headers: { Authorization: `Bearer ${key}` } });
+    if (!res.ok) throw new ProviderError(res.status, `openai 回應 ${res.status}`);
+    const j = (await res.json()) as { data?: { id: string }[] };
+    const skip = /embed|tts|whisper|dall-e|image|audio|realtime|transcribe|moderation|search|davinci|babbage|codex|computer/;
+    return (j.data ?? []).map((m) => m.id).filter((id) => /^(gpt|o\d|chatgpt)/.test(id) && !skip.test(id)).sort().reverse().map((id) => ({ id }));
+  }
+  if (provider === 'anthropic') {
+    const res = await fetch('https://api.anthropic.com/v1/models?limit=100', { headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01' } });
+    if (!res.ok) throw new ProviderError(res.status, `anthropic 回應 ${res.status}`);
+    const j = (await res.json()) as { data?: { id: string; display_name?: string }[] };
+    return (j.data ?? []).map((m) => ({ id: m.id, name: m.display_name }));
+  }
+  const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': key } });
+  if (!res.ok) throw new ProviderError(res.status, `gemini 回應 ${res.status}`);
+  const j = (await res.json()) as { models?: { name: string; displayName?: string; supportedGenerationMethods?: string[] }[] };
+  return (j.models ?? [])
+    .filter((m) => m.supportedGenerationMethods?.includes('generateContent') && /gemini/.test(m.name) && !/embedding|image|tts|audio/.test(m.name))
+    .map((m) => ({ id: m.name.replace(/^models\//, ''), name: m.displayName }));
+}
 
 export function parseProvider(h: string | undefined): ProviderId {
   const v = (h ?? '').trim().toLowerCase();
@@ -109,7 +158,8 @@ export async function streamChat(o: StreamOpts): Promise<{ model: string; stream
   const maxTokens = o.maxTokens ?? 900;
   if (o.provider === 'workers-ai') {
     if (!o.ai) throw new ProviderError(500, 'Workers AI 未綁定');
-    const model = o.workersModel || DEFAULT_WORKERS_MODEL;
+    const picked = o.model && WORKERS_MODELS.some((m) => m.id === o.model) ? o.model : undefined;
+    const model = picked || o.workersModel || DEFAULT_WORKERS_MODEL;
     const out = (await (o.ai as unknown as { run: (m: string, i: unknown) => Promise<unknown> }).run(model, { messages: o.messages, stream: true, max_tokens: maxTokens })) as ReadableStream<Uint8Array>;
     return { model, stream: fromSse('workers-ai', out) };
   }
