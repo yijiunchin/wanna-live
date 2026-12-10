@@ -10,7 +10,7 @@ sidebar:
 
 ## Context and problem statement
 
-Demo mode needs a treatment history. Made-up data is easy but often unrealistic: the timeline is too tidy, the medications too simple, and the real problems don't show. For example, Lu's discharge prescription listed allergies as "none; unknown", yet his own hand-drawn timeline showed that both whole-body allergic reactions came the day after long-acting G-CSF injections. Only real data reveals problems like this.
+Demo mode needs a treatment history. Made-up data is easy but often unrealistic: the timeline is too tidy, the medications too simple, and the real problems don't show. For example, Lu's own hand-drawn timeline showed that both whole-body allergic reactions came the day after long-acting G-CSF injections. Because a transplant was coming and his allergens would change afterwards, the reactions never went into his chart; they existed only on his paper. Only real data reveals problems like this.
 
 Medical records are also highly sensitive personal data. What data should the demo use?
 

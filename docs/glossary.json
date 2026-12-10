@@ -411,5 +411,16 @@
     ],
     "explanation_zh": "幹細胞輸入身體的那一天記為 D0，之後的日子寫成 D+1、D+2⋯⋯，之前寫成 D-1、D-2，方便對照血球變化。",
     "explanation_en": "The day stem cells are infused is called D0; days after are D+1, D+2 and so on, days before are D-1, D-2, which makes blood-count changes easy to line up."
+  },
+  {
+    "id": "anaphylaxis",
+    "term_zh": "過敏性休克",
+    "term_en": "anaphylaxis",
+    "aliases": [
+      "休克性過敏",
+      "Anaphylaxis"
+    ],
+    "explanation_zh": "最嚴重的一種過敏反應，會在短時間內影響全身，可能出現血壓下降、喘不過氣、喉嚨腫，需要立刻急救。",
+    "explanation_en": "The most severe kind of allergic reaction. It affects the whole body within minutes and can cause a drop in blood pressure, trouble breathing or a swollen throat. It needs emergency treatment right away."
   }
 ]

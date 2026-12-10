@@ -6,7 +6,7 @@
 
 <p align="center">
   Lu (a pseudonym) is on our team. Lu had a stem cell transplant on 11 March 2026.<br>
-  During chemotherapy Lu had two whole-body allergic reactions, yet the allergy field on the discharge prescription still read "none; unknown".<br>
+  During chemotherapy Lu had two whole-body allergic reactions. A transplant was coming and his allergens would change afterwards, so the reactions never went into his chart. They lived only on a page he drew by hand.<br>
   WannaLive is so the next family doesn't have to remember everything on their own.
 </p>
 

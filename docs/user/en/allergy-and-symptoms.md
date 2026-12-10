@@ -5,7 +5,9 @@ sidebar:
   order: 6
 ---
 
-Lu broke out in hives all over his body twice, both times the day after an injection of long-acting G-CSF. He only spotted the pattern by drawing a timeline by hand. Yet the allergy field on his discharge prescription still read "none; unknown".
+Lu broke out in hives all over his body twice, both times the day after an injection of long-acting G-CSF. He only spotted the pattern by drawing a timeline by hand. As Lu explains it, a transplant was coming and his allergens would change afterwards, so these reactions never went into his chart. His doctor's advice: they're fine as long as they aren't anaphylaxis.
+
+What the chart doesn't keep, you can keep yourself.
 
 :::note
 WannaLive is under active development. This page follows the interface contract (`CONTRACT.md`); screens may change.
