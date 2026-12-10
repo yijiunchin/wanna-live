@@ -85,8 +85,7 @@ function splitText(value, matcher, seen, locale) {
   const out = [];
   let last = 0;
   matcher.regex.lastIndex = 0;
-  let m;
-  while ((m = matcher.regex.exec(value))) {
+  for (let m = matcher.regex.exec(value); m; m = matcher.regex.exec(value)) {
     const entry = matcher.bySurface.get(m[0]);
     if (!entry || seen.has(entry.id)) continue;
     seen.add(entry.id);

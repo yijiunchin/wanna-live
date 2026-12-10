@@ -65,7 +65,7 @@ export function simulateDaily(
   const plan: TopUp[] = [];
   if (paid) plan.push({ d: 0, amount: paid, before: u, after: funded });
   for (let i = 0; i < days.length; i++) {
-    const entries = (days[i] ?? []).filter((t) => !options || options[t[0]] !== false);
+    const entries = (days[i] ?? []).filter((t) => options?.[t[0]] !== false);
     const net = entries.reduce((s, t) => s + t[1], 0) + (i + 1 === shockDay ? shock : 0);
     raw -= net;
     funded -= net;

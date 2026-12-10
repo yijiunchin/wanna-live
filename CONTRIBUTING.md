@@ -28,7 +28,7 @@
 
 1. 標題沿用 commit 格式。
 2. 說明要寫：改了什麼、為什麼、怎麼驗證（貼上指令與結果）。
-3. CI 必須通過：`pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build`。
+3. CI 必須通過：`pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build`，而且全專案行覆蓋率不能低於 85%（`pnpm coverage --min 85`）。
 
 本地的 git hooks 由 lefthook 管理，`pnpm install` 會自動安裝：
 

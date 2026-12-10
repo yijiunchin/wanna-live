@@ -9,7 +9,8 @@
     "typecheck": "turbo run typecheck",
     "lint": "biome lint",
     "deploy": "pnpm build && pnpm --filter @wannalive/api run deploy",
-    "prepare": "lefthook install"
+    "prepare": "lefthook install",
+    "coverage": "node scripts/coverage.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",

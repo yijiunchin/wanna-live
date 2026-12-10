@@ -85,6 +85,7 @@ pnpm dev       # start each app's dev server through turbo
 pnpm build     # build all apps, then assemble dist/public with scripts/assemble.mjs
 pnpm test      # run all tests
 pnpm lint      # check the code with Biome
+pnpm coverage  # run every test and combine coverage across packages
 pnpm deploy    # build, then deploy the apps/api Worker with wrangler (needs Cloudflare access)
 ```
 

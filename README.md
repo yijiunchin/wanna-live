@@ -85,6 +85,7 @@ pnpm dev       # 以 turbo 同時啟動各 app 的開發伺服器
 pnpm build     # 建置全部 app，並用 scripts/assemble.mjs 組成 dist/public
 pnpm test      # 執行所有測試
 pnpm lint      # 用 Biome 檢查程式碼
+pnpm coverage  # 跑全部測試並合併各套件的覆蓋率
 pnpm deploy    # 建置後以 wrangler 部署 apps/api 的 Worker（需要 Cloudflare 權限）
 ```
 

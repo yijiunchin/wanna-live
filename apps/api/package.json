@@ -10,7 +10,8 @@
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
     "db:migrate:remote": "wrangler d1 migrations apply wannalive-db --remote",
-    "db:migrate:local": "wrangler d1 migrations apply wannalive-db --local"
+    "db:migrate:local": "wrangler d1 migrations apply wannalive-db --local",
+    "coverage": "vitest run --coverage"
   },
   "dependencies": {
     "@wannalive/care": "workspace:*",
@@ -20,6 +21,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20241205.0",
+    "@vitest/coverage-v8": "2.1.9",
     "drizzle-kit": "^0.30.0",
     "typescript": "^5.7.0",
     "vitest": "^2.1.0",

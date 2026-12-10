@@ -50,3 +50,6 @@ dist/
 .DS_Store
 deliverables/video/*.webm
 .claude/worktrees/
+
+# Test coverage reports
+coverage/

@@ -3,7 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "astro dev", "build": "astro build", "typecheck": "astro check", "test": "vitest run --passWithNoTests" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "typecheck": "astro check",
+    "test": "vitest run --passWithNoTests",
+    "coverage": "vitest run --passWithNoTests --coverage"
+  },
   "dependencies": {
     "@astrojs/react": "^4.1.0",
     "@wannalive/brand": "workspace:*",
@@ -16,5 +22,15 @@
     "react-dom": "^19.0.0",
     "recharts": "^2.15.0"
   },
-  "devDependencies": { "@astrojs/check": "^0.9.4", "@testing-library/dom": "^10.4.2", "@testing-library/react": "^16.3.3", "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0", "happy-dom": "^21.0.4", "typescript": "^5.7.0", "vitest": "^2.1.0" }
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitest/coverage-v8": "2.1.9",
+    "happy-dom": "^21.0.4",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
 }
