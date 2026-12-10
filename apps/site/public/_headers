@@ -1,0 +1,13 @@
+# 靜態頁面的安全標頭（Cloudflare Workers Static Assets 會讀這個檔，檔案本身不會被公開）。
+# /api/* 由 Worker 自己加標頭，見 apps/api/src/index.ts。
+# script-src 需要 'unsafe-inline'：Astro 與 Starlight 會輸出內嵌 script；
+# 'wasm-unsafe-eval' 給文件站搜尋（Pagefind 用 WebAssembly）；簡報用 Google Fonts。
+# connect-src 'self'：頁面只能連回自己的 /api，即使被注入程式碼也送不出本機存的 AI 金鑰。
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
