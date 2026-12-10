@@ -5,8 +5,8 @@
 </p>
 
 <p align="center">
-  Chen (a pseudonym) is on our team. He had a stem cell transplant on 11 March 2026.<br>
-  During chemotherapy he had two whole-body allergic reactions, yet the allergy field on his discharge prescription still read "none; unknown".<br>
+  Chen (a pseudonym) is on our team. Chen had a stem cell transplant on 11 March 2026.<br>
+  During chemotherapy Chen had two whole-body allergic reactions, yet the allergy field on the discharge prescription still read "none; unknown".<br>
   WannaLive is so the next family doesn't have to remember everything on their own.
 </p>
 
@@ -99,8 +99,8 @@ Docs source lives in `docs/` and is synced into Starlight on every dev or build 
 
 ## Data and model limitations
 
-- The demo data covers one patient: Chen's (a pseudonym) Ph+ ALL treatment. Medicine rules, food restrictions and red-flag symptoms come from his hospital's leaflets and **do not represent other conditions or other hospitals' instructions**.
-- Chen reports that his maintenance targeted drug costs over NT$2,000 a day. This is **not yet backed by a receipt or the NHI drug price**, so the amount field in the seed data is left empty.
+- The demo data covers one patient: Chen's (a pseudonym) Ph+ ALL treatment. Medicine rules, food restrictions and red-flag symptoms come from the hospital's leaflets and **do not represent other conditions or other hospitals' instructions**.
+- Chen reports that the maintenance targeted drug costs over NT$2,000 a day. This is **not yet backed by a receipt or the NHI drug price**, so the amount field in the seed data is left empty.
 - The cost estimate is a cash-flow projection; its results depend on the numbers you enter. The probability weights in the earlier R model are demo settings and have not been calibrated against data from Taiwanese ALL families.
 - AI replies can be wrong, and quality varies between the free default model and any model you bring your own key for.
 
