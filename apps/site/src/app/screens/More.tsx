@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react';
-import { CalendarSearch, ChevronRight, FileJson, KeyRound, FlaskConical, Lock, MessageCircleHeart, ShieldAlert, Wallet, type LucideIcon } from 'lucide-react';
+import { BookOpen, CalendarSearch, ChevronRight, ExternalLink, FileJson, KeyRound, FlaskConical, Lock, MessageCircleHeart, ShieldAlert, Wallet, type LucideIcon } from 'lucide-react';
 import type { Scope } from '@wannalive/care';
 import { useI18n, type DictKey } from '../i18n';
 import { href } from '../lib/router';
@@ -17,7 +17,7 @@ const ITEMS: { path: string; key: DictKey; desc: DictKey; icon: LucideIcon; tone
 ];
 
 export default function More() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const s = useSession();
   const reduce = useReducedMotion();
   return (
@@ -36,6 +36,13 @@ export default function More() {
             </motion.li>
           );
         })}
+        <motion.li variants={rise}>
+          <motion.a href={lang === 'en' ? '/docs/en/user/quick-start/' : '/docs/user/quick-start/'} target="_blank" rel="noopener" className="wl-more-item" style={{ ['--tone' as string]: 'var(--wl-sky)' }} whileHover={reduce ? undefined : { x: 4 }}>
+            <span className="wl-tint-icon"><BookOpen size={22} aria-hidden="true" /></span>
+            <span className="wl-more-text"><span className="wl-strong">{t('userGuide')}</span><span className="wl-muted wl-small">{t('newTab')}</span></span>
+            <ExternalLink size={18} aria-hidden="true" />
+          </motion.a>
+        </motion.li>
       </motion.ul>
     </Page>
   );

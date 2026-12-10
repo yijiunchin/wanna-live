@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Languages, Monitor, Moon, Settings, Sun } from 'lucide-react';
+import { BookOpen, Languages, Monitor, Moon, Settings, Sun } from 'lucide-react';
 import { href, useHashPath } from '../lib/router';
 import { useI18n } from '../i18n';
 import { applyTheme, initialTheme, type ThemePref } from '../lib/prefs';
@@ -28,6 +28,9 @@ export default function HeaderControls({ showSettings = false }: { showSettings?
   const themeName = t(theme === 'light' ? 'themeLight' : theme === 'dark' ? 'themeDark' : 'themeSystem');
   return (
     <div className="wl-controls">
+      <a className="wl-chip-btn" href={lang === 'en' ? '/docs/en/user/quick-start/' : '/docs/user/quick-start/'} target="_blank" rel="noopener" title={t('newTab')}>
+        <BookOpen size={16} aria-hidden="true" /><span>{t('userGuide')}</span>
+      </a>
       <button className="wl-chip-btn" onClick={() => setLang(lang === 'zh-TW' ? 'en' : 'zh-TW')} aria-label={t('langLabel')} lang={lang === 'zh-TW' ? 'en' : 'zh-TW'}>
         <Languages size={16} aria-hidden="true" /><span>{t('langToggle')}</span>
       </button>

@@ -18,7 +18,7 @@ const zh = {
   langSwitch: { zh: '中文', en: 'EN', label: '語言' },
   hero: {
     eyebrow: '口袋裡的 AI 個案管理師',
-    title: ['想活下去的​每一天，', '都有人記得。'],
+    title: ['想活下去的​每一天', '都有人記得'],
     sub: 'WannaLive 替病人記住每顆藥、每一餐和每一次過敏，再把家人、朋友、個管師和醫師連成一個照護圈。',
     principle: 'AI 負責記得、提醒、翻譯；情感永遠來自真人。',
     scroll: '往下看小盧的一年',
