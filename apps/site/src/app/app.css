@@ -515,3 +515,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .wl-transfer-list input { width: 20px; height: 20px; flex: none; accent-color: var(--wl-sunrise-strong); }
 .wl-transfer .wl-btn { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
 .wl-transfer .is-disabled { opacity: 0.6; pointer-events: none; }
+
+/* 今天頁骨架：資料到之前先畫出版型 */
+.wl-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wl-skel-card { display: grid; gap: 10px; min-height: 120px; align-content: start; }
+.wl-skel { display: block; border-radius: 8px; background: linear-gradient(90deg, color-mix(in oklab, var(--wl-ink, #333) 7%, transparent) 25%, color-mix(in oklab, var(--wl-ink, #333) 13%, transparent) 50%, color-mix(in oklab, var(--wl-ink, #333) 7%, transparent) 75%); background-size: 200% 100%; animation: wl-shimmer 1.3s ease-in-out infinite; }
+.wl-skel-title { height: 18px; width: 45%; }
+.wl-skel-line { height: 12px; width: 90%; margin: 0; }
+.wl-skel-line.short { width: 60%; }
+.wl-hero .wl-skel-line { width: 70%; height: 14px; margin-top: 10px; }
+@keyframes wl-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .wl-skel { animation: none; } }

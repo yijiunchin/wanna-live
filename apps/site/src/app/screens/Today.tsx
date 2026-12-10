@@ -10,7 +10,7 @@ import { api, type Overview, type ScheduleItem } from '../lib/api';
 import { DEMO_CIRCLE_ID, DIAGNOSED_ON } from '../lib/offline';
 import { href, navigate } from '../lib/router';
 import { useAsync, useSession } from '../lib/session';
-import { Card, ErrorNote, Loading, Page, Sheet, rise } from '../components/ui';
+import { Card, ErrorNote, Page, Sheet, rise } from '../components/ui';
 import { WallCard } from './Wall';
 import { StageNextCard } from '../components/StageSetup';
 import DocLink from '../components/DocLink';
@@ -59,18 +59,58 @@ function withDishes(items: ScheduleItem[], menu: Meal[], en: boolean): (Schedule
   });
 }
 
+type TodayData = [Awaited<ReturnType<typeof api.overview>>, Awaited<ReturnType<typeof api.schedule>> | null];
+
+function readCache<T>(key: string): T | undefined {
+  try { const v = sessionStorage.getItem(key); return v ? (JSON.parse(v) as T) : undefined; } catch { return undefined; }
+}
+function writeCache(key: string, v: unknown) {
+  try { sessionStorage.setItem(key, JSON.stringify(v)); } catch { /* 空間不足就不快取 */ }
+}
+
+/** 第一次載入時的骨架：先把頁面版型畫出來，資料到了再換上。 */
+function TodaySkeleton() {
+  const { t, lang } = useI18n();
+  const s = useSession();
+  const h = new Date().getHours();
+  return (
+    <Page className="wl-today">
+      <section className="wl-hero">
+        <div className="wl-hero-glow" aria-hidden="true" />
+        <h1>{t(h < 11 ? 'goodMorning' : h < 18 ? 'goodAfternoon' : 'goodEvening')}{lang === 'en' ? ', ' : '，'}{s.user.displayName}</h1>
+        <p className="wl-skel wl-skel-line" aria-hidden="true" />
+      </section>
+      <p className="wl-visually-hidden" role="status">{t('loading')}</p>
+      <div className="wl-grid" aria-hidden="true">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="wl-card wl-skel-card">
+            <span className="wl-skel wl-skel-title" />
+            <span className="wl-skel wl-skel-line" />
+            <span className="wl-skel wl-skel-line short" />
+          </div>
+        ))}
+      </div>
+    </Page>
+  );
+}
+
 export default function Today() {
   const { t, lang } = useI18n();
   const s = useSession();
   const cid = s.circle?.id ?? DEMO_CIRCLE_ID;
   const date = todayISO();
+  const cacheKey = `wl-today-cache:${cid}:${date}:${lang}`;
   const data = useAsync(() => Promise.all([api.overview(cid), api.schedule(cid, date).catch(() => null)]), [cid, date, lang]);
   const [redOpen, setRedOpen] = useState(false);
   const menu = useMenu(cid, date);
+  // 先顯示上次的資料（同一天、同一個照護圈），背景再更新；第一次載入則先畫骨架。
+  const cached = useMemo(() => readCache<TodayData>(cacheKey), [cacheKey]);
+  useEffect(() => { if (data.data) writeCache(cacheKey, data.data); }, [cacheKey, data.data]);
+  const view = data.data ?? cached;
 
-  if (data.loading && !data.data) return <Loading />;
-  if (data.error || !data.data) return <ErrorNote onRetry={data.reload} />;
-  const [ov, sched] = data.data;
+  if (!view && data.error) return <ErrorNote onRetry={data.reload} />;
+  if (!view) return <TodaySkeleton />;
+  const [ov, sched] = view;
   const items = withDishes(sched?.items ?? [...(ov.today?.meds ?? []), ...(ov.today?.meals ?? []), ...(ov.today?.appointments ?? [])]
     .sort((a, b) => a.time.localeCompare(b.time)), menu, lang === 'en');
 
