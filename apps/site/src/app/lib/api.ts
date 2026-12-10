@@ -98,6 +98,8 @@ async function request<T>(method: string, path: string, body?: unknown, demoOver
   if (!res.ok) {
     if (demo && res.status === 404) { setOffline(true); return normalize<T>(await offlineHandle(method, path, body)); }
     const err = (data as { error?: { code?: string; message?: string } })?.error;
+    // 登入已失效（例如在別的視窗登出）：通知 App 回到登入頁。登入、註冊本身的 401 不算。
+    if (res.status === 401 && !path.startsWith('/auth/') && path !== '/me') window.dispatchEvent(new CustomEvent('wl-unauthorized'));
     throw new ApiError(res.status, err?.code ?? 'http', err?.message ?? res.statusText);
   }
   return normalize<T>(data);

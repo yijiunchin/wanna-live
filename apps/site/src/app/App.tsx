@@ -56,6 +56,19 @@ function Gate() {
     api.me().then(setMe, () => setMe(null));
   }, []);
   useEffect(load, [load]);
+  // 在別的視窗登出後：任何 API 回 401，或切回這個視窗時發現沒有登入，就回到登入頁。
+  useEffect(() => {
+    const signedOut = () => { setMe(null); navigate('/today'); };
+    const recheck = () => { if (document.visibilityState === 'visible') api.me().then(setMe, signedOut); };
+    window.addEventListener('wl-unauthorized', signedOut);
+    document.addEventListener('visibilitychange', recheck);
+    window.addEventListener('focus', recheck);
+    return () => {
+      window.removeEventListener('wl-unauthorized', signedOut);
+      document.removeEventListener('visibilitychange', recheck);
+      window.removeEventListener('focus', recheck);
+    };
+  }, []);
 
   const session = useMemo<Session | null>(() => {
     if (!me) return null;

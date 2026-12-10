@@ -10,6 +10,7 @@ import { api, type Overview, type ScheduleItem } from '../lib/api';
 import { DEMO_CIRCLE_ID, DIAGNOSED_ON } from '../lib/offline';
 import { href, navigate } from '../lib/router';
 import { useAsync, useSession } from '../lib/session';
+import { loadStage } from '../lib/stage';
 import { Card, ErrorNote, Page, Sheet, rise } from '../components/ui';
 import { WallCard } from './Wall';
 import { StageNextCard } from '../components/StageSetup';
@@ -120,6 +121,9 @@ export default function Today() {
   const alias = (lang === 'en' ? ov.patient?.aliasEn : ov.patient?.alias) || (lang === 'en' ? 'Lu' : '小盧');
   const diagnosedOn = ov.patient?.diagnosedOn ?? (s.circle?.id === DEMO_CIRCLE_ID ? DIAGNOSED_ON : undefined);
   const dayN = diagnosedOn ? daysSince(diagnosedOn) : null;
+  // 移植日（D0）：使用者設定的階段優先，示範圈用小盧的 D0。天數與「歷程」頁的 D+N 一致。
+  const txOn = loadStage(s.user.id)?.transplantOn ?? (s.circle?.id === DEMO_CIRCLE_ID ? seed.bloodCounts.transplantDay0 : undefined);
+  const txN = txOn && txOn <= date ? Math.round((Date.parse(date) - Date.parse(txOn)) / 86_400_000) : null;
   const heroLine: Record<string, string> = {
     patient: t('patientHero'), family: t('familyHero'), friend: t('friendHero'),
     case_manager: t('cmHero'), doctor: t('doctorHero'), caregiver: t('caregiverHero'),
@@ -131,7 +135,7 @@ export default function Today() {
     <Page className="wl-today">
       <motion.section className="wl-hero" variants={rise}>
         <div className="wl-hero-glow" aria-hidden="true" />
-        {dayN !== null && <p className="wl-eyebrow">{t('dayOfJourney', { n: dayN })}</p>}
+        {dayN !== null && <p className="wl-eyebrow">{txN !== null ? t('dayOfJourneyTx', { tx: txN, n: dayN }) : t('dayOfJourney', { n: dayN })}</p>}
         <h1>{greet}{lang === 'en' ? ', ' : '，'}{s.user.displayName}</h1>
         <p className="wl-hero-line">{heroLine[role]}</p>
         <DocLink />
