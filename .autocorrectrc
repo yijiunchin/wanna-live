@@ -1,0 +1,27 @@
+# AutoCorrect 設定：中英文、數字之間加空白，全形標點。
+# https://github.com/huacnlee/autocorrect
+rules:
+  space-word: 1
+  space-punctuation: 1
+  space-bracket: 1
+  space-backticks: 1
+  fullwidth: 1
+  no-space-fullwidth: 1
+  halfwidth-word: 1
+  halfwidth-punctuation: 1
+  spellcheck: 0
+textRules:
+  # 品牌與化名：保持原樣
+  WannaLive: 0
+  Ph+ ALL: 0
+spellcheck:
+  words:
+    - WannaLive
+    - Starlight
+    - Cloudflare
+    - Workers AI
+    - GitHub
+    - TypeScript
+    - JavaScript
+fileTypes:
+  "*.mdx": markdown

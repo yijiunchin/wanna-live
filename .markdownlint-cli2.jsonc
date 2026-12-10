@@ -1,0 +1,21 @@
+{
+  // Markdown 檢查規則。文件以中文為主，長行與行內 HTML（README 的置中標題、徽章）都允許。
+  "config": {
+    "default": true,
+    "MD013": false, // 行長：中文段落不折行
+    "MD033": false, // 行內 HTML：README hero、<details> 等
+    "MD041": false, // 首行標題：Starlight 用 frontmatter title；CLAUDE.md 只有 @AGENTS.md
+    "MD024": { "siblings_only": true }, // 中英雙語、ADR 的重複小標題
+    "MD036": false, // 強調當標題：FAQ 常用粗體問句
+    "MD060": false // 表格欄寬對齊：中文全形寬度會誤判
+  },
+  "ignores": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "apps/docs/src/content/docs/**",
+    "packages/finance/reference/**",
+    "aidlc/**",
+    "deliverables/**",
+    "CHANGELOG.md"
+  ]
+}

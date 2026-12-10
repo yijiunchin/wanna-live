@@ -1,0 +1,11 @@
+# 由 scripts/sync-content.mjs 從 repo 根目錄 docs/ 同步而來，不要手改
+src/content/docs/user/
+src/content/docs/tech/
+src/content/docs/en/user/
+src/content/docs/en/tech/
+public/assets/
+dist/
+.astro/
+src/assets/logo.svg
+src/assets/logo-mark.svg
+public/favicon.svg

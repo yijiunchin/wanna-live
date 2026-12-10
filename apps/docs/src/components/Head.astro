@@ -1,0 +1,39 @@
+---
+// 覆寫 Starlight 的 Head：保留預設內容，再加上
+// 1. 主題同步：WannaLive 全站用 localStorage['wl-theme']，Starlight 用 ['starlight-theme']。
+// 2. Mermaid 與名詞提示框的瀏覽器端腳本。
+import Default from '@astrojs/starlight/components/Head.astro';
+---
+
+<script is:inline>
+  (() => {
+    try {
+      const wl = localStorage.getItem('wl-theme');
+      if ((wl === 'light' || wl === 'dark') && !localStorage.getItem('starlight-theme')) {
+        localStorage.setItem('starlight-theme', wl);
+      }
+    } catch {}
+  })();
+</script>
+<Default {...Astro.props} />
+
+<script>
+  import { initMermaid } from '../scripts/mermaid';
+  import { initTerms } from '../scripts/terms';
+
+  // 使用者在 Starlight 切換主題時，同步寫回 wl-theme，讓產品網站與 App 也一致。
+  const syncTheme = () => {
+    try {
+      const st = localStorage.getItem('starlight-theme');
+      if (st === 'light' || st === 'dark') localStorage.setItem('wl-theme', st);
+      else localStorage.removeItem('wl-theme');
+    } catch {}
+  };
+  new MutationObserver(syncTheme).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
+
+  initMermaid();
+  initTerms();
+</script>

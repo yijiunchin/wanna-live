@@ -1,0 +1,37 @@
+---
+title: WannaLive Docs
+description: WannaLive is an AI case manager in your pocket, plus a care circle that walks through treatment with you. User guides and technical docs.
+template: splash
+hero:
+  title: Treatment is a long road. You don't have to remember everything alone.
+  tagline: WannaLive is an AI case manager in your pocket and a care circle where family, friends and your care team look after you together.
+  image:
+    file: ../../../assets/logo-mark.svg
+  actions:
+    - text: Quick start
+      link: /docs/en/user/quick-start/
+      icon: right-arrow
+    - text: Technical docs
+      link: /docs/en/tech/architecture/
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Start here
+
+<CardGrid>
+  <LinkCard title="Quick start" description="Try demo mode with the care circle of Chen (a pseudonym) in one click." href="/docs/en/user/quick-start/" />
+  <LinkCard title="Create a care circle and invite family" description="Decide who sees what, then bring family in with an invite code." href="/docs/en/user/care-circle/" />
+  <LinkCard title="Medication reminders and missed doses" description="On-time reminders, with the hospital leaflet's missed-dose rules close at hand." href="/docs/en/user/medication-reminders/" />
+  <LinkCard title="Chat with the AI case manager" description="What the AI can and can't do, and how to bring your own key." href="/docs/en/user/ai-case-manager/" />
+</CardGrid>
+
+## For developers
+
+<CardGrid>
+  <LinkCard title="Architecture" description="One Cloudflare Worker serves the site, app, docs and API." href="/docs/en/tech/architecture/" />
+  <LinkCard title="API reference" description="Every endpoint, as specified in CONTRACT.md." href="/docs/en/tech/api-reference/" />
+  <LinkCard title="AI design and safety" description="Red-flag precheck, no-diagnosis policy and key handling." href="/docs/en/tech/ai-safety/" />
+  <LinkCard title="Architecture decision records" description="Why we chose what we chose." href="/docs/en/tech/adr/" />
+</CardGrid>

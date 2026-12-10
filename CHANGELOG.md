@@ -1,0 +1,22 @@
+# 變更紀錄
+
+本專案所有值得注意的變更都記在這裡。格式依循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，版本號依循 [語意化版本](https://semver.org/lang/zh-TW/)。
+
+## [Unreleased]
+
+這一版把 WannaLive 從單一 HTML 的精算示範，重寫為 TypeScript monorepo，部署在單一 Cloudflare Worker 上。
+
+### 新增
+
+- Monorepo 骨架：`apps/site`（產品網站與 App）、`apps/docs`（文件網站）、`apps/api`（Cloudflare Worker），以及 `packages/brand`、`packages/care`、`packages/finance`。（repo）
+- 跨套件介面契約 `CONTRACT.md`：部署形狀、D1 資料表、API 端點、AI 個管師原則。（repo）
+- 「日出」品牌設計 token 與 Logo，支援淺色與深色主題。（brand）
+- 阿辰（化名）的去識別化病程種子資料，以及各角色的預設可見範圍。（care）
+- 文件網站：Astro Starlight，部署於 `/docs`，繁體中文與英文雙語，套用品牌配色、進場動畫（尊重減少動態效果設定）與 Mermaid 圖表。（docs）
+- 名詞表 `docs/glossary.json`，以及在建置時自動替文件中的專有名詞加上白話提示框的 remark 外掛。（docs）
+- 使用者指南 11 篇與技術文件（架構、API 參考、資料模型、AI 設計與安全、隱私、部署、開發流程、ADR 0001–0004），皆有中英文版。（docs）
+- 雙語 README、Claude Code 指令 `/doc-adr`、`/doc-changelog`，以及編輯 Markdown 後自動執行 autocorrect 與 markdownlint 的 hook。（docs）
+
+### 變更
+
+- 舊版 R 精算模型移到 `packages/finance/reference/`，作為新費用模型的驗證答案。（finance）

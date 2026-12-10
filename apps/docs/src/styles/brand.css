@@ -1,0 +1,208 @@
+/* 把 Starlight 的 --sl-color-* 對應到 WannaLive「日出」品牌 token（--wl-*）。
+   Starlight 的「white」是最高對比色（文字），「black」是底色；淺色與深色主題正好對調，
+   而 --wl-* 本身會跟著 <html data-theme> 切換，所以兩個主題可以共用同一組對應。
+   色碼一律來自 packages/brand/tokens.css，這裡不寫死任何顏色。 */
+
+:root,
+:root[data-theme='light'],
+:root[data-theme='dark'] {
+  --sl-font: var(--wl-font-sans);
+
+  --sl-color-white: var(--wl-text);
+  --sl-color-gray-1: color-mix(in srgb, var(--wl-text) 92%, var(--wl-bg));
+  --sl-color-gray-2: color-mix(in srgb, var(--wl-text) 82%, var(--wl-bg));
+  --sl-color-gray-3: var(--wl-text-muted);
+  --sl-color-gray-4: color-mix(in srgb, var(--wl-text-muted) 70%, var(--wl-bg));
+  --sl-color-gray-5: var(--wl-border);
+  --sl-color-gray-6: var(--wl-surface);
+  --sl-color-gray-7: var(--wl-bg-elevated);
+  --sl-color-black: var(--wl-bg);
+
+  --sl-color-accent-low: color-mix(in srgb, var(--wl-sunrise) 18%, var(--wl-bg));
+  --sl-color-accent: var(--wl-sunrise);
+  --sl-color-accent-high: color-mix(in srgb, var(--wl-sunrise-strong) 70%, var(--wl-text));
+
+  --sl-color-orange: var(--wl-gold);
+  --sl-color-orange-low: color-mix(in srgb, var(--wl-gold) 18%, var(--wl-bg));
+  --sl-color-orange-high: color-mix(in srgb, var(--wl-gold) 45%, var(--wl-text));
+  --sl-color-green: var(--wl-leaf);
+  --sl-color-green-low: color-mix(in srgb, var(--wl-leaf) 16%, var(--wl-bg));
+  --sl-color-green-high: color-mix(in srgb, var(--wl-leaf) 55%, var(--wl-text));
+  --sl-color-blue: var(--wl-sky);
+  --sl-color-blue-low: color-mix(in srgb, var(--wl-sky) 16%, var(--wl-bg));
+  --sl-color-blue-high: color-mix(in srgb, var(--wl-sky) 55%, var(--wl-text));
+  --sl-color-purple: var(--wl-rose);
+  --sl-color-purple-low: color-mix(in srgb, var(--wl-rose) 16%, var(--wl-bg));
+  --sl-color-purple-high: color-mix(in srgb, var(--wl-rose) 55%, var(--wl-text));
+  --sl-color-red: var(--wl-alert);
+  --sl-color-red-low: color-mix(in srgb, var(--wl-alert) 16%, var(--wl-bg));
+  --sl-color-red-high: color-mix(in srgb, var(--wl-alert) 60%, var(--wl-text));
+
+  --sl-color-text: var(--sl-color-gray-1);
+  --sl-color-text-accent: var(--sl-color-accent-high);
+  --sl-color-text-invert: var(--wl-bg);
+  --sl-color-bg: var(--wl-bg);
+  --sl-color-bg-nav: color-mix(in srgb, var(--wl-bg-elevated) 88%, transparent);
+  --sl-color-bg-sidebar: var(--wl-bg);
+  --sl-color-bg-inline-code: var(--wl-surface);
+  --sl-color-bg-accent: var(--wl-sunrise);
+  --sl-color-hairline-light: var(--wl-border);
+  --sl-color-hairline: var(--wl-border);
+  --sl-color-hairline-shade: var(--wl-border);
+}
+
+/* ---------- 版面細節 ---------- */
+
+.site-title {
+  font-family: var(--wl-font-display);
+  font-weight: 600;
+  color: var(--wl-text);
+}
+
+header.header {
+  backdrop-filter: saturate(1.4) blur(10px);
+}
+
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+h1#_top {
+  font-family: var(--wl-font-display);
+  letter-spacing: -0.01em;
+}
+
+.sl-markdown-content a {
+  text-decoration-color: color-mix(in srgb, var(--wl-sunrise) 45%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+/* 首頁 hero 加一點日出的地平線光 */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -2rem -50vw 0;
+  z-index: -1;
+  background: var(--wl-glow), var(--wl-horizon);
+  opacity: 0.8;
+  border-radius: 0 0 var(--wl-radius-lg) var(--wl-radius-lg);
+}
+
+.card,
+.sl-link-card {
+  border-radius: var(--wl-radius);
+}
+
+/* ---------- 進場動畫（尊重 prefers-reduced-motion） ---------- */
+
+@keyframes wl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .content-panel h1#_top,
+  .sl-markdown-content > *,
+  .hero > * {
+    animation: wl-rise var(--wl-dur) var(--wl-ease) both;
+  }
+  .sl-markdown-content > :nth-child(1) { animation-delay: 40ms; }
+  .sl-markdown-content > :nth-child(2) { animation-delay: 80ms; }
+  .sl-markdown-content > :nth-child(3) { animation-delay: 120ms; }
+  .sl-markdown-content > :nth-child(4) { animation-delay: 160ms; }
+  .sl-markdown-content > :nth-child(5) { animation-delay: 200ms; }
+  .sl-markdown-content > :nth-child(n + 6) { animation-delay: 240ms; }
+}
+
+/* ---------- Mermaid ---------- */
+
+.wl-mermaid {
+  margin-block: 1.5rem;
+  padding: 1rem;
+  overflow-x: auto;
+  background: var(--wl-bg-elevated);
+  border: 1px solid var(--wl-border);
+  border-radius: var(--wl-radius);
+}
+.wl-mermaid pre.mermaid {
+  margin: 0;
+  background: transparent;
+  border: 0;
+  color: var(--wl-text-muted);
+  text-align: center;
+}
+.wl-mermaid pre.mermaid:not([data-processed]) {
+  text-align: start;
+  font-size: var(--sl-text-sm);
+}
+
+/* ---------- 名詞提示框（remark-glossary 產生） ---------- */
+
+.wl-term {
+  position: relative;
+  cursor: help;
+  text-decoration: underline dotted color-mix(in srgb, var(--wl-sunrise) 70%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.25em;
+  border-radius: 4px;
+}
+.wl-term:focus-visible {
+  outline: 2px solid var(--wl-sunrise);
+  outline-offset: 2px;
+}
+.wl-term__tip {
+  position: absolute;
+  z-index: 20;
+  inset-inline-start: 0;
+  top: calc(100% + 0.4rem);
+  width: max-content;
+  max-width: min(20rem, 80vw);
+  padding: 0.6rem 0.8rem;
+  font-size: var(--sl-text-sm);
+  font-weight: 400;
+  line-height: 1.6;
+  font-style: normal;
+  color: var(--wl-text);
+  background: var(--wl-bg-elevated);
+  border: 1px solid var(--wl-border);
+  border-inline-start: 3px solid var(--wl-sunrise);
+  border-radius: var(--wl-radius-sm);
+  box-shadow: var(--wl-shadow);
+  text-decoration: none;
+  white-space: normal;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity calc(var(--wl-dur) / 2) var(--wl-ease),
+    transform calc(var(--wl-dur) / 2) var(--wl-ease),
+    visibility 0s linear calc(var(--wl-dur) / 2);
+  pointer-events: none;
+}
+.wl-term:hover .wl-term__tip,
+.wl-term:focus .wl-term__tip {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+  pointer-events: auto;
+}
+.wl-term.wl-term--dismissed .wl-term__tip {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@media print {
+  .wl-term__tip {
+    display: none;
+  }
+}

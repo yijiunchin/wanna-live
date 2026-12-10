@@ -1,0 +1,131 @@
+<p align="center"><a href="README.md">繁體中文</a> · <b>English</b></p>
+
+<p align="center">
+  <img src="packages/brand/logo.svg" alt="WannaLive" width="320">
+</p>
+
+<p align="center">
+  Chen (a pseudonym) is on our team. He had a stem cell transplant on 11 March 2026.<br>
+  During chemotherapy he had two whole-body allergic reactions, yet the allergy field on his discharge prescription still read "none; unknown".<br>
+  WannaLive is so the next family doesn't have to remember everything on their own.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-f26b3a"></a>
+  <a href="https://wannalive.yijiun.com/en/"><img alt="Website" src="https://img.shields.io/badge/site-wannalive.yijiun.com-f7b32b"></a>
+  <a href="https://wannalive.yijiun.com/docs/en/"><img alt="Docs" src="https://img.shields.io/badge/docs-%2Fdocs-5b7fd6"></a>
+</p>
+
+<p align="center">
+  <a href="https://wannalive.yijiun.com/en/">Website</a> ·
+  <a href="https://wannalive.yijiun.com/docs/en/">Docs</a> ·
+  <a href="https://wannalive.yijiun.com/docs/en/user/quick-start/">Quick start</a>
+</p>
+
+---
+
+## Positioning
+
+WannaLive is an AI case manager in your pocket, plus a care circle. Patients, family, case managers, doctors, caregivers and friends share one circle, and each person sees only what the patient allows.
+
+The AI organises, reminds and drafts; the warmth comes from real people. It can nudge family to check in, or deliver a message from the wall at the right moment, but it never writes on a family member's behalf.
+
+> The project is under active development. The features below are specified in [`CONTRACT.md`](CONTRACT.md); the code is the source of truth for what is already implemented.
+
+## Core mechanisms
+
+| Mechanism | What it does |
+|---|---|
+| Care circle and roles | Six roles: `patient`, `family`, `case_manager`, `doctor`, `caregiver`, `friend`. Each role has default visibility scopes (timeline, medicines, labs, nutrition, allergies, mood, wall, finance); only the patient can change them. Family join with an invite code. |
+| Medicines and reminders | Record medicines, doses and times, and log each dose as taken, missed or skipped. Reminders cover medicines, meals, appointments, check-ins and family nudges. |
+| Nutrition planning | Generates a one-day menu from preferences, food restrictions and the current treatment phase, and records how much of each meal was eaten. |
+| Symptoms and allergies | Log allergies, nausea, fever, mood and more with a 0–5 severity and an optional photo; generate a one-page allergy summary for the doctor. |
+| AI case manager | Called "WannaLive case manager". It never pretends to be human and labels every reply as AI-generated and not a substitute for medical judgement. It does not diagnose or change doses; for red-flag symptoms, its first sentence tells you to seek care or call the ward. An assist mode drafts for a human case manager, who confirms before anything is sent. |
+| Free AI, or bring your own key | Uses Cloudflare Workers AI by default at no cost. You can bring your own OpenRouter, Anthropic, OpenAI or Gemini key; it is used for that request only and never written to the database or logs. |
+| Care cost estimate | From the number of days, starting cash, daily drug cost, monthly income and living costs, one-off events and the reserve floor you want to keep, it works out the required starting cash, the largest shortfall and the first day of a shortfall. |
+| Demo mode | Sign in with a demo account to Chen's care circle. Every sign-in resets to the same de-identified seed data. |
+
+## Architecture summary
+
+One Cloudflare Worker (`wannalive`) serves the whole `wannalive.yijiun.com` domain:
+
+```mermaid
+flowchart LR
+  U["Browser"] --> W["Cloudflare Worker wannalive"]
+  W -->|"/ and /en/"| S["Website apps/site"]
+  W -->|"/app/"| A["App: React SPA"]
+  W -->|"/docs/"| D["Docs apps/docs"]
+  W -->|"/api/*"| H["Hono API apps/api"]
+  H --> DB[("D1 wannalive-db")]
+  H --> R2[("R2 wannalive-uploads")]
+  H --> AI["Workers AI or BYOK provider"]
+```
+
+Text version: every request reaches the same Worker. `/`, `/en/`, `/app/` and `/docs/` are served as static assets; `/api/*` goes to Hono, which reads and writes the D1 database and R2 file storage, and calls Workers AI or the user's own AI provider.
+
+| Path | Contents |
+|---|---|
+| `apps/site` | Website and app (Astro + React) |
+| `apps/docs` | Docs site (Astro Starlight, base `/docs`) |
+| `apps/api` | Cloudflare Worker (Hono, D1, R2, Workers AI) |
+| `packages/brand` | "Sunrise" design tokens and logo |
+| `packages/care` | Care domain types, default role scopes, Chen's seed data |
+| `packages/finance` | Care cost model; `reference/` holds the earlier R actuarial model used as reference answers |
+| `docs/` | Docs source (`user/`, `tech/`, `glossary.json`) |
+
+See the [architecture docs](https://wannalive.yijiun.com/docs/en/tech/architecture/) and [architecture decision records](https://wannalive.yijiun.com/docs/en/tech/adr/).
+
+## Quick start
+
+You need Node.js and pnpm (the pnpm version is pinned in the root `package.json` `packageManager` field).
+
+```sh
+pnpm install   # install dependencies for every workspace
+pnpm dev       # start each app's dev server through turbo
+pnpm build     # build all apps, then assemble dist/public with scripts/assemble.mjs
+pnpm test      # run all tests
+pnpm deploy    # build, then deploy the apps/api Worker with wrangler (needs Cloudflare access)
+```
+
+Working on docs only:
+
+```sh
+pnpm --filter @wannalive/docs dev     # http://localhost:4321/docs/
+pnpm --filter @wannalive/docs build
+pnpm --filter @wannalive/docs test    # unit tests for the glossary remark plugin
+```
+
+Docs source lives in `docs/` and is synced into Starlight on every dev or build start. Per `CONTRIBUTING.md`, pushing to `main` deploys to Cloudflare through GitHub Actions; the workflow file is still planned (see the [deployment docs](https://wannalive.yijiun.com/docs/en/tech/deployment/)).
+
+## Data and model limitations
+
+- The demo data covers one patient: Chen's (a pseudonym) Ph+ ALL treatment. Medicine rules, food restrictions and red-flag symptoms come from his hospital's leaflets and **do not represent other conditions or other hospitals' instructions**.
+- Chen reports that his maintenance targeted drug costs over NT$2,000 a day. This is **not yet backed by a receipt or the NHI drug price**, so the amount field in the seed data is left empty.
+- The cost estimate is a cash-flow projection; its results depend on the numbers you enter. The probability weights in the earlier R model are demo settings and have not been calibrated against data from Taiwanese ALL families.
+- AI replies can be wrong, and quality varies between the free default model and any model you bring your own key for.
+
+## Privacy
+
+- The seed data is de-identified: names, chart numbers, birthdays, doctors' names, phone numbers and QR codes are removed, and the person consented to publishing it under a pseudonym. No real personal data may enter the repo.
+- Each care-circle member sees only the scopes the patient allows.
+- Sessions use an HttpOnly, Secure, SameSite=Lax cookie; the database stores only the SHA-256 hash of the random token.
+- Your own AI key is used for that request only and never written to the database or logs. Secrets live only in Workers secrets or GitHub Actions secrets.
+
+See [privacy and de-identification](https://wannalive.yijiun.com/docs/en/tech/privacy/).
+
+## Disclaimer
+
+WannaLive **is not a medical device**. It does not diagnose and never adjusts medicine doses; follow your care team for every medical decision. The cost estimate **is not financial advice**. In an emergency, call 119 (Taiwan) or contact the ward right away. Full text: [disclaimer](https://wannalive.yijiun.com/docs/en/user/disclaimer/).
+
+## Contributing
+
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md) first:
+
+- Branch from `main` with a short-lived branch (`feat/<scope>-<topic>`); use one git worktree per parallel task.
+- Commits follow Conventional Commits; scopes are listed in `commitlint.config.cjs`.
+- PRs are squash-merged and must pass `pnpm typecheck`, `pnpm test` and `pnpm build`.
+- `CONTRACT.md` is the source of truth for cross-package interfaces. Docs describe only what exists in code.
+
+## License
+
+[GNU Affero General Public License v3.0](LICENSE)

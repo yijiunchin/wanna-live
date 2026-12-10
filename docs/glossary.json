@@ -1,0 +1,415 @@
+[
+  {
+    "id": "case-manager",
+    "term_zh": "個案管理師",
+    "term_en": "case manager",
+    "aliases": [
+      "個管師",
+      "Case manager"
+    ],
+    "explanation_zh": "醫院裡負責陪病人走完整段治療的護理人員，幫忙安排檢查與回診、解釋治療計畫，也是病人和家屬有問題時的第一個窗口。",
+    "explanation_en": "A hospital nurse who follows a patient through the whole course of treatment: arranging tests and visits, explaining the plan, and acting as the first point of contact for questions."
+  },
+  {
+    "id": "care-circle",
+    "term_zh": "照護圈",
+    "term_en": "care circle",
+    "aliases": [
+      "Care circle"
+    ],
+    "explanation_zh": "WannaLive 裡圍繞一位病人的小團體，可以有家人、朋友、照顧者、個案管理師和醫師。每個人看得到哪些資訊，由病人決定。",
+    "explanation_en": "In WannaLive, the small group around one patient: family, friends, caregivers, the case manager and doctors. The patient decides what each person can see."
+  },
+  {
+    "id": "ph-all",
+    "term_zh": "費城染色體陽性急性淋巴性白血病",
+    "term_en": "Philadelphia chromosome-positive acute lymphoblastic leukemia",
+    "aliases": [
+      "Ph+ ALL",
+      "急性淋巴性白血病",
+      "acute lymphoblastic leukemia",
+      "ALL"
+    ],
+    "explanation_zh": "一種血癌。骨髓裡製造淋巴球的細胞失控增生，擠掉正常血球。「費城染色體陽性」指癌細胞帶有一段特定的基因變化，可以用標靶藥對付。",
+    "explanation_en": "A blood cancer in which cells that make lymphocytes grow out of control in the bone marrow and crowd out normal blood cells. \"Philadelphia chromosome-positive\" means the cancer cells carry a specific genetic change that targeted drugs can act on."
+  },
+  {
+    "id": "tki",
+    "term_zh": "標靶藥",
+    "term_en": "targeted therapy",
+    "aliases": [
+      "TKI",
+      "酪胺酸激酶抑制劑",
+      "標靶藥物",
+      "tyrosine kinase inhibitor",
+      "targeted drug"
+    ],
+    "explanation_zh": "專門瞄準癌細胞特定變化的藥。阿辰吃的屬於「酪胺酸激酶抑制劑」（TKI），通常是每天固定時間吃的口服藥。",
+    "explanation_en": "A medicine aimed at a specific change in cancer cells. Chen takes a tyrosine kinase inhibitor (TKI), usually a pill taken at the same time every day."
+  },
+  {
+    "id": "chemotherapy",
+    "term_zh": "化療",
+    "term_en": "chemotherapy",
+    "aliases": [
+      "化學治療",
+      "chemo"
+    ],
+    "explanation_zh": "用藥物殺死快速分裂的細胞來治療癌症。正常細胞也會受影響，所以常見掉髮、噁心、血球下降等副作用。",
+    "explanation_en": "Treating cancer with medicines that kill fast-dividing cells. Healthy cells are affected too, so hair loss, nausea and low blood counts are common side effects."
+  },
+  {
+    "id": "induction",
+    "term_zh": "誘導化療",
+    "term_en": "induction chemotherapy",
+    "aliases": [
+      "誘導期",
+      "induction"
+    ],
+    "explanation_zh": "確診後第一階段的化療，目標是盡快把骨髓裡的癌細胞壓下來，讓病情緩解。",
+    "explanation_en": "The first phase of chemotherapy after diagnosis, aimed at clearing cancer cells from the bone marrow as quickly as possible to reach remission."
+  },
+  {
+    "id": "consolidation",
+    "term_zh": "鞏固化療",
+    "term_en": "consolidation chemotherapy",
+    "aliases": [
+      "鞏固期",
+      "consolidation"
+    ],
+    "explanation_zh": "病情緩解後接著做的化療，用來清掉可能殘留的癌細胞，降低復發機會。",
+    "explanation_en": "Chemotherapy given after remission to clear any remaining cancer cells and lower the chance of relapse."
+  },
+  {
+    "id": "hsct",
+    "term_zh": "造血幹細胞移植",
+    "term_en": "stem cell transplant",
+    "aliases": [
+      "幹細胞移植",
+      "骨髓移植",
+      "hematopoietic stem cell transplant",
+      "stem-cell transplant",
+      "HSCT"
+    ],
+    "explanation_zh": "先用高劑量治療清空病人原本的骨髓，再輸入捐贈者（或自己）能製造血球的幹細胞，讓骨髓重新長出健康的血球。",
+    "explanation_en": "High-dose treatment first clears the patient's bone marrow, then blood-forming stem cells from a donor (or the patient) are infused so the marrow can grow healthy blood cells again."
+  },
+  {
+    "id": "haplo",
+    "term_zh": "半相合移植",
+    "term_en": "haploidentical transplant",
+    "aliases": [
+      "半相合幹細胞移植",
+      "haploidentical stem-cell transplant",
+      "haplo transplant"
+    ],
+    "explanation_zh": "捐贈者的組織配對只有一半相合，通常是父母、子女或兄弟姊妹。找不到完全相合的捐贈者時，這是常見的選擇。",
+    "explanation_en": "A transplant from a donor who is a half match, usually a parent, child or sibling. It is a common option when no fully matched donor is available."
+  },
+  {
+    "id": "engraftment",
+    "term_zh": "植入",
+    "term_en": "engraftment",
+    "aliases": [
+      "血球回升"
+    ],
+    "explanation_zh": "移植進去的幹細胞在骨髓「住下來」，開始自己製造血球。看得到的訊號是白血球等數值從谷底慢慢回升。",
+    "explanation_en": "When transplanted stem cells settle into the bone marrow and start making blood cells. The visible sign is blood counts such as white cells climbing back from their lowest point."
+  },
+  {
+    "id": "wbc",
+    "term_zh": "白血球",
+    "term_en": "white blood cells",
+    "aliases": [
+      "WBC",
+      "白血球數",
+      "white cells",
+      "white blood cell"
+    ],
+    "explanation_zh": "負責對抗感染的血球。化療或移植後數值會掉得很低，這段時間特別容易感染，需要格外小心飲食與衛生。",
+    "explanation_en": "Blood cells that fight infection. After chemotherapy or a transplant they can drop very low, and that is when infection risk is highest, so food and hygiene need extra care."
+  },
+  {
+    "id": "anc",
+    "term_zh": "嗜中性白血球",
+    "term_en": "neutrophils",
+    "aliases": [
+      "中性球",
+      "ANC",
+      "neutrophil"
+    ],
+    "explanation_zh": "白血球裡最主要的一種，是對抗細菌的第一道防線。數值太低時，醫護人員常會提醒戴口罩、吃煮熟的食物。",
+    "explanation_en": "The main type of white blood cell and the first line of defence against bacteria. When they are low, the care team often asks patients to wear a mask and eat only well-cooked food."
+  },
+  {
+    "id": "hb",
+    "term_zh": "血紅素",
+    "term_en": "haemoglobin",
+    "aliases": [
+      "Hb",
+      "血色素",
+      "hemoglobin"
+    ],
+    "explanation_zh": "紅血球裡負責運送氧氣的蛋白質。數值低就是貧血，常覺得累、喘、頭暈。",
+    "explanation_en": "The protein in red blood cells that carries oxygen. A low level means anaemia, which often feels like tiredness, breathlessness or dizziness."
+  },
+  {
+    "id": "plt",
+    "term_zh": "血小板",
+    "term_en": "platelets",
+    "aliases": [
+      "PLT",
+      "platelet"
+    ],
+    "explanation_zh": "幫助止血的血球。數值低時容易瘀青、流血不止，必要時醫院會輸血小板。",
+    "explanation_en": "Blood cells that help blood clot. When they are low, bruising and bleeding come easily, and the hospital may give a platelet transfusion."
+  },
+  {
+    "id": "gcsf",
+    "term_zh": "白血球生長激素",
+    "term_en": "G-CSF",
+    "aliases": [
+      "G-CSF",
+      "長效白血球生長激素",
+      "granulocyte colony-stimulating factor",
+      "Pegfilgrastim"
+    ],
+    "explanation_zh": "刺激骨髓多製造白血球的針劑，讓化療後的白血球早點回升。阿辰兩次全身過敏，都發生在打長效型的隔天。",
+    "explanation_en": "An injection that prompts the bone marrow to make more white cells so counts recover sooner after chemotherapy. Both of Chen's whole-body allergic reactions came the day after the long-acting form."
+  },
+  {
+    "id": "urticaria",
+    "term_zh": "蕁麻疹",
+    "term_en": "hives",
+    "aliases": [
+      "urticaria"
+    ],
+    "explanation_zh": "皮膚突然冒出一塊塊發癢、隆起的紅疹，常是過敏反應。範圍很大或合併呼吸困難時要立刻就醫。",
+    "explanation_en": "Sudden itchy, raised red welts on the skin, often from an allergic reaction. Seek care right away if they spread widely or come with trouble breathing."
+  },
+  {
+    "id": "immunosuppressant",
+    "term_zh": "抗排斥藥",
+    "term_en": "anti-rejection medicine",
+    "aliases": [
+      "免疫抑制劑",
+      "immunosuppressant",
+      "Cyclosporine"
+    ],
+    "explanation_zh": "移植後用來壓住免疫反應的藥，避免新的免疫系統攻擊身體。必須固定時間吃，不能自己停藥或改劑量。",
+    "explanation_en": "Medicine that dampens the immune response after a transplant so the new immune system does not attack the body. It must be taken at fixed times and never stopped or changed on your own."
+  },
+  {
+    "id": "low-microbial-diet",
+    "term_zh": "低菌飲食",
+    "term_en": "low-microbial diet",
+    "aliases": [
+      "neutropenic diet",
+      "低菌食物"
+    ],
+    "explanation_zh": "白血球很低時的飲食方式：食物要徹底煮熟，避開生食、沒洗淨的生菜水果和來路不明的熟食，降低吃進細菌的機會。",
+    "explanation_en": "A way of eating while white cells are very low: cook food thoroughly and avoid raw food, unwashed produce and food of unknown origin, to reduce the germs you swallow."
+  },
+  {
+    "id": "copayment",
+    "term_zh": "部分負擔",
+    "term_en": "co-payment",
+    "aliases": [
+      "copayment",
+      "co-pay"
+    ],
+    "explanation_zh": "看病或拿藥時，健保付大部分，自己還要付的那一小部分費用。",
+    "explanation_en": "The share of a medical bill you still pay yourself after National Health Insurance covers the rest."
+  },
+  {
+    "id": "required-starting-cash",
+    "term_zh": "期初需備金額",
+    "term_en": "required starting cash",
+    "aliases": [
+      "requiredStartingCash",
+      "期初需要的現金"
+    ],
+    "explanation_zh": "在估算期間的第一天，手上至少要準備多少錢，才能讓之後每天的餘額都不低於你設定的保留餘額。",
+    "explanation_en": "How much cash you need on day one so that your balance never falls below the reserve floor you set during the period you are estimating."
+  },
+  {
+    "id": "reserve-floor",
+    "term_zh": "保留餘額",
+    "term_en": "reserve floor",
+    "aliases": [
+      "reserveFloor",
+      "最低餘額",
+      "safety reserve"
+    ],
+    "explanation_zh": "你希望帳戶裡隨時至少留著的金額，當作緊急備用金。估算時會把低於這條線的日子視為缺口。",
+    "explanation_en": "The minimum you want to keep in the account at all times as an emergency buffer. Any day below this line counts as a shortfall in the estimate."
+  },
+  {
+    "id": "deidentification",
+    "term_zh": "去識別化",
+    "term_en": "de-identification",
+    "aliases": [
+      "去識別",
+      "de-identified"
+    ],
+    "explanation_zh": "把姓名、病歷號、身分證號、生日、電話等能認出是誰的資訊拿掉或換成化名，讓資料可以分享，又不會指認出本人。",
+    "explanation_en": "Removing or replacing anything that could identify a person, such as name, chart number, ID number, birthday or phone, so data can be shared without pointing back to them."
+  },
+  {
+    "id": "workers-ai",
+    "term_zh": "Workers AI",
+    "term_en": "Workers AI",
+    "aliases": [],
+    "explanation_zh": "Cloudflare 提供的 AI 模型服務，和 WannaLive 跑在同一個平台上。WannaLive 預設用它，所以你不用付費或申請金鑰就能和 AI 個管師聊天。",
+    "explanation_en": "Cloudflare's AI model service, running on the same platform as WannaLive. WannaLive uses it by default, so you can chat with the AI case manager without paying or getting a key."
+  },
+  {
+    "id": "byok",
+    "term_zh": "自備金鑰",
+    "term_en": "BYOK",
+    "aliases": [
+      "BYOK",
+      "bring your own key",
+      "Bring your own key"
+    ],
+    "explanation_zh": "Bring Your Own Key：用你自己向 AI 公司申請的 API 金鑰來聊天。WannaLive 只在那一次請求使用，不會存起來，也不會寫進紀錄。",
+    "explanation_en": "Bring Your Own Key: chat using an API key you got from an AI company yourself. WannaLive uses it only for that one request and never stores or logs it."
+  },
+  {
+    "id": "api-key",
+    "term_zh": "API 金鑰",
+    "term_en": "API key",
+    "aliases": [],
+    "explanation_zh": "一串像密碼的文字，證明是你在使用某個線上服務，也用來計算費用。請像密碼一樣保管，不要貼給別人。",
+    "explanation_en": "A password-like string that proves it is you using an online service and is used for billing. Keep it as safe as a password and never share it."
+  },
+  {
+    "id": "sse",
+    "term_zh": "SSE",
+    "term_en": "SSE",
+    "aliases": [
+      "Server-Sent Events",
+      "server-sent events"
+    ],
+    "explanation_zh": "Server-Sent Events：伺服器把回覆一小段一小段推給瀏覽器的技術，所以 AI 的回答會像打字一樣逐字出現。",
+    "explanation_en": "Server-Sent Events: a way for the server to push a reply to the browser piece by piece, which is why the AI's answer appears as if it were being typed."
+  },
+  {
+    "id": "d1",
+    "term_zh": "D1",
+    "term_en": "D1",
+    "aliases": [
+      "Cloudflare D1"
+    ],
+    "explanation_zh": "Cloudflare 的雲端資料庫（以 SQLite 為基礎）。WannaLive 的帳號、照護圈、用藥與紀錄都存在這裡。",
+    "explanation_en": "Cloudflare's cloud database, built on SQLite. WannaLive stores accounts, care circles, medicines and logs here."
+  },
+  {
+    "id": "r2",
+    "term_zh": "R2",
+    "term_en": "R2",
+    "aliases": [
+      "Cloudflare R2"
+    ],
+    "explanation_zh": "Cloudflare 的檔案儲存空間。WannaLive 用它存放症狀紀錄附上的照片。",
+    "explanation_en": "Cloudflare's file storage. WannaLive keeps photos attached to symptom logs here."
+  },
+  {
+    "id": "scope",
+    "term_zh": "可見範圍",
+    "term_en": "visibility scope",
+    "aliases": [
+      "scopes",
+      "visibility scopes"
+    ],
+    "explanation_zh": "照護圈成員能看到哪些類別的資訊，例如用藥、檢驗、營養、心情。每個角色有預設值，病人可以逐項調整。",
+    "explanation_en": "Which kinds of information a care-circle member can see, such as medicines, labs, nutrition or mood. Each role has defaults, and the patient can adjust them one by one."
+  },
+  {
+    "id": "red-flag",
+    "term_zh": "紅旗症狀",
+    "term_en": "red-flag symptoms",
+    "aliases": [
+      "redFlags",
+      "red flags",
+      "red-flag symptom"
+    ],
+    "explanation_zh": "需要馬上就醫或聯絡病房的警訊，例如發燒、呼吸急促、流血不止。WannaLive 的清單來自阿辰的醫院衛教資料。",
+    "explanation_en": "Warning signs that mean you should seek care or call the ward right away, such as fever, breathlessness or bleeding that won't stop. WannaLive's list comes from Chen's hospital leaflets."
+  },
+  {
+    "id": "antihistamine",
+    "term_zh": "抗組織胺",
+    "term_en": "antihistamine",
+    "aliases": [
+      "Diphenhydramine",
+      "antihistamines"
+    ],
+    "explanation_zh": "緩解過敏反應的藥，可以減輕發癢、紅疹和打噴嚏。常見副作用是想睡。",
+    "explanation_en": "A medicine that eases allergic reactions such as itching, rashes and sneezing. Drowsiness is a common side effect."
+  },
+  {
+    "id": "electrolytes",
+    "term_zh": "電解質",
+    "term_en": "electrolytes",
+    "aliases": [],
+    "explanation_zh": "血液裡的鈉、鉀、鎂等礦物質，維持心跳、肌肉和神經正常運作。吐或拉肚子時容易流失。",
+    "explanation_en": "Minerals in the blood such as sodium, potassium and magnesium that keep the heart, muscles and nerves working. Vomiting or diarrhoea can drain them."
+  },
+  {
+    "id": "oedema",
+    "term_zh": "水腫",
+    "term_en": "swelling",
+    "aliases": [
+      "oedema",
+      "edema",
+      "fluid build-up"
+    ],
+    "explanation_zh": "身體多餘的水分積在組織裡，常見腳踝、小腿腫起來，體重也會短時間上升。",
+    "explanation_en": "Extra fluid collecting in the body, often making the ankles or legs puffy and pushing weight up over a few days."
+  },
+  {
+    "id": "patient-leaflet",
+    "term_zh": "衛教單",
+    "term_en": "patient leaflet",
+    "aliases": [
+      "用藥教育單",
+      "藥物衛教單",
+      "drug leaflet",
+      "hospital leaflet"
+    ],
+    "explanation_zh": "醫院或藥局發給病人的說明單，寫著藥怎麼吃、要注意什麼、哪些情況要回診。",
+    "explanation_en": "An information sheet from the hospital or pharmacy explaining how to take a medicine, what to watch for, and when to come back."
+  },
+  {
+    "id": "biosimilar",
+    "term_zh": "生物相似藥",
+    "term_en": "biosimilar",
+    "aliases": [
+      "biosimilars"
+    ],
+    "explanation_zh": "和原廠生物製劑效果相近、經過審核的後續版本，類似化學藥的學名藥。",
+    "explanation_en": "An approved follow-on version of a biologic medicine that works like the original, similar to a generic for ordinary drugs."
+  },
+  {
+    "id": "generic-name",
+    "term_zh": "學名",
+    "term_en": "generic name",
+    "aliases": [
+      "藥品學名"
+    ],
+    "explanation_zh": "藥物成分的正式名稱，不同廠牌的同成分藥都用同一個學名；商品名則是各廠牌自己取的名字。",
+    "explanation_en": "The official name of a drug ingredient, shared by every brand that contains it; the brand name is what each maker calls its product."
+  },
+  {
+    "id": "day-zero",
+    "term_zh": "移植日 D0",
+    "term_en": "transplant day (D0)",
+    "aliases": [
+      "D0",
+      "移植日"
+    ],
+    "explanation_zh": "幹細胞輸入身體的那一天記為 D0，之後的日子寫成 D+1、D+2⋯⋯，之前寫成 D-1、D-2，方便對照血球變化。",
+    "explanation_en": "The day stem cells are infused is called D0; days after are D+1, D+2 and so on, days before are D-1, D-2, which makes blood-count changes easy to line up."
+  }
+]

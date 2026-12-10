@@ -1,0 +1,37 @@
+---
+title: WannaLive 文件
+description: WannaLive 是口袋裡的 AI 個案管理師，加上陪你走過治療的照護圈。這裡是使用說明與技術文件。
+template: splash
+hero:
+  title: 治療的路很長，不必一個人記住所有事
+  tagline: WannaLive 是口袋裡的 AI 個案管理師，也是一個讓家人、朋友和醫療團隊一起照顧你的照護圈。
+  image:
+    file: ../../assets/logo-mark.svg
+  actions:
+    - text: 快速開始
+      link: /docs/user/quick-start/
+      icon: right-arrow
+    - text: 技術文件
+      link: /docs/tech/architecture/
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## 從這裡開始
+
+<CardGrid>
+  <LinkCard title="快速開始" description="用 Demo 模式，以阿辰（化名）的照護圈一鍵體驗。" href="/docs/user/quick-start/" />
+  <LinkCard title="建立照護圈與邀請家人" description="決定誰能看到什麼，再用邀請碼把家人找進來。" href="/docs/user/care-circle/" />
+  <LinkCard title="用藥提醒與忘記吃藥怎麼辦" description="按時提醒，也把醫院衛教單上的補吃規則放在手邊。" href="/docs/user/medication-reminders/" />
+  <LinkCard title="和 AI 個管師聊天" description="AI 能幫什麼、不能做什麼，以及如何自備金鑰。" href="/docs/user/ai-case-manager/" />
+</CardGrid>
+
+## 給開發者
+
+<CardGrid>
+  <LinkCard title="架構" description="單一 Cloudflare Worker 提供網站、App、文件與 API。" href="/docs/tech/architecture/" />
+  <LinkCard title="API 參考" description="依 CONTRACT.md 整理的所有端點。" href="/docs/tech/api-reference/" />
+  <LinkCard title="AI 設計與安全" description="紅旗症狀預檢、不診斷原則與金鑰處理。" href="/docs/tech/ai-safety/" />
+  <LinkCard title="架構決策紀錄" description="我們為什麼這樣選。" href="/docs/tech/adr/" />
+</CardGrid>
