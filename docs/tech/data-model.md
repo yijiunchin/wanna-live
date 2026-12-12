@@ -218,7 +218,7 @@ Worker 每 15 分鐘執行一次排程（`*/15 * * * *`）：為每個照護圈�
 | 欄位 | 說明 |
 |---|---|
 | `circle_id` | 照護圈（主鍵） |
-| `json` | 逐日估算與按月記帳的輸入，結構與驗證見 `apps/api/src/lib/finance-plan.ts` |
+| `json` | 逐日估算、按月記帳、首年準備金與依療程回推的輸入，結構與驗證見 `apps/api/src/lib/finance-plan.ts`。`year`、`course` 為選填，較早的存檔沒有這兩項 |
 | `updated_by` | 最後修改的使用者 |
 | `updated_at` | 最後修改時間 |
 

@@ -1,13 +1,15 @@
-// 治療費用頁的試算輸入：逐日估算（daily）與按月記帳（monthly）。
+// 治療費用頁的試算輸入：逐日估算（daily）、按月記帳（monthly）、首年準備金（year）與依療程回推（course）。
 // 金額欄位可以是 null（使用者還沒填）；有值時必須在範圍內。存檔前一律經過 sanitizeFinancePlan。
 import { badRequest } from './http';
 
 export const CASE_STATUSES = ['actual', 'estimate', 'demo', 'unverified', 'pending'] as const;
 export const MONTH_FIELDS = ['netIncome', 'insuranceReceived', 'living', 'medical', 'copay', 'transport', 'paidCare'] as const;
 
+export const PLAN_MODES = ['daily', 'monthly', 'year', 'course'] as const;
+
 type Money = number | null;
 export interface FinancePlan {
-  mode: 'daily' | 'monthly';
+  mode: (typeof PLAN_MODES)[number];
   daily: {
     days: number;
     startingCash: Money;
@@ -20,6 +22,17 @@ export interface FinancePlan {
   monthly: {
     initialCash: Money;
     months: ({ month: number; status: (typeof CASE_STATUSES)[number] } & Record<(typeof MONTH_FIELDS)[number], Money>)[];
+  };
+  /** 首年準備金：只有可動用資金、保留餘額與策略。舊存檔可能沒有。 */
+  year?: { cash: Money; floor: Money; keep: boolean };
+  /** 依療程回推準備金。舊存檔可能沒有。 */
+  course?: {
+    years: Money;
+    cash: Money;
+    reserve: Money;
+    interval: Money;
+    fee: Money;
+    events: { type: 'expense' | 'claim'; day: number; amount: number }[];
   };
 }
 
@@ -43,7 +56,7 @@ const int = (v: unknown, name: string, min: number, max: number): number => {
 
 export function sanitizeFinancePlan(input: unknown): FinancePlan {
   const p = obj(input, 'plan');
-  if (p.mode !== 'daily' && p.mode !== 'monthly') throw badRequest('mode 需為 daily 或 monthly');
+  if (!(PLAN_MODES as readonly unknown[]).includes(p.mode)) throw badRequest('mode 需為 daily、monthly、year 或 course');
 
   const d = obj(p.daily, 'daily');
   if (!Array.isArray(d.events) || d.events.length > 200) throw badRequest('daily.events 需為最多 200 筆的陣列');
@@ -77,5 +90,34 @@ export function sanitizeFinancePlan(input: unknown): FinancePlan {
     for (const f of MONTH_FIELDS) row[f] = money(r[f], `monthly.months.${f}`, { whole: true });
     return row;
   });
-  return { mode: p.mode, daily, monthly: { initialCash: money(m.initialCash, 'monthly.initialCash', { whole: true }), months } };
+  const plan: FinancePlan = {
+    mode: p.mode as FinancePlan['mode'],
+    daily,
+    monthly: { initialCash: money(m.initialCash, 'monthly.initialCash', { whole: true }), months },
+  };
+
+  if (p.year !== undefined) {
+    const y = obj(p.year, 'year');
+    if (typeof y.keep !== 'boolean') throw badRequest('year.keep 需為 true 或 false');
+    plan.year = { cash: money(y.cash, 'year.cash', { whole: true }), floor: money(y.floor, 'year.floor', { whole: true }), keep: y.keep };
+  }
+  if (p.course !== undefined) {
+    const c = obj(p.course, 'course');
+    if (!Array.isArray(c.events) || c.events.length > 200) throw badRequest('course.events 需為最多 200 筆的陣列');
+    const years = money(c.years, 'course.years');
+    if (years !== null && years > 100) throw badRequest('course.years 需為 0–100');
+    plan.course = {
+      years,
+      cash: money(c.cash, 'course.cash', { whole: true }),
+      reserve: money(c.reserve, 'course.reserve', { whole: true }),
+      interval: money(c.interval, 'course.interval', { whole: true }),
+      fee: money(c.fee, 'course.fee', { whole: true }),
+      events: c.events.map((raw, i) => {
+        const e = obj(raw, `course.events[${i}]`);
+        if (e.type !== 'expense' && e.type !== 'claim') throw badRequest('course.events.type 需為 expense 或 claim');
+        return { type: e.type, day: int(e.day, 'course.events.day', 1, 36500), amount: money(e.amount, 'course.events.amount', { whole: true }) ?? 0 };
+      }),
+    };
+  }
+  return plan;
 }

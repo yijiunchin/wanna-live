@@ -140,7 +140,7 @@ sidebar:
 |---|---|---|
 | `GET` | `/api/finance/estimate?…` | 治療費用估算，由 `packages/finance` 計算 |
 | `GET` | `/api/circles/:id/finance-plan` | 讀取照護圈存的試算輸入：`{plan, updatedAt, updatedBy}`，還沒存過時 `plan` 為 `null`。需要 `finance` 範圍 |
-| `PUT` | `/api/circles/:id/finance-plan` | `{plan}` 覆蓋整份試算輸入（逐日估算與按月記帳），伺服器逐欄驗證。需要 `finance` 範圍 |
+| `PUT` | `/api/circles/:id/finance-plan` | `{plan}` 覆蓋整份試算輸入（逐日估算、按月記帳、首年準備金、依療程回推），伺服器逐欄驗證。需要 `finance` 範圍 |
 
 `CONTRACT.md` 尚未定義查詢參數的細節。`packages/finance` 的公開介面是 `estimateCareCost(input: CareCostInput): CareCostResult`：
 
@@ -171,3 +171,18 @@ sidebar:
 | `initialCash` | 第 1 月開始時的現金（非負整數） |
 
 只計算從第 1 月起連續為 `actual`、`estimate` 或 `demo` 的月份。回傳每月的 `balance`、`gap`、`reserveThroughMonth`（未計算的月份為 `null`），以及 `summary` 的 `requiredInitialCash`、`peakGap`、`firstShortfallMonth`、`lastMonthBalance` 等欄位。示範數字是 `CASE_DEMO_MONTHS`，取自 `reference/ALL-Case-Import/case_demo.csv`。
+
+### 首年準備金與依療程回推（前端計算，沒有 API）
+
+這兩種方式也不呼叫 API，計算都在 `packages/finance`，移植自舊版 `ALL-Demo.html`。
+
+| 函式 | 說明 |
+|---|---|
+| `simulateDaily(days, u, L, options)` | 365 天逐日模擬。`u` 是期初資金，`L` 是保留餘額（只求付清時為 0），`options` 可關閉 `pair`、`collection`、`train`、`hotel`、`family` 類別。回傳 `K`（期初需備）、`plan`（每次補款的 `d`、`amount`、`before`、`after`）、`paid` 與每日 `path` |
+| `withExtraExpense(days, amount, day)` | 在第 `day` 天加一筆 `extra` 類別的支出 |
+| `scenarioRisk(days, u, L, options, scenarios, alpha)` | 在第 217 天加入各情境的額外支出，回傳有權重的情境數、低於門檻的情境數、加權機率與目標準備金。權重合計不是 100、金額為負或 `alpha` 不在 [0, 100) 時丟出錯誤 |
+| `familyStress(extra, floor)` | 家長示範案例 |
+| `redactDays(days)` | 每天依類別合計，累計金額取到百元，供下載展示資料 |
+| `estimateCourse(duration, cash, reserve, interval, fee, events)` | 依療程回推期初需備；`courseDaysFromYears(years)` 把年數換成天數 |
+
+預設資料是 `FIRST_YEAR_DEMO_DAYS`（合成家庭，`packages/finance/src/fixtures/v0-demo-days.json`）。讀取原 Excel 活頁簿、另存私人副本與匯出 CSV 都在瀏覽器裡完成（`apps/site/src/app/features/finance/lib/workbook.ts`），檔案不會送到伺服器。

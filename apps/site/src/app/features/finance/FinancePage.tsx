@@ -13,7 +13,9 @@ import s from './finance.module.css';
 import { radioKeys } from '../../lib/a11y';
 import MonthlyLedger from './MonthlyLedger';
 import { demoLedger, type LedgerRow } from './lib/ledger';
-import { DEFAULT_DAILY, type Ev, type FinanceForm } from './lib/plan';
+import { DEFAULT_COURSE, DEFAULT_DAILY, DEFAULT_YEAR, type CourseForm, type Ev, type FinanceForm, type FinanceMode } from './lib/plan';
+import FirstYearPlanner from './firstYear/FirstYearPlanner';
+import CourseEstimator from './firstYear/CourseEstimator';
 import { usePlanSync, type SaveState } from './lib/usePlanSync';
 
 
@@ -25,6 +27,8 @@ const T = {
     mode: '估算方式',
     modeDaily: '逐日估算',
     modeMonthly: '按月記帳',
+    modeYear: '首年準備金',
+    modeCourse: '依療程回推',
     title: '錢撐得住嗎？',
     lead: '把每天的藥費、每個月的收支和幾筆大額花費放進來，看看餘額會怎麼走、什麼時候需要準備。收支項目多的話，可以改用按月記帳。',
     inputs: '先填幾個數字',
@@ -77,6 +81,8 @@ const T = {
     mode: 'How to estimate',
     modeDaily: 'Day by day',
     modeMonthly: 'Month by month',
+    modeYear: 'First-year reserve',
+    modeCourse: 'From the treatment course',
     title: 'Will the money hold?',
     lead: 'Add the daily drug cost, monthly income and spending, and any big one-off costs. See how the balance moves and when to prepare. With many kinds of income and costs, switch to month by month.',
     inputs: 'A few numbers first',
@@ -167,13 +173,23 @@ export default function FinancePage({ circleId, lang }: { circleId: string; lang
   const [reserve, setReserve] = useState(DEFAULT_DAILY.reserve);
   const [events, setEvents] = useState<Ev[]>(DEFAULT_DAILY.events);
   const [fromReceipts, setFromReceipts] = useState(false);
-  const [mode, setMode] = useState<'daily' | 'monthly'>('daily');
+  const [mode, setMode] = useState<FinanceMode>('daily');
+  const [yearCash, setYearCash] = useState(DEFAULT_YEAR.cash);
+  const [yearFloor, setYearFloor] = useState(DEFAULT_YEAR.floor);
+  const [yearKeep, setYearKeep] = useState(DEFAULT_YEAR.keep);
+  const [course, setCourse] = useState<CourseForm>(DEFAULT_COURSE);
   const [ledgerRows, setLedgerRows] = useState<LedgerRow[]>(demoLedger);
   const [ledgerCash, setLedgerCash] = useState(String(CASE_DEMO_INITIAL_CASH));
 
   const form: FinanceForm = useMemo(
-    () => ({ mode, daily: { days, start, drug, income, living, reserve, events }, monthly: { cash: ledgerCash, rows: ledgerRows } }),
-    [mode, days, start, drug, income, living, reserve, events, ledgerCash, ledgerRows],
+    () => ({
+      mode,
+      daily: { days, start, drug, income, living, reserve, events },
+      monthly: { cash: ledgerCash, rows: ledgerRows },
+      year: { cash: yearCash, floor: yearFloor, keep: yearKeep },
+      course,
+    }),
+    [mode, days, start, drug, income, living, reserve, events, ledgerCash, ledgerRows, yearCash, yearFloor, yearKeep, course],
   );
   const applyForm = useCallback((f: FinanceForm) => {
     setMode(f.mode);
@@ -186,6 +202,10 @@ export default function FinancePage({ circleId, lang }: { circleId: string; lang
     setEvents(f.daily.events);
     setLedgerCash(f.monthly.cash);
     setLedgerRows(f.monthly.rows);
+    setYearCash(f.year.cash);
+    setYearFloor(f.year.floor);
+    setYearKeep(f.year.keep);
+    setCourse(f.course);
   }, []);
   const saveState = usePlanSync(circleId, form, applyForm);
 
@@ -230,10 +250,10 @@ export default function FinancePage({ circleId, lang }: { circleId: string; lang
       <PageHero icon={<Wallet size={26} />} eyebrow={t.eyebrow} title={t.title} lead={t.lead} tone="sky" />
 
       <div className={`${ui.chips} ${s.modeSwitch}`} role="radiogroup" aria-label={t.mode} onKeyDown={radioKeys}>
-        {(['daily', 'monthly'] as const).map((m) => (
+        {(['daily', 'monthly', 'year', 'course'] as const).map((m) => (
           // biome-ignore lint/a11y/useSemanticElements: styled ARIA radio group; radioKeys adds the arrow-key behaviour of native radios
           <button type="button" key={m} role="radio" aria-checked={mode === m} className={ui.chip} onClick={() => setMode(m)}>
-            {m === 'daily' ? t.modeDaily : t.modeMonthly}
+            {{ daily: t.modeDaily, monthly: t.modeMonthly, year: t.modeYear, course: t.modeCourse }[m]}
           </button>
         ))}
       </div>
@@ -241,6 +261,10 @@ export default function FinancePage({ circleId, lang }: { circleId: string; lang
 
       {mode === 'monthly' ? (
         <MonthlyLedger lang={lang} rows={ledgerRows} setRows={setLedgerRows} cash={ledgerCash} setCash={setLedgerCash} />
+      ) : mode === 'year' ? (
+        <FirstYearPlanner lang={lang} cash={yearCash} setCash={setYearCash} floor={yearFloor} setFloor={setYearFloor} keep={yearKeep} setKeep={setYearKeep} />
+      ) : mode === 'course' ? (
+        <CourseEstimator lang={lang} form={course} setForm={setCourse} />
       ) : (
       <>
 
