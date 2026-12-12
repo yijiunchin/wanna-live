@@ -113,10 +113,14 @@ export function PatternTimeline({ lang }: { lang: Lang }) {
                     <motion.path
                       d="M2 12 H92"
                       className={s.arrowPath}
-                      initial={reduce ? false : ({ pathLength: 0 } as never)}
-                      whileInView={{ pathLength: 1 } as never}
+                      // 圓頭端點在 pathLength 為 0 時仍會畫出一個點，所以動畫開始前先隱藏
+                      initial={reduce ? false : ({ pathLength: 0, opacity: 0 } as never)}
+                      whileInView={{ pathLength: 1, opacity: 1 } as never}
                       viewport={{ once: true }}
-                      transition={{ delay: base(i) + 0.5, duration: 0.6, ease: 'easeInOut' }}
+                      transition={{
+                        pathLength: { delay: base(i) + 0.5, duration: 0.6, ease: 'easeInOut' },
+                        opacity: { delay: base(i) + 0.5, duration: 0.01 },
+                      }}
                     />
                     <motion.path
                       d="M86 5 L96 12 L86 19"
