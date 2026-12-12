@@ -6,8 +6,19 @@
  * 正數是支出、負數是收入（例如理賠 `['claim', -42000]`）。同日收支按日終合計。
  */
 
-/** 一筆逐日交易：`[類別, 流出金額]`，正為支出、負為收入。 */
-export type DayEntry = readonly [label: string, outflow: number];
+/** 匯入 Excel 時，這筆交易對應的原始工作表列（只留在使用者的瀏覽器，不上傳）。 */
+export interface SourceRow {
+  sheet: string;
+  rowNumber: string;
+  headers: Record<string, string>;
+  values: Record<string, string>;
+}
+
+/**
+ * 一筆逐日交易：`[類別, 流出金額, 依據, 證據等級, 原始列]`，正為支出、負為收入。
+ * 後三個欄位只用來顯示「查看這筆的依據」，不影響計算。
+ */
+export type DayEntry = readonly [label: string, outflow: number, ref?: string, grade?: string, source?: SourceRow];
 
 export interface TopUp {
   /** 補款日（0 表示期初） */

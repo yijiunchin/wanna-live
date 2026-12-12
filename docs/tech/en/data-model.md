@@ -218,7 +218,7 @@ The inputs on the treatment costs page, one row per care circle, read and writte
 | Column | Description |
 |---|---|
 | `circle_id` | Care circle (primary key) |
-| `json` | Inputs for the day-by-day estimate and the month-by-month ledger; see `apps/api/src/lib/finance-plan.ts` for the shape and validation |
+| `json` | Inputs for the day-by-day estimate, the month-by-month ledger, the first-year reserve and the course estimate; see `apps/api/src/lib/finance-plan.ts` for the shape and validation. `year` and `course` are optional; older saves don't have them |
 | `updated_by` | User who last changed it |
 | `updated_at` | When it was last changed |
 

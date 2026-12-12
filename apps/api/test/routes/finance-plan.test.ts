@@ -102,4 +102,33 @@ describe('/api/circles/:id/finance-plan', () => {
     expect(r.body.plan.extra).toBeUndefined();
     expect(r.body.plan.daily.events[0]).toEqual({ day: 30, amount: 20000, kind: 'out', label: 'x'.repeat(100) });
   });
+
+  const YEAR = { cash: 320000, floor: 20000, keep: false };
+  const COURSE = { years: 1.5, cash: 15000, reserve: 2000, interval: 30, fee: 8000, events: [{ type: 'claim', day: 45, amount: 5000 }] };
+
+  it('存首年準備金與依療程回推的輸入，讀回一樣', async () => {
+    const r = await family.client.put(base, { plan: { ...PLAN, mode: 'course', year: YEAR, course: COURSE } });
+    expect(r.status).toBe(200);
+    const g = await patient.client.get(base);
+    expect(g.body.plan).toMatchObject({ mode: 'course', year: YEAR, course: COURSE });
+  });
+
+  it('舊格式（沒有 year、course）照樣可以存', async () => {
+    const r = await patient.client.put(base, { plan: PLAN });
+    expect(r.status).toBe(200);
+    expect(r.body.plan.year).toBeUndefined();
+  });
+
+  it('拒絕格式不對的首年準備金或療程輸入', async () => {
+    const bad = async (plan: unknown) => (await patient.client.put(base, { plan })).status;
+    expect(await bad({ ...PLAN, year: { ...YEAR, keep: 'yes' } })).toBe(400);
+    expect(await bad({ ...PLAN, year: { ...YEAR, cash: 1.5 } })).toBe(400);
+    expect(await bad({ ...PLAN, course: { ...COURSE, years: 101 } })).toBe(400);
+    expect(await bad({ ...PLAN, course: { ...COURSE, fee: -1 } })).toBe(400);
+    expect(await bad({ ...PLAN, course: { ...COURSE, events: [{ type: 'gift', day: 1, amount: 1 }] } })).toBe(400);
+    expect(await bad({ ...PLAN, course: { ...COURSE, events: [{ type: 'claim', day: 36501, amount: 1 }] } })).toBe(400);
+    expect(await bad({ ...PLAN, course: { ...COURSE, events: Array.from({ length: 201 }, () => COURSE.events[0]) } })).toBe(400);
+    expect(await bad({ ...PLAN, course: 'x' })).toBe(400);
+    expect(t.db.query('SELECT * FROM finance_plans')).toHaveLength(0);
+  });
 });

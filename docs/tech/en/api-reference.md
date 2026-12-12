@@ -140,7 +140,7 @@ See [AI design and safety](/docs/en/tech/ai-safety/) for the safety rules.
 |---|---|---|
 | `GET` | `/api/finance/estimate?…` | Treatment cost estimate computed by `packages/finance` |
 | `GET` | `/api/circles/:id/finance-plan` | The circle's saved cost inputs: `{plan, updatedAt, updatedBy}`; `plan` is `null` until first saved. Needs the `finance` scope |
-| `PUT` | `/api/circles/:id/finance-plan` | `{plan}` replaces the saved inputs (day-by-day and month-by-month); the server validates every field. Needs the `finance` scope |
+| `PUT` | `/api/circles/:id/finance-plan` | `{plan}` replaces the saved inputs (day-by-day, month-by-month, first-year reserve and course estimate); the server validates every field. Needs the `finance` scope |
 
 `CONTRACT.md` doesn't define the query parameters yet. The public interface of `packages/finance` is `estimateCareCost(input: CareCostInput): CareCostResult`:
 
@@ -171,3 +171,18 @@ The month-by-month view on the costs page doesn't call the API. The front end ca
 | `initialCash` | Cash at the start of month 1 (non-negative whole number) |
 
 Only months that are `actual`, `estimate` or `demo` without a break from month 1 are counted. The result gives each month's `balance`, `gap` and `reserveThroughMonth` (`null` for months not counted), and a `summary` with `requiredInitialCash`, `peakGap`, `firstShortfallMonth`, `lastMonthBalance` and more. The sample figures are `CASE_DEMO_MONTHS`, taken from `reference/ALL-Case-Import/case_demo.csv`.
+
+### First-year reserve and course estimate (computed in the front end, no API)
+
+These two views don't call the API either. The calculations live in `packages/finance` and port the earlier `ALL-Demo.html`.
+
+| Function | Description |
+|---|---|
+| `simulateDaily(days, u, L, options)` | Simulates 365 days. `u` is starting cash, `L` the balance to keep (0 for cover-bills-only); `options` can switch off the `pair`, `collection`, `train`, `hotel` and `family` categories. Returns `K` (starting cash needed), `plan` (each top-up's `d`, `amount`, `before`, `after`), `paid` and the daily `path` |
+| `withExtraExpense(days, amount, day)` | Adds an `extra` expense on day `day` |
+| `scenarioRisk(days, u, L, options, scenarios, alpha)` | Adds each scenario's extra cost on day 217 and returns the weighted scenario count, how many fall below the minimum, the weighted probability and the target reserve. Throws if weights don't total 100, an amount is negative or `alpha` is outside [0, 100) |
+| `familyStress(extra, floor)` | The sample family case |
+| `redactDays(days)` | Totals each day by category and rounds running totals to NT$100, for the demo download |
+| `estimateCourse(duration, cash, reserve, interval, fee, events)` | Starting cash needed for a course; `courseDaysFromYears(years)` converts years to days |
+
+The default data is `FIRST_YEAR_DEMO_DAYS` (a fictional family, `packages/finance/src/fixtures/v0-demo-days.json`). Reading the original Excel workbook, saving the private copy and exporting CSV all happen in the browser (`apps/site/src/app/features/finance/lib/workbook.ts`); files never reach the server.

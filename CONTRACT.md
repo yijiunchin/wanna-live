@@ -98,6 +98,6 @@
 ## 治療費用試算存檔（2026-12-12）
 
 - 新增表 `finance_plans`：`circle_id` pk, `json`, `updated_by`, `updated_at`。每個照護圈一份治療費用頁的試算輸入（逐日估算與按月記帳）。
-- `GET/PUT /api/circles/:id/finance-plan`：需要 `finance` 範圍。GET → `{plan, updatedAt, updatedBy}`，還沒存過時 `plan` 為 `null`；PUT `{plan}` 覆蓋整份。`plan` 的欄位與驗證見 `apps/api/src/lib/finance-plan.ts`。
+- `GET/PUT /api/circles/:id/finance-plan`：需要 `finance` 範圍。GET → `{plan, updatedAt, updatedBy}`，還沒存過時 `plan` 為 `null`；PUT `{plan}` 覆蓋整份。`plan.mode` 為 `daily`、`monthly`、`year` 或 `course`；`year`（首年準備金）與 `course`（依療程回推）為選填。欄位與驗證見 `apps/api/src/lib/finance-plan.ts`。
 - 示範模式的前端不讀也不存；示範資料重設時一併清除示範圈子的 `finance_plans`。
 - 按月記帳的計算在前端以 `packages/finance` 的 `caseCashflow` 進行，不經過 API。
