@@ -84,10 +84,11 @@ img, video, canvas, svg { max-width: 100%; max-height: 100%; }
 body { font-family: var(--font-zh); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 .slide { font-family: var(--font-zh); color: var(--wl-text); }
 .en { font-family: var(--font-en); font-style: italic; font-weight: 400; letter-spacing: 0.005em; }
-.kicker { font-family: var(--font-en); font-size: 22px; letter-spacing: 0.22em; text-transform: uppercase; font-style: normal; font-weight: 500; }
+.kicker.zh { font-family: var(--font-zh); letter-spacing: .16em; font-weight: 700; }
+.kicker { font-family: var(--font-en); font-size: 25px; letter-spacing: 0.22em; text-transform: uppercase; font-style: normal; font-weight: 500; }
 h1, h2 { font-family: var(--font-zh-display); font-weight: 900; letter-spacing: 0.02em; line-height: 1.18; }
 h2 { font-size: 68px; }
-.subtitle { font-size: 30px; margin-top: 14px; }
+.subtitle { font-size: 34px; margin-top: 14px; }
 .num { font-family: var(--font-en); font-style: normal; font-variant-numeric: lining-nums tabular-nums; }
 
 /* 三種天色：夜（黎明前）、破曉、早晨 */
@@ -97,8 +98,8 @@ h2 { font-size: 68px; }
 .slide.sunrise { background: radial-gradient(1500px 900px at 50% 125%, rgba(247,179,43,.75), rgba(242,107,58,.35) 40%, transparent 70%), linear-gradient(180deg, #fff3e6 0%, #ffd9b8 100%); color: var(--wl-text); }
 
 /* 頁面框架：左上品牌、右上頁碼、左下英文章節名 */
-.chrome { position: absolute; left: 96px; right: 96px; top: 56px; display: flex; justify-content: space-between; align-items: center; font-size: 20px; z-index: 5; }
-.chrome .brand { display: flex; align-items: center; gap: 12px; font-family: var(--font-en); font-weight: 600; font-size: 24px; letter-spacing: .01em; }
+.chrome { position: absolute; left: 96px; right: 96px; top: 56px; display: flex; justify-content: space-between; align-items: center; font-size: 23px; z-index: 5; }
+.chrome .brand { display: flex; align-items: center; gap: 12px; font-family: var(--font-en); font-weight: 600; font-size: 28px; letter-spacing: .01em; }
 .chrome .brand svg { width: 40px; height: 40px; }
 .chrome .page { font-family: var(--font-en); letter-spacing: .2em; opacity: .7; }
 .night .chrome, .dawn .chrome { color: var(--night-muted); }
@@ -144,16 +145,23 @@ html.is-exporting *, html.is-exporting *::before, html.is-exporting *::after {
 .cover-foot { position: absolute; left: 0; right: 0; top: 812px; text-align: center; color: var(--night-text); z-index: 3; }
 .cover-foot .wordmark { font-family: var(--font-en); font-size: 64px; font-weight: 600; letter-spacing: .01em; }
 .cover-foot .wordmark b { color: var(--night-sunrise); font-weight: 600; }
-.cover-foot p { font-size: 32px; margin-top: 10px; color: var(--night-text); }
-.cover-foot p .en { font-size: 26px; color: var(--night-muted); margin-left: 12px; }
-.cover-foot .url { margin-top: 20px; font-family: var(--font-en); font-size: 24px; letter-spacing: .12em; color: var(--night-gold); }
+.cover-foot p { font-size: 37px; margin-top: 10px; color: var(--night-text); }
+.cover-foot p .en { font-size: 30px; color: var(--night-muted); margin-left: 12px; }
+/* 封面右下的 QR code：高度對齊 WannaLive 到網址這一段，右緣對齊頁碼 */
+.cover-qr { position: absolute; right: 96px; top: 814px; z-index: 4; display: flex; align-items: flex-end; gap: 26px; text-decoration: none; color: var(--night-text); }
+.cover-qr-cap { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding-bottom: 6px; font-family: var(--font-zh-display); font-size: 34px; font-weight: 700; letter-spacing: .08em; line-height: 1.2; }
+.cover-qr-cap small { font-family: var(--font-zh); font-size: 22px; font-weight: 500; letter-spacing: .24em; color: var(--night-gold); }
+.cover-qr-cap::after { content: ""; width: 56px; height: 3px; margin-top: 8px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--night-sunrise)); order: -1; margin: 0 0 10px; }
+.cover-qr-tile { display: block; padding: 10px; border-radius: 22px; background: #FFF8F1; box-shadow: 0 0 0 1px rgba(255,214,110,.35), 0 0 0 9px rgba(255,248,241,.06), 0 18px 48px -14px rgba(242,107,58,.55); }
+.cover-qr-tile img { display: block; width: 174px; height: 174px; border-radius: 10px; image-rendering: pixelated; }
+.cover-foot .url { margin-top: 20px; font-family: var(--font-en); font-size: 28px; letter-spacing: .12em; color: var(--night-gold); }
 
 /* ===========================================
    SLIDE 2：小盧的一年
    =========================================== */
 .s2 h2 { font-size: 64px; }
 .s2 .subtitle { color: var(--night-gold); }
-.consent { position: absolute; right: 0; top: 104px; font-size: 20px; color: var(--night-muted); border: 1px solid var(--night-border); border-radius: 999px; padding: 8px 20px; }
+.consent { position: absolute; right: 0; top: 104px; font-size: 23px; color: var(--night-muted); border: 1px solid var(--night-border); border-radius: 999px; padding: 8px 20px; }
 .timeline { position: absolute; left: 0; right: 0; top: 196px; height: 300px; }
 .timeline .axis { position: absolute; left: 0; right: 0; top: 150px; height: 3px; background: linear-gradient(90deg, var(--night-border), var(--night-sunrise) 92%, var(--night-gold)); transform-origin: left; transform: scaleX(0); transition: transform 1.9s linear .2s; }
 .slide.visible .timeline .axis { transform: scaleX(1); }
@@ -165,8 +173,8 @@ html.is-exporting *, html.is-exporting *::before, html.is-exporting *::after {
 .tnode.hot .dot { border-color: var(--night-rose); background: var(--night-rose); box-shadow: 0 0 0 8px rgba(255,122,156,.18); }
 .tnode.alert .dot { border-color: var(--night-alert); background: var(--night-alert); box-shadow: 0 0 0 8px rgba(255,107,107,.2); }
 .tnode.gold .dot { border-color: var(--night-gold); background: var(--night-gold); box-shadow: 0 0 0 10px rgba(255,200,87,.22); }
-.tnode .lbl { position: absolute; left: -10px; width: 260px; font-size: 21px; line-height: 1.38; color: var(--night-text); }
-.tnode .lbl .dt { display: block; font-family: var(--font-en); font-size: 18px; color: var(--night-muted); letter-spacing: .06em; margin-bottom: 4px; }
+.tnode .lbl { position: absolute; left: -10px; width: 300px; font-size: 23px; line-height: 1.38; color: var(--night-text); }
+.tnode .lbl .dt { display: block; font-family: var(--font-en); font-size: 21px; color: var(--night-muted); letter-spacing: .06em; margin-bottom: 4px; }
 .tnode.up .lbl { bottom: 26px; }
 .tnode.down .lbl { top: 26px; }
 .tnode.up::before, .tnode.down::before { content: ""; position: absolute; left: -1px; width: 2px; background: var(--night-border); }
@@ -174,31 +182,31 @@ html.is-exporting *, html.is-exporting *::before, html.is-exporting *::after {
 .tnode.hot .lbl { color: #ffd0dc; } .tnode.alert .lbl { color: #ffc2c2; } .tnode.gold .lbl { color: var(--night-gold); }
 
 .s2-cards { position: absolute; left: 0; right: 0; top: 520px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; }
-.sketch { position: relative; background: #fbf3e6; color: #2a1e17; border-radius: 6px; padding: 30px 36px 28px; rotate: -1.2deg; box-shadow: 0 24px 60px -20px rgba(0,0,0,.6); background-image: repeating-linear-gradient(180deg, transparent 0 41px, rgba(91,127,214,.16) 41px 42px); }
+.sketch { position: relative; background: #fbf3e6; color: #2a1e17; border-radius: 6px; padding: 24px 36px 20px; rotate: -1.2deg; box-shadow: 0 24px 60px -20px rgba(0,0,0,.6); background-image: repeating-linear-gradient(180deg, transparent 0 41px, rgba(91,127,214,.16) 41px 42px); }
 .sketch .tape { position: absolute; top: -14px; left: 46%; width: 120px; height: 30px; background: rgba(247,179,43,.55); transform: rotate(3deg); }
-.sketch h3 { font-family: var(--font-zh-display); font-size: 28px; font-weight: 700; }
-.sketch h3 .en { font-size: 20px; color: var(--wl-text-muted); margin-left: 10px; }
+.sketch h3 { font-family: var(--font-zh-display); font-size: 30px; font-weight: 700; }
+.sketch h3 .en { font-size: 23px; color: var(--wl-text-muted); margin-left: 10px; }
 .sketch .rows { margin-top: 14px; display: grid; gap: 8px; }
-.sketch .row { display: grid; grid-template-columns: 290px 48px 1fr; align-items: center; font-size: 22px; font-family: var(--font-zh-display); font-weight: 500; }
-.sketch .row .arrow { color: var(--wl-sunrise); font-size: 30px; text-align: center; }
+.sketch .row { display: grid; grid-template-columns: 290px 48px 1fr; align-items: center; font-size: 24px; font-family: var(--font-zh-display); font-weight: 500; }
+.sketch .row .arrow { color: var(--wl-sunrise); font-size: 34px; text-align: center; }
 .sketch .row .rash { color: #b8304f; }
 .sketch .ring { position: absolute; right: 20px; top: 52px; width: 210px; height: 120px; }
-.sketch .verdict { margin-top: 16px; padding-top: 14px; border-top: 2px dashed rgba(42,30,23,.25); font-size: 23px; display: flex; gap: 16px; align-items: baseline; }
-.stamp { display: inline-block; font-family: var(--font-zh-display); font-weight: 900; color: var(--wl-alert); border: 4px solid var(--wl-alert); border-radius: 8px; padding: 2px 14px; transform: rotate(-3deg); font-size: 28px; opacity: 0; scale: 1.6; transition: opacity .35s ease 3s, scale .5s cubic-bezier(.3,1.6,.5,1) 3s; }
+.sketch .verdict { margin-top: 16px; padding-top: 14px; border-top: 2px dashed rgba(42,30,23,.25); font-size: 22px; display: flex; gap: 16px; align-items: center; }
+.stamp { display: inline-block; flex: none; white-space: nowrap; font-family: var(--font-zh-display); font-weight: 900; color: var(--wl-alert); border: 4px solid var(--wl-alert); border-radius: 8px; padding: 2px 14px; transform: rotate(-3deg); font-size: 32px; opacity: 0; scale: 1.6; transition: opacity .35s ease 3s, scale .5s cubic-bezier(.3,1.6,.5,1) 3s; }
 .slide.visible .stamp { opacity: 1; scale: 1; }
 .contra { background: var(--night-elevated); border: 1px solid var(--night-border); border-radius: 24px; padding: 30px 34px; }
-.contra h3 { font-size: 26px; font-weight: 700; color: var(--night-text); }
-.contra h3 .en { font-size: 20px; color: var(--night-muted); margin-left: 10px; font-weight: 400; }
+.contra h3 { font-size: 30px; font-weight: 700; color: var(--night-text); }
+.contra h3 .en { font-size: 23px; color: var(--night-muted); margin-left: 10px; font-weight: 400; }
 .vs { display: grid; grid-template-columns: 1fr 56px 1.25fr; align-items: stretch; margin-top: 18px; }
-.vs .doc { background: rgba(255,255,255,.04); border-radius: 14px; padding: 16px 20px; font-size: 21px; line-height: 1.5; color: var(--night-muted); }
-.vs .doc strong { display: block; color: var(--night-text); font-size: 25px; margin-top: 6px; }
-.vs .doc ul { list-style: none; margin-top: 6px; color: var(--night-text); font-size: 22px; }
-.vs .doc li::before { content: "✕"; color: var(--night-alert); margin-right: 10px; font-size: 18px; }
+.vs .doc { background: rgba(255,255,255,.04); border-radius: 14px; padding: 16px 20px; font-size: 24px; line-height: 1.5; color: var(--night-muted); }
+.vs .doc strong { display: block; color: var(--night-text); font-size: 29px; margin-top: 6px; }
+.vs .doc ul { list-style: none; margin-top: 6px; color: var(--night-text); font-size: 25px; }
+.vs .doc li::before { content: "✕"; color: var(--night-alert); margin-right: 10px; font-size: 21px; }
 .vs.one { grid-template-columns: 1fr; }
 .vs.one ul { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
-.contra-note { margin-top: 16px; font-size: 21px; color: var(--night-gold); }
-.vs .mid { display: flex; align-items: center; justify-content: center; font-family: var(--font-en); font-size: 26px; color: var(--night-sunrise); }
-.s2-foot { position: absolute; left: 0; right: 0; bottom: 0; font-size: 22px; color: var(--night-muted); }
+.contra-note { margin-top: 16px; font-size: 24px; color: var(--night-gold); }
+.vs .mid { display: flex; align-items: center; justify-content: center; font-family: var(--font-en); font-size: 30px; color: var(--night-sunrise); }
+.s2-foot { position: absolute; left: 0; right: 0; bottom: -34px; font-size: 25px; color: var(--night-muted); }
 .s2-foot b { color: var(--night-gold); font-weight: 500; }
 
 /* ===========================================
@@ -209,14 +217,14 @@ html.is-exporting *, html.is-exporting *::before, html.is-exporting *::after {
 .user { background: rgba(23,33,63,.72); border: 1px solid var(--night-border); border-radius: 24px; padding: 30px 26px 28px; min-height: 470px; display: flex; flex-direction: column; backdrop-filter: blur(4px); }
 .user .ico { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,138,91,.16); color: var(--night-sunrise); }
 .user .ico svg { width: 34px; height: 34px; }
-.user h3 { font-size: 32px; margin-top: 18px; font-weight: 700; }
-.user h3 .en { display: block; font-size: 20px; color: var(--night-muted); font-weight: 400; margin-top: 2px; }
-.user .pain { font-size: 23px; line-height: 1.6; margin-top: 16px; color: var(--night-text); flex: 1; }
-.user .gets { font-size: 20px; line-height: 1.5; color: var(--night-gold); border-top: 1px dashed var(--night-border); padding-top: 14px; }
+.user h3 { font-size: 37px; margin-top: 18px; font-weight: 700; }
+.user h3 .en { display: block; font-size: 23px; color: var(--night-muted); font-weight: 400; margin-top: 2px; }
+.user .pain { font-size: 26px; line-height: 1.6; margin-top: 16px; color: var(--night-text); flex: 1; }
+.user .gets { font-size: 23px; line-height: 1.5; color: var(--night-gold); border-top: 1px dashed var(--night-border); padding-top: 14px; }
 .user.patient { border-color: rgba(255,138,91,.6); background: linear-gradient(180deg, rgba(255,138,91,.14), rgba(23,33,63,.72) 60%); }
-.insight { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; align-items: center; gap: 24px; font-size: 32px; font-family: var(--font-zh-display); font-weight: 700; color: var(--night-text); }
+.insight { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; align-items: center; gap: 24px; font-size: 37px; font-family: var(--font-zh-display); font-weight: 700; color: var(--night-text); }
 .insight .bar { width: 10px; height: 64px; border-radius: 6px; background: linear-gradient(180deg, var(--night-gold), var(--night-sunrise)); }
-.insight .en { font-size: 24px; color: var(--night-muted); font-weight: 400; display: block; margin-top: 4px; }
+.insight .en { font-size: 28px; color: var(--night-muted); font-weight: 400; display: block; margin-top: 4px; }
 
 /* ===========================================
    SLIDE 4：產品與操作流程
@@ -229,22 +237,22 @@ html.is-exporting *, html.is-exporting *::before, html.is-exporting *::after {
 @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
 .core { position: absolute; left: 50%; top: 50%; width: 200px; height: 200px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 50% 70%, var(--wl-gold), var(--wl-sunrise) 75%); box-shadow: 0 0 0 18px rgba(247,179,43,.18), 0 0 90px 20px rgba(242,107,58,.35); display: grid; place-items: center; text-align: center; color: #fff; }
 .core b { font-family: var(--font-zh-display); font-size: 44px; display: block; }
-.core small { font-size: 18px; opacity: .92; }
+.core small { font-size: 21px; opacity: .92; }
 .member { position: absolute; width: 210px; transform: translate(-50%, -50%); text-align: center; }
-.member .chip { display: inline-block; background: var(--wl-bg-elevated); border: 2px solid var(--wl-border); border-radius: 999px; padding: 10px 24px; font-size: 26px; font-weight: 700; box-shadow: var(--wl-shadow, 0 10px 30px -12px rgba(150,70,20,.25)); }
-.member .chip .en { font-size: 16px; color: var(--wl-text-muted); margin-left: 6px; font-weight: 400; }
-.member .scope { margin-top: 8px; font-size: 18px; color: var(--wl-text-muted); line-height: 1.4; }
+.member .chip { display: inline-block; background: var(--wl-bg-elevated); border: 2px solid var(--wl-border); border-radius: 999px; padding: 10px 24px; font-size: 30px; font-weight: 700; box-shadow: var(--wl-shadow, 0 10px 30px -12px rgba(150,70,20,.25)); }
+.member .chip .en { font-size: 18px; color: var(--wl-text-muted); margin-left: 6px; font-weight: 400; }
+.member .scope { margin-top: 8px; font-size: 21px; color: var(--wl-text-muted); line-height: 1.4; }
 .member.ai .chip { border-color: var(--wl-sky); color: var(--wl-sky); }
-.circle-note { position: absolute; left: 0; right: 0; bottom: -4px; text-align: center; font-size: 21px; color: var(--wl-text-muted); }
+.circle-note { position: absolute; left: 0; right: 0; bottom: -4px; text-align: center; font-size: 24px; color: var(--wl-text-muted); }
 .flow { display: grid; gap: 18px; align-content: start; }
 .step { display: grid; grid-template-columns: 88px 1fr; gap: 22px; align-items: start; background: var(--wl-bg-elevated); border: 1px solid var(--wl-border); border-radius: 24px; padding: 24px 30px; box-shadow: 0 10px 30px -18px rgba(150,70,20,.35); }
 .step .n { width: 88px; height: 88px; border-radius: 22px; display: grid; place-items: center; font-family: var(--font-zh-display); font-weight: 900; font-size: 36px; color: #fff; background: linear-gradient(160deg, var(--wl-gold), var(--wl-sunrise)); }
 .step.rose .n { background: linear-gradient(160deg, #f59ab3, var(--wl-rose)); }
-.step h3 { font-size: 30px; font-weight: 700; }
-.step h3 .en { font-size: 20px; color: var(--wl-text-muted); margin-left: 10px; font-weight: 400; }
-.step p { font-size: 22px; line-height: 1.55; margin-top: 6px; color: #4a3a30; }
+.step h3 { font-size: 34px; font-weight: 700; }
+.step h3 .en { font-size: 23px; color: var(--wl-text-muted); margin-left: 10px; font-weight: 400; }
+.step p { font-size: 25px; line-height: 1.55; margin-top: 6px; color: #4a3a30; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.tag { font-size: 18px; padding: 4px 14px; border-radius: 999px; background: var(--wl-surface); color: var(--wl-sunrise-strong); border: 1px solid var(--wl-border); }
+.tag { font-size: 21px; padding: 4px 14px; border-radius: 999px; background: var(--wl-surface); color: var(--wl-sunrise-strong); border: 1px solid var(--wl-border); }
 
 /* ===========================================
    SLIDE 5：AI 原則與技術架構
@@ -254,20 +262,20 @@ html.is-exporting *, html.is-exporting *::before, html.is-exporting *::after {
 .principle blockquote { font-family: var(--font-zh-display); font-weight: 900; font-size: 58px; line-height: 1.32; letter-spacing: .02em; margin-top: 18px; }
 .principle blockquote .ai { color: var(--wl-sky); }
 .principle blockquote .human { color: var(--wl-rose); }
-.principle .en.big { font-size: 28px; color: var(--wl-text-muted); margin-top: 16px; }
+.principle .en.big { font-size: 32px; color: var(--wl-text-muted); margin-top: 16px; }
 .guards { list-style: none; margin-top: 34px; display: grid; gap: 14px; }
-.guards li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; font-size: 23px; line-height: 1.5; }
+.guards li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; font-size: 26px; line-height: 1.5; }
 .guards li::before { content: ""; width: 26px; height: 26px; margin-top: 4px; border-radius: 8px; background: var(--wl-leaf); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/contain no-repeat; }
 .guards li.red::before { background: var(--wl-alert); }
 .arch { position: relative; background: var(--night); color: var(--night-text); border-radius: 32px; padding: 34px 40px; box-shadow: 0 30px 70px -30px rgba(14,22,48,.7); overflow: hidden; }
 .arch::after { content: ""; position: absolute; left: 0; right: 0; bottom: -200px; height: 380px; background: radial-gradient(closest-side, rgba(255,138,91,.35), transparent); pointer-events: none; }
-.arch h3 { font-size: 26px; font-weight: 700; } .arch h3 .en { font-size: 19px; color: var(--night-muted); margin-left: 10px; font-weight: 400; }
+.arch h3 { font-size: 30px; font-weight: 700; } .arch h3 .en { font-size: 22px; color: var(--night-muted); margin-left: 10px; font-weight: 400; }
 .arch svg { display: block; width: 100%; height: auto; margin-top: 10px; }
 .arch .boxtxt { font-family: var(--font-zh); }
 .flowline { stroke-dasharray: 8 8; animation: dash 1.2s linear infinite; }
 @keyframes dash { to { stroke-dashoffset: -32; } }
 .stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; position: relative; z-index: 1; }
-.stack span { font-size: 18px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--night-border); color: var(--night-muted); }
+.stack span { font-size: 21px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--night-border); color: var(--night-muted); }
 .stack span b { color: var(--night-text); font-weight: 500; }
 
 /* ===========================================
@@ -277,19 +285,19 @@ html.is-exporting *, html.is-exporting *::before, html.is-exporting *::after {
 .ev { background: var(--wl-bg-elevated); border: 1px solid var(--wl-border); border-radius: 26px; padding: 28px 28px 26px; box-shadow: 0 10px 30px -18px rgba(150,70,20,.35); display: flex; flex-direction: column; }
 .ev .big { font-family: var(--font-en); font-weight: 600; font-size: 64px; line-height: 1; color: var(--wl-sunrise); font-style: normal; word-break: break-word; }
 .ev .big.zh { font-family: var(--font-zh-display); font-size: 46px; font-weight: 900; }
-.ev h3 { font-size: 26px; font-weight: 700; margin-top: 14px; }
-.ev h3 .en { display: block; font-size: 18px; color: var(--wl-text-muted); font-weight: 400; }
-.ev p { font-size: 20px; line-height: 1.55; color: #4a3a30; margin-top: 10px; }
+.ev h3 { font-size: 30px; font-weight: 700; margin-top: 14px; }
+.ev h3 .en { display: block; font-size: 21px; color: var(--wl-text-muted); font-weight: 400; }
+.ev p { font-size: 23px; line-height: 1.55; color: #4a3a30; margin-top: 10px; }
 .ev.alertc .big { color: var(--wl-alert); }
 .ev.leaf .big { color: var(--wl-leaf); }
 .ta { grid-column: 1 / -1; background: var(--wl-surface); border: 1px solid var(--wl-border); border-radius: 26px; padding: 26px 34px; display: grid; grid-template-columns: 290px 1fr; gap: 30px; }
-.ta h3 { font-size: 28px; font-weight: 700; line-height: 1.35; } .ta h3 .en { display: block; font-size: 19px; color: var(--wl-text-muted); font-weight: 400; margin-top: 6px; }
+.ta h3 { font-size: 32px; font-weight: 700; line-height: 1.35; } .ta h3 .en { display: block; font-size: 22px; color: var(--wl-text-muted); font-weight: 400; margin-top: 6px; }
 .ta-rows { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-.ta-row { background: var(--wl-bg-elevated); border-radius: 18px; padding: 16px 20px; font-size: 20px; line-height: 1.5; }
-.ta-row .q { color: var(--wl-text-muted); font-size: 18px; }
+.ta-row { background: var(--wl-bg-elevated); border-radius: 18px; padding: 16px 20px; font-size: 23px; line-height: 1.5; }
+.ta-row .q { color: var(--wl-text-muted); font-size: 21px; }
 .ta-row .a { margin-top: 6px; font-weight: 500; }
 .ta-row .a::before { content: "→ "; color: var(--wl-sunrise); }
-.feedback { grid-column: 1 / -1; font-size: 22px; color: var(--wl-text-muted); }
+.feedback { grid-column: 1 / -1; font-size: 25px; color: var(--wl-text-muted); }
 
 /* ===========================================
    SLIDE 7：邊界與下一步
@@ -299,36 +307,38 @@ html.is-exporting *, html.is-exporting *::before, html.is-exporting *::after {
 .panel { border-radius: 28px; padding: 32px 38px; }
 .panel.limits { background: var(--night-elevated); border: 1px solid var(--night-border); }
 .panel.next { background: linear-gradient(170deg, rgba(255,138,91,.18), rgba(23,33,63,.6)); border: 1px solid rgba(255,138,91,.4); }
-.panel h3 { font-size: 30px; font-weight: 700; } .panel h3 .en { font-size: 20px; color: var(--night-muted); margin-left: 10px; font-weight: 400; }
+.panel h3 { font-size: 34px; font-weight: 700; } .panel h3 .en { font-size: 23px; color: var(--night-muted); margin-left: 10px; font-weight: 400; }
 .lim { list-style: none; margin-top: 18px; display: grid; gap: 14px; }
-.lim li { display: grid; grid-template-columns: 210px 1fr; gap: 18px; font-size: 22px; line-height: 1.5; padding-bottom: 14px; border-bottom: 1px solid var(--night-border); }
+.lim li { display: grid; grid-template-columns: 210px 1fr; gap: 18px; font-size: 25px; line-height: 1.5; padding-bottom: 14px; border-bottom: 1px solid var(--night-border); }
 .lim li:last-child { border-bottom: 0; padding-bottom: 0; }
 .lim li b { color: var(--night-gold); font-weight: 700; }
 .lim li span { color: var(--night-text); }
 .nx { list-style: none; margin-top: 18px; counter-reset: nx; display: grid; gap: 16px; }
-.nx li { counter-increment: nx; display: grid; grid-template-columns: 52px 1fr; gap: 14px; font-size: 23px; line-height: 1.5; }
-.nx li::before { content: counter(nx); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-en); font-size: 22px; background: var(--night-sunrise); color: var(--night); font-weight: 600; }
-.nx li small { display: block; font-size: 19px; color: var(--night-muted); }
+.nx li { counter-increment: nx; display: grid; grid-template-columns: 52px 1fr; gap: 14px; font-size: 26px; line-height: 1.5; }
+.nx li::before { content: counter(nx); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-en); font-size: 25px; background: var(--night-sunrise); color: var(--night); font-weight: 600; }
+.nx li small { display: block; font-size: 22px; color: var(--night-muted); }
 
 /* ===========================================
    SLIDE 8：團隊分工與網址
    =========================================== */
 .s8-grid { position: absolute; left: 0; right: 0; top: 230px; bottom: 0; display: grid; grid-template-columns: 1fr 470px; gap: 56px; }
-.team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-content: start; font-size: 24px; }
+.team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-content: start; font-size: 28px; }
 .team-card { background: rgba(255,255,255,.82); border: 1px solid var(--wl-border); border-radius: 22px; padding: 22px 26px; box-shadow: 0 10px 30px -18px rgba(150,70,20,.35); }
-.team-card .name { font-family: var(--font-zh-display); font-size: 32px; font-weight: 900; }
-.team-card .role { font-size: 21px; color: var(--wl-sunrise-strong); margin-top: 2px; font-weight: 500; }
-.team-card .work { font-size: 20px; line-height: 1.55; color: #4a3a30; margin-top: 8px; }
+.team-card .name { font-family: var(--font-zh-display); font-size: 37px; font-weight: 900; }
+.team-card .role { font-size: 24px; color: var(--wl-sunrise-strong); margin-top: 2px; font-weight: 500; }
+.team-card .work { font-size: 23px; line-height: 1.55; color: #4a3a30; margin-top: 8px; }
 .team-grid .placeholder { grid-column: 1 / -1; border: 3px dashed var(--wl-sunrise); border-radius: 22px; padding: 40px; font-family: var(--font-en); font-size: 40px; color: var(--wl-sunrise-strong); text-align: center; background: rgba(255,255,255,.5); }
-.aidlc { margin-top: 22px; font-size: 21px; color: var(--wl-text-muted); line-height: 1.55; }
+.aidlc { margin-top: 22px; font-size: 24px; color: var(--wl-text-muted); line-height: 1.55; }
 .aidlc b { color: var(--wl-text); font-weight: 500; }
+a.cover-qr:focus-visible, a.qr-card:focus-visible { outline: 3px solid #f7b32b; outline-offset: 4px; }
+a.qr-card { display: block; color: inherit; text-decoration: none; }
 .qr-card { background: var(--wl-bg); border-radius: 32px; padding: 34px; text-align: center; box-shadow: 0 30px 70px -30px rgba(150,70,20,.6); align-self: start; }
 .qr-card img { width: 320px; height: 320px; image-rendering: pixelated; border-radius: 12px; }
-.qr-card .url { font-family: var(--font-en); font-size: 32px; font-weight: 600; margin-top: 16px; color: var(--wl-text); }
-.qr-card p { font-size: 20px; color: var(--wl-text-muted); margin-top: 8px; line-height: 1.5; }
+.qr-card .url { font-family: var(--font-en); font-size: 37px; font-weight: 600; margin-top: 16px; color: var(--wl-text); }
+.qr-card p { font-size: 23px; color: var(--wl-text-muted); margin-top: 8px; line-height: 1.5; }
 .closing { position: absolute; left: 96px; right: 96px; bottom: 64px; display: flex; align-items: baseline; gap: 26px; }
 .closing .line { font-family: var(--font-zh-display); font-weight: 900; font-size: 44px; color: var(--wl-text); }
-.closing .en { font-size: 26px; color: var(--wl-sunrise-strong); }
+.closing .en { font-size: 30px; color: var(--wl-sunrise-strong); }
 
 /* ===========================================
    DECK UI（舞台外）
@@ -340,6 +350,8 @@ body.idle, body.idle * { cursor: none !important; }
 .deck-viewport.dragging { cursor: grabbing; }
 .viewer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1002; padding: 28px 20px 14px; display: flex; align-items: center; gap: 14px; font-family: "Noto Sans TC", system-ui, sans-serif; color: #fff; background: linear-gradient(180deg, transparent, rgba(8,12,28,.72)); opacity: 0; transition: opacity .35s ease; user-select: none; -webkit-user-select: none; }
 .viewer.show, .viewer:hover, .viewer.scrubbing { opacity: 1; }
+.viewer { pointer-events: none; } /* 只讓按鈕與進度線接收點擊，不擋住封面的 QR code */
+.viewer > * { pointer-events: auto; }
 @media (hover: none) { .viewer { opacity: 1; } }
 .viewer button { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; transition: background .2s; }
 .viewer button:hover { background: rgba(255,255,255,.24); }
@@ -402,13 +414,17 @@ html.is-exporting .viewer { display: none; }
   <div class="chrome"><span class="brand" style="color:#f5ede6"></span><span class="page">01 / 08</span></div>
   <div class="cover-text">
     <h1 class="reveal d2">想活下去的每一天<br>都有人記得</h1>
-    <span class="en reveal d4">Every day you want to live, someone remembers.</span>
+    
   </div>
   <div class="cover-foot">
     <div class="wordmark reveal d10">Wanna<b>Live</b></div>
-    <p class="reveal d11">口袋裡的 AI 個案管理師，加上一圈真人<span class="en">An AI case manager in your pocket, and the people around you</span></p>
+    <p class="reveal d11">口袋裡的 AI 個案管理師，加上一圈真人</p>
     <div class="url reveal d12">wannalive.yijiun.com</div>
   </div>
+  <a class="cover-qr reveal d12" href="https://wannalive.yijiun.com" target="_blank" rel="noopener" aria-label="開啟 WannaLive 產品網站">
+    <span class="cover-qr-cap"><small>手機掃描</small>立即試用</span>
+    <span class="cover-qr-tile"><img src="qr-wannalive.png" alt="https://wannalive.yijiun.com 的 QR code"></span>
+  </a>
 </section>
 
 <!-- ============ SLIDE 2：小盧的一年 ============ -->
@@ -416,7 +432,7 @@ html.is-exporting .viewer { display: none; }
   <div class="chrome"><span class="brand"></span><span class="page">02 / 08</span></div>
   <div class="content">
     <h2 class="reveal">小盧的一年：三次住院、兩次過敏</h2>
-    <p class="subtitle en reveal d1">One year, three hospital stays, and the same reaction twice.</p>
+    
     <span class="consent reveal d2">小盧是我們的組員｜本人同意，資料已去識別化</span>
 
     <div class="timeline">
@@ -430,13 +446,13 @@ html.is-exporting .viewer { display: none; }
       <div class="tnode down reveal" style="left:1080px;--t:1.39s"><i class="dot"></i><div class="lbl"><span class="dt">2026.03.11｜D0</span>全合幹細胞移植，白血球最低到 <span class="num">20</span></div></div>
       <div class="tnode up gold reveal" style="left:1260px;--t:1.59s"><i class="dot"></i><div class="lbl"><span class="dt">D+12</span>白血球回到 <span class="num">5,100</span></div></div>
       <div class="tnode down reveal" style="left:1440px;--t:1.78s"><i class="dot"></i><div class="lbl"><span class="dt">2026.03.31</span>出院帶 <span class="num">8</span> 種藥<br>Cyclosporine 每 <span class="num">12</span> 小時</div></div>
-      <div class="tnode up gold reveal" style="left:1620px;--t:1.98s"><i class="dot"></i><div class="lbl" style="left:-150px"><span class="dt">現在 Now</span>每天一顆標靶藥，<br>一顆 <span class="num">NT$2,009</span>，全額自費</div></div>
+      <div class="tnode up gold reveal" style="left:1620px;--t:1.98s"><i class="dot"></i><div class="lbl" style="left:-180px;width:288px"><span class="dt">現在</span>每天一顆標靶藥，<br>一顆 <span class="num">NT$2,009</span>，全額自費</div></div>
     </div>
 
     <div class="s2-cards">
       <div class="sketch reveal" style="transition-delay:2.2s">
         <span class="tape"></span>
-        <h3>小盧自己畫的時序圖<span class="en">Drawn by hand</span></h3>
+        <h3>小盧自己畫的時序圖</h3>
         <div class="rows">
           <div class="row"><span>10/04 打長效生長激素</span><span class="arrow">→</span><span class="rash">10/05 頸到大腿蕁麻疹、水便 5 次</span></div>
           <div class="row"><span>12/04 打同一種針</span><span class="arrow">→</span><span class="rash">12/05 臉、頸、大腿蕁麻疹、水便</span></div>
@@ -444,7 +460,7 @@ html.is-exporting .viewer { display: none; }
         <div class="verdict"><span>兩次都在打針隔天。移植後過敏原會改變，這些過敏不進病歷</span><span class="stamp">只能自己記</span></div>
       </div>
       <div class="contra reveal" style="transition-delay:2.6s">
-        <h3>吃的禁忌，寫在藥物衛教單上<span class="en">Food rules from the drug sheet</span></h3>
+        <h3>吃的禁忌，寫在藥物衛教單上</h3>
         <div class="vs one">
           <div class="doc">衛教單提醒要避開
             <ul><li>葡萄柚、柚子</li><li>生食、沒煮熟的肉和蛋</li><li>酒精與菸</li><li>中草藥、保健食品</li></ul>
@@ -462,40 +478,40 @@ html.is-exporting .viewer { display: none; }
   <div class="chrome"><span class="brand"></span><span class="page">03 / 08</span></div>
   <div class="content">
     <h2 class="reveal">每個人都想幫忙，手上卻只有一塊拼圖</h2>
-    <p class="subtitle en reveal d1">Everyone in the circle holds one piece. Nobody holds the whole picture.</p>
+    
     <div class="users">
       <article class="user patient reveal d2">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
-        <h3>病人<span class="en">Patient</span></h3>
+        <h3>病人</h3>
         <p class="pain">出院帶回 8 種藥，Cyclosporine 每 12 小時一顆。漏吃了能不能補？身體出狀況，還得自己記下時間。</p>
         <p class="gets">用藥提醒、漏吃小幫手、症狀日誌</p>
       </article>
       <article class="user reveal d3">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
-        <h3>家屬<span class="en">Family</span></h3>
+        <h3>家屬</h3>
         <p class="pain">想幫忙，卻不知道今天該做什麼。病人住院時，也不確定能帶什麼吃的。</p>
         <p class="gets">今日待辦、住院營養計畫與提醒</p>
       </article>
       <article class="user reveal d4">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></div>
-        <h3>個案管理師<span class="en">Case manager</span></h3>
+        <h3>個案管理師</h3>
         <p class="pain">要掌握病人近況，常常只能靠電話和紙本拼湊，追問的事很容易漏掉。</p>
         <p class="gets">輔助模式：AI 整理近況、草擬建議，真人確認才送出</p>
       </article>
       <article class="user reveal d5">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg></div>
-        <h3>醫師<span class="en">Doctor</span></h3>
+        <h3>醫師</h3>
         <p class="pain">門診時間短，很難從零散的描述裡，看出「打針隔天就過敏」這種規律。</p>
         <p class="gets">一頁過敏摘要與病程時間軸</p>
       </article>
       <article class="user reveal d6">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M9 10h6"/></svg></div>
-        <h3>照顧者與朋友<span class="en">Caregivers &amp; friends</span></h3>
+        <h3>照顧者與朋友</h3>
         <p class="pain">想替病人打氣，又怕打擾，不知道什麼時候開口最好。</p>
         <p class="gets">留言牆：在指定的日子或時刻送到病人眼前</p>
       </article>
     </div>
-    <div class="insight reveal d8"><span class="bar"></span><div>我們的使用者是一位病人，和圍在病人身邊的一整圈人。<span class="en">Our user is one patient and the whole circle of people around them.</span></div></div>
+    <div class="insight reveal d8"><span class="bar"></span><div>我們的使用者是一位病人，和圍在病人身邊的一整圈人。</div></div>
   </div>
 </section>
 
@@ -504,23 +520,23 @@ html.is-exporting .viewer { display: none; }
   <div class="chrome"><span class="brand"></span><span class="page">04 / 08</span></div>
   <div class="content">
     <h2 class="reveal">口袋裡的 AI 個案管理師，加上一圈真人</h2>
-    <p class="subtitle en reveal d1">A pocket case manager, wrapped in a circle of real people.</p>
+    
     <div class="s4-grid">
       <div class="circle-wrap reveal d2">
         <div class="orbit o1"></div>
         <div class="core"><div><b>小盧</b><small>病人決定誰看什麼</small></div></div>
-        <div class="member" style="left:380px;top:36px"><span class="chip">家屬<span class="en">Family</span></span><div class="scope">用藥、營養、過敏、心情、費用</div></div>
-        <div class="member" style="left:650px;top:190px"><span class="chip">個管師<span class="en">Case mgr</span></span><div class="scope">近況、檢驗、用藥、營養</div></div>
-        <div class="member" style="left:630px;top:470px"><span class="chip">醫師<span class="en">Doctor</span></span><div class="scope">時間軸、用藥、檢驗、過敏</div></div>
-        <div class="member" style="left:130px;top:470px"><span class="chip">照顧者<span class="en">Caregiver</span></span><div class="scope">用藥、營養、過敏</div></div>
-        <div class="member" style="left:110px;top:190px"><span class="chip">朋友<span class="en">Friends</span></span><div class="scope">只看心情與留言牆</div></div>
+        <div class="member" style="left:380px;top:36px"><span class="chip">家屬</span><div class="scope">用藥、營養、過敏、心情、費用</div></div>
+        <div class="member" style="left:650px;top:190px"><span class="chip">個管師</span><div class="scope">近況、檢驗、用藥、營養</div></div>
+        <div class="member" style="left:630px;top:470px"><span class="chip">醫師</span><div class="scope">時間軸、用藥、檢驗、過敏</div></div>
+        <div class="member" style="left:130px;top:470px"><span class="chip">照顧者</span><div class="scope">用藥、營養、過敏</div></div>
+        <div class="member" style="left:110px;top:190px"><span class="chip">朋友</span><div class="scope">只看心情與留言牆</div></div>
         <div class="member ai" style="left:380px;top:620px"><span class="chip">WannaLive 個管師（AI）</span></div>
       </div>
       <div class="flow">
-        <div class="step reveal d3"><span class="n">記</span><div><h3>記下來<span class="en">Capture</span></h3><p>用藥打卡、症狀與過敏日誌（可附照片）、這餐吃了幾成。</p><div class="tags"><span class="tag">用藥打卡</span><span class="tag">症狀日誌</span><span class="tag">餐點紀錄</span></div></div></div>
-        <div class="step reveal d4"><span class="n">提</span><div><h3>提醒你<span class="en">Remind</span></h3><p>按時吃藥；漏吃時照衛教單的規則一步步引導；住院期間的營養計畫與餐點提醒。</p><div class="tags"><span class="tag">漏吃小幫手</span><span class="tag">住院營養模式</span></div></div></div>
-        <div class="step reveal d5"><span class="n">理</span><div><h3>整理好<span class="en">Make sense</span></h3><p>病程時間軸、找出過敏規律，產生給醫師的一頁摘要；治療費用估算。</p><div class="tags"><span class="tag">時間軸</span><span class="tag">一頁醫師摘要</span><span class="tag">費用估算</span></div></div></div>
-        <div class="step rose reveal d6"><span class="n">送</span><div><h3>送到人手上<span class="en">Deliver</span></h3><p>留言牆在對的日子，把家人朋友的話送到病人眼前；個管師輔助模式先起草，真人確認才送出。</p><div class="tags"><span class="tag">留言牆</span><span class="tag">個管師輔助模式</span></div></div></div>
+        <div class="step reveal d3"><span class="n">記</span><div><h3>記下來</h3><p>用藥打卡、症狀與過敏日誌（可附照片）、這餐吃了幾成。</p><div class="tags"><span class="tag">用藥打卡</span><span class="tag">症狀日誌</span><span class="tag">餐點紀錄</span></div></div></div>
+        <div class="step reveal d4"><span class="n">提</span><div><h3>提醒你</h3><p>按時吃藥；漏吃時照衛教單的規則一步步引導；住院期間的營養計畫與餐點提醒。</p><div class="tags"><span class="tag">漏吃小幫手</span><span class="tag">住院營養模式</span></div></div></div>
+        <div class="step reveal d5"><span class="n">理</span><div><h3>整理好</h3><p>病程時間軸、找出過敏規律，產生給醫師的一頁摘要；治療費用估算。</p><div class="tags"><span class="tag">時間軸</span><span class="tag">一頁醫師摘要</span><span class="tag">費用估算</span></div></div></div>
+        <div class="step rose reveal d6"><span class="n">送</span><div><h3>送到人手上</h3><p>留言牆在對的日子，把家人朋友的話送到病人眼前；個管師輔助模式先起草，真人確認才送出。</p><div class="tags"><span class="tag">留言牆</span><span class="tag">個管師輔助模式</span></div></div></div>
       </div>
     </div>
   </div>
@@ -532,9 +548,9 @@ html.is-exporting .viewer { display: none; }
   <div class="content">
     <div class="s5-grid">
       <div class="principle">
-        <span class="kicker reveal" style="color:var(--wl-sunrise-strong)">Our AI principle</span>
+        <span class="kicker zh reveal" style="color:var(--wl-sunrise-strong)">我們的 AI 原則</span>
         <blockquote class="reveal d1"><span class="ai">AI 負責記得、<br>提醒、翻譯；</span><br><span class="human">情感永遠<br>來自真人。</span></blockquote>
-        <p class="en big reveal d2">AI remembers, reminds and translates. The feelings come from people.</p>
+        
         <ul class="guards">
           <li class="reveal d3">不診斷、不改劑量；每則回覆標示「AI 產生，不取代醫療判斷」</li>
           <li class="red reveal d4">遇到紅旗症狀（發燒、喘、出血、癲癇），第一句就請你就醫或聯絡病房</li>
@@ -543,7 +559,7 @@ html.is-exporting .viewer { display: none; }
         </ul>
       </div>
       <div class="arch reveal d3">
-        <h3>一個 Worker 撐起整個產品<span class="en">One Cloudflare Worker, end to end</span></h3>
+        <h3>一個 Worker 撐起整個產品</h3>
         <svg viewBox="0 0 1000 560" aria-label="WannaLive 架構圖">
           <defs>
             <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#FF8A5B"/></marker>
@@ -591,14 +607,14 @@ html.is-exporting .viewer { display: none; }
   <div class="chrome"><span class="brand"></span><span class="page">06 / 08</span></div>
   <div class="content">
     <h2 class="reveal">我們怎麼確認它是對的</h2>
-    <p class="subtitle en reveal d1">Evidence you can rerun, not just a demo that looks right.</p>
+    
     <div class="s6-grid">
-      <div class="ev reveal d2"><span class="big num">121</span><h3>個自動化測試通過<span class="en">automated tests passing</span></h3><p>費用模型 33、後端 API 28、文件名詞提示 13、前端 47，全部通過；push 到 main 後由 GitHub Actions 自動檢查並部署。每個 PR 都要通過 CI 的 typecheck、test、build 才能合併。</p></div>
-      <div class="ev leaf reveal d3"><span class="big zh">對帳</span><h3>費用模型交叉驗證<span class="en">Cross-checked against R</span></h3><p>TypeScript 費用模型逐項對照舊版 R 模型輸出與手算案例：12 個情境的期初需備金額、P90／P95／ES95 準備金全部相符</p></div>
-      <div class="ev reveal d4"><span class="big zh">小盧</span><h3>去識別化真實病程<span class="en">De-identified, with consent</span></h3><p>示範只用化名小盧。姓名、病歷號、生日、醫師姓名、電話、QR code 全部移除，原件不進 repo。</p></div>
-      <div class="ev alertc reveal d5"><span class="big zh">紅旗</span><h3>危險症狀優先<span class="en">Red flags come first</span></h3><p>發燒、呼吸急促、癲癇、出血不止等症狀寫成固定清單。只要對到，回覆第一句就是請使用者就醫或聯絡病房。</p></div>
+      <div class="ev reveal d2"><span class="big num">121</span><h3>個自動化測試通過</h3><p>費用模型 33、後端 API 28、文件名詞提示 13、前端 47，全部通過；push 到 main 後由 GitHub Actions 自動檢查並部署。每個 PR 都要通過 CI 的 typecheck、test、build 才能合併。</p></div>
+      <div class="ev leaf reveal d3"><span class="big zh">對帳</span><h3>費用模型交叉驗證</h3><p>TypeScript 費用模型逐項對照舊版 R 模型輸出與手算案例：12 個情境的期初需備金額、P90／P95／ES95 準備金全部相符</p></div>
+      <div class="ev reveal d4"><span class="big zh">小盧</span><h3>去識別化真實病程</h3><p>示範只用化名小盧。姓名、病歷號、生日、醫師姓名、電話、QR code 全部移除，原件不進 repo。</p></div>
+      <div class="ev alertc reveal d5"><span class="big zh">紅旗</span><h3>危險症狀優先</h3><p>發燒、呼吸急促、癲癇、出血不止等症狀寫成固定清單。只要對到，回覆第一句就是請使用者就醫或聯絡病房。</p></div>
       <div class="ta reveal d6">
-        <h3>助教給的建議，<br>我們怎麼回應<span class="en">Mentor feedback → what we built</span></h3>
+        <h3>助教給的建議，<br>我們怎麼回應</h3>
         <div class="ta-rows">
           <div class="ta-row"><div class="q">住院時的營養規劃與提醒</div><div class="a">住院營養模式：依禁忌與階段排一日菜單，到點提醒</div></div>
           <div class="ta-row"><div class="q">做成個人的個案管理師</div><div class="a">WannaLive 個管師 + 真人個管師的輔助模式</div></div>
@@ -616,10 +632,10 @@ html.is-exporting .viewer { display: none; }
   <div class="chrome"><span class="brand"></span><span class="page">07 / 08</span></div>
   <div class="content">
     <h2 class="reveal">展示作品，也說清楚它的邊界</h2>
-    <p class="subtitle en reveal d1">What WannaLive is not, and what comes next.</p>
+    
     <div class="s7-grid">
       <div class="panel limits reveal d2">
-        <h3>目前限制<span class="en">Current limits</span></h3>
+        <h3>目前限制</h3>
         <ul class="lim">
           <li><b>不是醫療器材</b><span>不診斷、不改劑量。給醫師的摘要是整理，不是判讀。</span></li>
           <li><b>AI 會出錯</b><span>免費模型可能答錯。紅旗症狀另有固定清單把關，每則回覆都標示 AI 產生。</span></li>
@@ -630,7 +646,7 @@ html.is-exporting .viewer { display: none; }
         </ul>
       </div>
       <div class="panel next reveal d4">
-        <h3>下一步<span class="en">Next</span></h3>
+        <h3>下一步</h3>
         <ol class="nx">
           <li><div>請真人個管師試用輔助模式<small>看草稿能不能真的省下追問時間</small></div></li>
           <li><div>讓病人與家屬做可用性測試<small>從小盧以外的照護圈收集回饋</small></div></li>
@@ -648,20 +664,20 @@ html.is-exporting .viewer { display: none; }
   <div class="chrome"><span class="brand"></span><span class="page">08 / 08</span></div>
   <div class="content">
     <h2 class="reveal">團隊與分工</h2>
-    <p class="subtitle en reveal d1">Who built what.</p>
+    
     <div class="s8-grid">
       <div>
         <div class="team-grid reveal d2"><div class="team-card"><div class="name">盧立辰（北大）</div><div class="role">病友經驗與精算模型</div><div class="work">提供病友經驗與去識別化病歷資料、建立原版 R／Excel 精算模型、驗證需求與照護流程</div></div><div class="team-card"><div class="name">秦翊竣 yijiun（臺科）</div><div class="role">產品、設計與技術</div><div class="work">產品定位與品牌設計、系統架構與 Cloudflare 部署、AI 協作開發與整合</div></div></div>
         <p class="aidlc reveal d4">需求訪談、跨模組契約 <b>CONTRACT.md</b> 與每一次提交都留在 repo，可以逐條追溯。</p>
       </div>
-      <div class="qr-card reveal d3">
+      <a class="qr-card reveal d3" href="https://wannalive.yijiun.com" target="_blank" rel="noopener">
         <img src="qr-wannalive.png" alt="https://wannalive.yijiun.com 的 QR code">
         <div class="url">wannalive.yijiun.com</div>
         <p>掃描後點「示範登入」，<br>就能用小盧的照護圈試用。</p>
-      </div>
+      </a>
     </div>
   </div>
-  <div class="closing reveal d6"><span class="line">想活下去的每一天，都有人記得。</span><span class="en">Thank you, Lu, for trusting us with this year.</span></div>
+  <div class="closing reveal d6"><span class="line">想活下去的每一天，都有人記得。</span></div>
 </section>
 
 </main>
@@ -687,6 +703,7 @@ document.querySelectorAll('.chrome .brand').forEach((el, i) => {
   el.innerHTML = LOGO + '<span>Wanna<b>Live</b></span>';
   if (i === 0) el.style.visibility = 'hidden'; // 封面已有大字標，左上不重複
 });
+
 
 /* ===========================================
    SLIDE PRESENTATION CONTROLLER
