@@ -26,13 +26,53 @@ pnpm workspace 包含 `apps/*` 與 `packages/*`，用 Turborepo 協調任務。
 | 指令 | 作用 |
 |---|---|
 | `pnpm install` | 安裝依賴 |
-| `pnpm dev` | `turbo run dev`，啟動各 app 的開發伺服器 |
+| `pnpm dev` | `turbo run dev`，啟動各 app 的開發伺服器，見[本機開發](#本機開發) |
 | `pnpm build` | `turbo run build`，再執行 `scripts/assemble.mjs` 組出 `dist/public` |
 | `pnpm test` | `turbo run test` |
 | `pnpm typecheck` | `turbo run typecheck` |
 | `pnpm lint` | `turbo run lint` |
 | `pnpm deploy` | 建置後由 `apps/api` 部署 Worker |
 | `pnpm --filter @wannalive/docs build` | 只建置文件網站 |
+
+## 本機開發
+
+需要 Node.js 與 pnpm（版本見根目錄 `package.json` 的 `packageManager`）。先在 repo 根目錄執行 `pnpm install`。依要看的內容，選一種方式啟動。
+
+### 只看網站畫面（最快）
+
+```sh
+pnpm --filter @wannalive/site dev
+```
+
+打開 <http://localhost:4321/app/>，選一個示範身分進入。
+
+這個開發伺服器沒有接 API。網站打 `/api` 失敗時會自動切到離線示範模式（`apps/site/src/app/lib/offline.ts`），頁面上方會顯示「目前是離線示範模式」。資料用 `packages/care` 的種子資料在瀏覽器裡模擬，存在 `localStorage`。改程式碼會即時更新，適合調整畫面；不能註冊或登入自己的帳號。
+
+### 連同 API 與本機資料庫
+
+```sh
+pnpm build                                          # 組出 dist/public，Worker 會用它提供網頁
+pnpm --filter @wannalive/api run db:migrate:local   # 第一次，或有新的 migration 時
+pnpm --filter @wannalive/api dev                    # wrangler dev
+```
+
+打開 <http://localhost:8787/app/>。這時網頁和 `/api` 由同一個 Worker 提供，示範登入、註冊與登入都會寫進本機 D1（資料放在 `apps/api/.wrangler/state/`）。
+
+- Worker 提供的是上次 `pnpm build` 的成品。改了網站程式碼要重新 `pnpm build`，才會在 8787 看到。
+- `env.AI`（Workers AI）在本機也會連到 Cloudflare，需要先 `npx wrangler login`，而且可能產生費用。沒有登入時，除了 AI 功能，其他功能照常運作。
+- 本機不會自動執行排程（每 15 分鐘產生提醒）。要手動觸發一次：`curl "http://localhost:8787/cdn-cgi/local/scheduled"`。
+
+### 文件網站
+
+```sh
+pnpm --filter @wannalive/docs dev
+```
+
+打開 <http://localhost:4321/docs/>。`docs/` 的原稿會在啟動時同步進 Starlight。
+
+### `pnpm dev`
+
+`pnpm dev` 會用 turbo 同時啟動上面三個開發伺服器：網站在 4321，文件站發現 4321 被占用後改用 4322（<http://localhost:4322/docs/>），API 在 8787。8787 一樣提供上次 `pnpm build` 的成品；4321 的網站仍是離線示範模式，不會連到 8787 的 API。
 
 ## 分支與 worktree
 

@@ -87,6 +87,14 @@ pnpm coverage  # run every test and combine coverage across packages
 pnpm deploy    # build, then deploy the apps/api Worker with wrangler (needs Cloudflare access)
 ```
 
+Run the site locally:
+
+```sh
+pnpm --filter @wannalive/site dev     # http://localhost:4321/app/ , offline demo mode, no API
+```
+
+To run it with the API and a local database (so you can sign up and sign in), run `pnpm build`, then `pnpm --filter @wannalive/api run db:migrate:local` and `pnpm --filter @wannalive/api dev`, and open <http://localhost:8787/app/>. See [Development workflow: running locally](https://wannalive.yijiun.com/docs/en/tech/development-workflow/#running-locally).
+
 Working on docs only:
 
 ```sh

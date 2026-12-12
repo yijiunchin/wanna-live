@@ -239,7 +239,9 @@
     "aliases": [
       "reserveFloor",
       "最低餘額",
-      "safety reserve"
+      "safety reserve",
+      "balance to keep",
+      "Balance to keep"
     ],
     "explanation_zh": "你希望帳戶裡隨時至少留著的金額，當作緊急備用金。估算時會把低於這條線的日子視為缺口。",
     "explanation_en": "The minimum you want to keep in the account at all times as an emergency buffer. Any day below this line counts as a shortfall in the estimate."
@@ -444,16 +446,6 @@
     ],
     "explanation_zh": "扣掉稅、保費，以及請假少領的部分之後，真正拿到手的收入。",
     "explanation_en": "The income you actually receive after tax, insurance premiums and any pay lost to leave are taken out."
-  },
-  {
-    "id": "balance-to-keep",
-    "term_zh": "保留餘額",
-    "term_en": "balance to keep",
-    "aliases": [
-      "Balance to keep"
-    ],
-    "explanation_zh": "最緊的時候也希望留在帳戶裡的錢。試算會讓每天結束時的餘額都不低於這個數字，不夠時就提醒你哪天要補多少。",
-    "explanation_en": "The money you want left in your account even at the tightest point. The planner keeps every end-of-day balance at or above it and tells you when and how much to add if it would dip below."
   },
   {
     "id": "just-cover-the-bills",
