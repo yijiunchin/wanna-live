@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { CalendarClock, CircleAlert, HandCoins, Info, PiggyBank, Plus, Receipt, ShieldCheck, Trash2, Wallet } from 'lucide-react';
+import { CalendarClock, CircleAlert, Cloud, CloudOff, HandCoins, Info, PiggyBank, Plus, Receipt, ShieldCheck, Trash2, Wallet } from 'lucide-react';
+import { CASE_DEMO_INITIAL_CASH } from '@wannalive/finance';
 import { Area, AreaChart, CartesianGrid, ReferenceDot, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { seed } from '../health/shared/api';
 import { Card, Page, PageHero, SectionTitle, ui } from '../health/shared/ui';
@@ -11,14 +12,10 @@ import ReferenceBadge from '../../components/ReferenceBadge';
 import s from './finance.module.css';
 import { radioKeys } from '../../lib/a11y';
 import MonthlyLedger from './MonthlyLedger';
+import { demoLedger, type LedgerRow } from './lib/ledger';
+import { DEFAULT_DAILY, type Ev, type FinanceForm } from './lib/plan';
+import { usePlanSync, type SaveState } from './lib/usePlanSync';
 
-interface Ev {
-  id: number;
-  day: string;
-  amount: string;
-  label: string;
-  kind: 'out' | 'in';
-}
 
 const STATED_DAILY = 2009;
 
@@ -157,20 +154,40 @@ function NumField(props: { label: string; value: string; onChange: (v: string) =
 /** 把輸入框的字串轉成數字，非數字當成 0。 */
 const n = (v: string) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 
-export default function FinancePage({ lang }: { circleId: string; lang: 'zh-TW' | 'en' }) {
+export default function FinancePage({ circleId, lang }: { circleId: string; lang: 'zh-TW' | 'en' }) {
   const t = T[lang];
   const c = useThemeColors();
   const reduce = useReducedMotion();
-  const [days, setDays] = useState('180');
-  const [start, setStart] = useState('300000');
-  const [drug, setDrug] = useState('');
+  const [days, setDays] = useState(DEFAULT_DAILY.days);
+  const [start, setStart] = useState(DEFAULT_DAILY.start);
+  const [drug, setDrug] = useState(DEFAULT_DAILY.drug);
   const [drugStated, setDrugStated] = useState(false);
-  const [income, setIncome] = useState('45000');
-  const [living, setLiving] = useState('35000');
-  const [reserve, setReserve] = useState('50000');
-  const [events, setEvents] = useState<Ev[]>([]);
+  const [income, setIncome] = useState(DEFAULT_DAILY.income);
+  const [living, setLiving] = useState(DEFAULT_DAILY.living);
+  const [reserve, setReserve] = useState(DEFAULT_DAILY.reserve);
+  const [events, setEvents] = useState<Ev[]>(DEFAULT_DAILY.events);
   const [fromReceipts, setFromReceipts] = useState(false);
   const [mode, setMode] = useState<'daily' | 'monthly'>('daily');
+  const [ledgerRows, setLedgerRows] = useState<LedgerRow[]>(demoLedger);
+  const [ledgerCash, setLedgerCash] = useState(String(CASE_DEMO_INITIAL_CASH));
+
+  const form: FinanceForm = useMemo(
+    () => ({ mode, daily: { days, start, drug, income, living, reserve, events }, monthly: { cash: ledgerCash, rows: ledgerRows } }),
+    [mode, days, start, drug, income, living, reserve, events, ledgerCash, ledgerRows],
+  );
+  const applyForm = useCallback((f: FinanceForm) => {
+    setMode(f.mode);
+    setDays(f.daily.days);
+    setStart(f.daily.start);
+    setDrug(f.daily.drug);
+    setIncome(f.daily.income);
+    setLiving(f.daily.living);
+    setReserve(f.daily.reserve);
+    setEvents(f.daily.events);
+    setLedgerCash(f.monthly.cash);
+    setLedgerRows(f.monthly.rows);
+  }, []);
+  const saveState = usePlanSync(circleId, form, applyForm);
 
   const dayCount = Math.max(1, Math.min(3650, Math.round(n(days)) || 1));
 
@@ -220,9 +237,10 @@ export default function FinancePage({ lang }: { circleId: string; lang: 'zh-TW' 
           </button>
         ))}
       </div>
+      <SaveStatus state={saveState} lang={lang} />
 
       {mode === 'monthly' ? (
-        <MonthlyLedger lang={lang} />
+        <MonthlyLedger lang={lang} rows={ledgerRows} setRows={setLedgerRows} cash={ledgerCash} setCash={setLedgerCash} />
       ) : (
       <>
 
@@ -408,5 +426,35 @@ export default function FinancePage({ lang }: { circleId: string; lang: 'zh-TW' 
       </>
       )}
     </Page>
+  );
+}
+
+const SAVE_TEXT: Record<'zh-TW' | 'en', Record<SaveState, string>> = {
+  'zh-TW': {
+    demo: '示範模式：數字不會儲存，離開頁面就回到預設值。',
+    loading: '正在讀取上次儲存的數字…',
+    loadFailed: '讀不到上次儲存的數字，這次的修改不會儲存。請檢查網路後重新整理頁面。',
+    idle: '修改後會自動儲存，照護圈裡能看治療費用的人都會看到同一份。',
+    saving: '儲存中…',
+    saved: '已自動儲存，照護圈裡能看治療費用的人都會看到同一份。',
+    error: '儲存失敗，請檢查網路，再改一次數字就會重新儲存。',
+  },
+  en: {
+    demo: 'Demo mode: numbers aren’t saved and reset when you leave the page.',
+    loading: 'Loading your saved numbers…',
+    loadFailed: 'Couldn’t load your saved numbers, so changes won’t be saved. Check your connection and reload the page.',
+    idle: 'Changes save automatically. Everyone in the circle who can see costs sees the same numbers.',
+    saving: 'Saving…',
+    saved: 'Saved. Everyone in the circle who can see costs sees the same numbers.',
+    error: 'Couldn’t save. Check your connection; your next change will try again.',
+  },
+};
+
+function SaveStatus({ state, lang }: { state: SaveState; lang: 'zh-TW' | 'en' }) {
+  const bad = state === 'error' || state === 'loadFailed';
+  return (
+    <p className={`${s.saveStatus} ${bad ? s.bad : ''}`} role="status" aria-live="polite">
+      {bad || state === 'demo' ? <CloudOff size={14} aria-hidden /> : <Cloud size={14} aria-hidden />} {SAVE_TEXT[lang][state]}
+    </p>
   );
 }

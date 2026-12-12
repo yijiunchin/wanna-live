@@ -92,3 +92,5 @@
 }
 .ledgerBalance { font-weight: 800; min-width: 96px; }
 .ledgerIdle .ledgerBalance { color: var(--wl-text-muted); font-weight: 400; }
+.saveStatus { margin: -4px 0 0; display: flex; justify-content: center; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--wl-text-muted); text-align: center; }
+.saveStatus svg { flex: none; }

@@ -56,6 +56,8 @@ export default function Settings() {
     setStatus('saving');
     try {
       await api.savePreferences({ ...merged, lang, theme, fontSize: font });
+      // 讓 App 的提醒通知立刻依新的開關啟用或停用
+      window.dispatchEvent(new CustomEvent('wl-preferences-saved', { detail: { notifications: merged.notifications } }));
       setStatus('saved'); setTimeout(() => setStatus(''), 2000);
     } catch { setStatus('error'); }
   };

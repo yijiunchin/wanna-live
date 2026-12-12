@@ -204,3 +204,12 @@
   .table td { display: table-cell; }
   @page { margin: 16mm; }
 }
+
+.photoField { display: flex; flex-direction: column; gap: 6px; }
+.photoField label > span { display: inline-flex; align-items: center; gap: 6px; }
+.fileInput { font: inherit; font-size: 0.9rem; max-width: 100%; }
+.photoPreview { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.photoPreview img { width: 96px; height: 96px; object-fit: cover; border-radius: 12px; border: 1px solid var(--wl-border); }
+.photoError { margin: 0; font-size: 0.86rem; font-weight: 700; color: var(--wl-alert); }
+.entryPhoto { display: inline-block; margin-top: 6px; }
+.entryPhoto img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; border: 1px solid var(--wl-border); display: block; }

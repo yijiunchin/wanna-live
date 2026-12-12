@@ -2,6 +2,7 @@
 // 示範模式下，/api 連不上或回 404／5xx 時，改由瀏覽器內的離線資料（xiaolu.json）回應，確保展示不中斷。
 import { DEFAULT_SCOPES, seed, type Role, type Scope } from '@wannalive/care';
 import { offlineHandle, offlineChat } from './offline';
+import type { Reminder } from './reminders';
 
 export type Locale = 'zh-TW' | 'en';
 
@@ -149,7 +150,8 @@ export const api = {
     request<unknown>('GET', `/circles/${cid}/members`).then(unwrap<Member[]>('members'))
       .then((ms) => ms.map((m) => ({ ...m, scopes: parseScopes(m.scopes, m.role) }))),
   invite: (cid: string, role: Role) => request<{ code: string }>('POST', `/circles/${cid}/invites`, { role }),
-  acceptInvite: (code: string) => request<unknown>('POST', `/invites/${encodeURIComponent(code)}/accept`),
+  acceptInvite: (code: string, relation?: string) =>
+    request<unknown>('POST', `/invites/${encodeURIComponent(code)}/accept`, relation?.trim() ? { relation: relation.trim() } : undefined),
   setScopes: (cid: string, userId: string, scopes: Scope[]) =>
     request<unknown>('PATCH', `/circles/${cid}/members/${userId}`, { scopes }),
   // 後端欄位：locale、tone（見 apps/api/src/lib/preferences.ts）；畫面用 lang、aiTone。
@@ -163,6 +165,7 @@ export const api = {
     return request<unknown>('PUT', '/me/preferences', { ...rest, locale: lang, tone: aiTone });
   },
   labs: (cid: string) => request<unknown>('GET', `/circles/${cid}/labs`).then(unwrap<LabPoint[]>('labs')),
+  reminders: () => request<unknown>('GET', '/me/reminders').then((d) => { const v = unwrap<unknown>('reminders')(d); return Array.isArray(v) ? (v as Reminder[]) : []; }),
 };
 
 // 後端的示範資料只有中文；英文介面時，用種子檔（xiaolu.json）裡的英文對照補上，避免中文混進英文畫面。

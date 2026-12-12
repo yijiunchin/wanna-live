@@ -114,7 +114,7 @@ describe('殼層', () => {
     await waitFor(() => expect(container.querySelector('.wl-shell')).not.toBeNull());
     expect(rail()).toEqual(['#/today', '#/more']);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(zh.noCircleTitle);
-    expect((screen.getByRole('textbox') as HTMLInputElement).value).toBe('CODE1');
+    expect((screen.getByLabelText(zh.acceptPlaceholder) as HTMLInputElement).value).toBe('CODE1');
     go('#/more');
     await waitFor(() => expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(zh.moreTitle));
     go('#/settings');

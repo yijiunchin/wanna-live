@@ -8,6 +8,7 @@ import {
 import type { Role, Scope } from '@wannalive/care';
 import './app.css';
 import { I18nContext, initialLang, translate, useI18n, type DictKey, type Lang } from './i18n';
+import { useReminderNotifications } from './lib/useReminderNotifications';
 import { api, isDemo, isOffline, onOfflineChange, type Me } from './lib/api';
 import { DEMO_CIRCLE_ID } from './lib/offline';
 import { applyFont, initialFont } from './lib/prefs';
@@ -126,7 +127,8 @@ const NAV: NavItem[] = [
 const MORE_PATHS = ['/more', '/handoff', '/data', '/permissions', '/history', '/labs', '/allergy', '/finance', '/wall'];
 
 function Shell() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  useReminderNotifications(lang);
   const s = useSession();
   const path = useHashPath();
   const reduce = useReducedMotion();

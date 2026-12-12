@@ -1,6 +1,6 @@
 // 按月記帳：移植舊版 Excel／R 的「家庭現金餘額」。每月填實領收入、理賠入帳與五類支出，
 // 算出每個月底的餘額、第一次不夠的月份與第 1 月開始時要準備的現金。計算在 @wannalive/finance 的 caseCashflow。
-import { useMemo, useState } from 'react';
+import { useMemo, type Dispatch, type SetStateAction } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { CalendarClock, CircleAlert, Eraser, FileSpreadsheet, Info, PiggyBank, ShieldCheck, TableProperties } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, Cell, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
@@ -106,12 +106,18 @@ const T = {
 const ntd = (v: number) => `${v < 0 ? '-' : ''}NT$${Math.abs(Math.round(v)).toLocaleString()}`;
 const short = (v: number) => (Math.abs(v) >= 10000 ? `${Math.round(v / 1000)}k` : String(Math.round(v)));
 
-export default function MonthlyLedger({ lang }: { lang: 'zh-TW' | 'en' }) {
+interface Props {
+  lang: 'zh-TW' | 'en';
+  rows: LedgerRow[];
+  setRows: Dispatch<SetStateAction<LedgerRow[]>>;
+  cash: string;
+  setCash: (v: string) => void;
+}
+
+export default function MonthlyLedger({ lang, rows, setRows, cash, setCash }: Props) {
   const t = T[lang];
   const c = useThemeColors();
   const reduce = useReducedMotion();
-  const [rows, setRows] = useState<LedgerRow[]>(demoLedger);
-  const [cash, setCash] = useState(String(CASE_DEMO_INITIAL_CASH));
   const outcome = useMemo(() => runLedger(rows, cash), [rows, cash]);
   const patch = (month: number, p: Partial<LedgerRow>) => setRows((list) => list.map((r) => (r.month === month ? { ...r, ...p } : r)));
   const hasDemo = rows.some((r) => r.status === 'demo');

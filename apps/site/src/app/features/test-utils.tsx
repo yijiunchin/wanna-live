@@ -57,7 +57,8 @@ export function fakeApi(handler: (req: ApiReq) => ApiReply | undefined = () => u
       method: init?.method ?? 'GET',
       path: url.pathname.replace(/^\/api/, ''),
       query: url.searchParams,
-      body: init?.body ? JSON.parse(String(init.body)) : undefined,
+      // 字串 body 當 JSON 解析；檔案上傳等其他 body 原樣保留
+      body: typeof init?.body === 'string' ? JSON.parse(init.body) : (init?.body ?? undefined),
     };
     calls.push(req);
     const r = handler(req);

@@ -2,13 +2,19 @@
 // 費用試算頁：預設數字、帶入小盧藥費與收據、自訂一次性收支、語言切換。
 // 預期金額依 estimate.ts 的慣例手算（藥費第 1..N 天每日扣、每月淨額第 30、60…天入帳）。
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { installDom, renderWithLang } from '../test-utils';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { fakeApi, installDom, renderWithLang } from '../test-utils';
 import FinancePage from './FinancePage';
 
 installDom();
-beforeEach(() => localStorage.clear());
-afterEach(cleanup);
+beforeEach(() => {
+  localStorage.clear();
+  fakeApi(); // 預設 API 一律 404：讀不到存檔，也就不會自動存檔
+});
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 const results = (name: string) => screen.getByRole('region', { name });
 const numberInputs = (c: HTMLElement) => [...c.querySelectorAll<HTMLInputElement>('input[type="number"]')];
@@ -177,5 +183,80 @@ describe('FinancePage 按月記帳', () => {
     expect(within(r).getByText('Month 1')).toBeTruthy();
     expect(within(r).getByText(/runs short at the end of month 1, by up to NT\$20,000/)).toBeTruthy();
     expect(screen.getByLabelText('Month 2 Insurance paid out')).toBeTruthy();
+  });
+});
+
+describe('FinancePage 存檔', () => {
+  const PATH = '/circles/c1/finance-plan';
+  const savedPlan = {
+    mode: 'monthly',
+    daily: { days: 90, startingCash: 1000, dailyDrugCost: 10, monthlyIncome: 0, monthlyLiving: 0, reserveFloor: 0, events: [] },
+    monthly: {
+      initialCash: 30000,
+      months: Array.from({ length: 12 }, (_, i) => ({
+        month: i + 1,
+        status: 'demo',
+        ...Object.fromEntries(
+          [[54000, 0, 60000, 18000, 0, 2000, 4000], [56000, 60000, 60000, 12000, 0, 2000, 2000], [57000, 0, 60000, 5000, 0, 1000, 1000]][Math.min(i, 2)]!.map(
+            (v, k) => [['netIncome', 'insuranceReceived', 'living', 'medical', 'copay', 'transport', 'paidCare'][k]!, v],
+          ),
+        ),
+      })),
+    },
+  };
+
+  it('示範模式：不讀也不存，並說明不會儲存', async () => {
+    localStorage.setItem('wl-demo-role', 'family');
+    const api = fakeApi();
+    renderWithLang(<FinancePage circleId="c1" lang="zh-TW" />);
+    expect(screen.getByRole('status').textContent).toMatch(/示範模式：數字不會儲存/);
+    fireEvent.click(screen.getByRole('radio', { name: '按月記帳' }));
+    await new Promise((r) => setTimeout(r, 900));
+    expect(api.calls).toHaveLength(0);
+  });
+
+  it('正式帳號：讀回上次存的數字（按月記帳、期初 30,000），修改後自動存檔', async () => {
+    const api = fakeApi((r) => (r.path === PATH ? { json: r.method === 'GET' ? { plan: savedPlan, updatedAt: 'x', updatedBy: 'u' } : { plan: r.body, updatedAt: 'y' } } : undefined));
+    renderWithLang(<FinancePage circleId="c1" lang="zh-TW" />);
+    await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/已自動儲存/));
+    expect(screen.getByRole('radio', { name: '按月記帳' }).getAttribute('aria-checked')).toBe('true');
+    expect((screen.getByLabelText(/第 1 月開始時手上的現金/) as HTMLInputElement).value).toBe('30000');
+    // 讀回後沒有改動，不會立刻存
+    await new Promise((r) => setTimeout(r, 900));
+    expect(api.calls.filter((c) => c.method === 'PUT')).toHaveLength(0);
+
+    fireEvent.change(screen.getByLabelText(/第 1 月開始時手上的現金/), { target: { value: '5000' } });
+    await waitFor(() => expect(api.calls.filter((c) => c.method === 'PUT')).toHaveLength(1), { timeout: 2000 });
+    const put = api.calls.find((c) => c.method === 'PUT')!;
+    expect(put.path).toBe(PATH);
+    expect((put.body as { plan: typeof savedPlan }).plan.monthly.initialCash).toBe(5000);
+    expect((put.body as { plan: typeof savedPlan }).plan.daily.days).toBe(90);
+    await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/已自動儲存/));
+  });
+
+  it('還沒存過：保留預設值，有改動才存', async () => {
+    const api = fakeApi((r) => (r.path === PATH ? { json: r.method === 'GET' ? { plan: null, updatedAt: null, updatedBy: null } : { plan: r.body } } : undefined));
+    renderWithLang(<FinancePage circleId="c1" lang="zh-TW" />);
+    await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/修改後會自動儲存/));
+    fireEvent.click(screen.getByRole('radio', { name: '按月記帳' }));
+    await waitFor(() => expect(api.calls.filter((c) => c.method === 'PUT')).toHaveLength(1), { timeout: 2000 });
+    expect((api.calls.find((c) => c.method === 'PUT')!.body as { plan: { mode: string } }).plan.mode).toBe('monthly');
+  });
+
+  it('讀取失敗：不存檔，避免蓋掉原有資料', async () => {
+    const api = fakeApi((r) => (r.method === 'GET' ? { network: true } : { json: {} }));
+    renderWithLang(<FinancePage circleId="c1" lang="zh-TW" />);
+    await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/讀不到上次儲存的數字/));
+    fireEvent.click(screen.getByRole('radio', { name: '按月記帳' }));
+    await new Promise((r) => setTimeout(r, 900));
+    expect(api.calls.filter((c) => c.method === 'PUT')).toHaveLength(0);
+  });
+
+  it('存檔失敗：顯示錯誤', async () => {
+    fakeApi((r) => (r.method === 'GET' ? { json: { plan: null, updatedAt: null, updatedBy: null } } : { status: 500, json: {} }));
+    renderWithLang(<FinancePage circleId="c1" lang="zh-TW" />);
+    await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/修改後會自動儲存/));
+    fireEvent.click(screen.getByRole('radio', { name: '按月記帳' }));
+    await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/儲存失敗/), { timeout: 2000 });
   });
 });

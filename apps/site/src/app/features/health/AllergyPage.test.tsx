@@ -157,3 +157,66 @@ describe('AllergyPage 英文', () => {
     expect(within(sheet).getByText(/Suspected trigger · 4\/5 · x$/)).toBeTruthy();
   });
 });
+
+describe('症狀照片', () => {
+  const SYMPTOMS = `/circles/${C}/symptoms`;
+  const UPLOADS = `/circles/${C}/uploads`;
+  const png = (size = 10) => new File([new Uint8Array(size)], 'rash.png', { type: 'image/png' });
+  const pick = (f: File) => fireEvent.change(screen.getByLabelText(/附上照片/), { target: { files: [f] } });
+
+  beforeEach(() => {
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:preview');
+    vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+  });
+
+  it('先上傳照片、再帶 photoKey 新增症狀；列表顯示縮圖並連到原圖', async () => {
+    const api = fakeApi((r) => {
+      if (r.path === SYMPTOMS && r.method === 'GET') return { json: { symptoms: [] } };
+      if (r.path === UPLOADS) return { status: 201, json: { photoKey: `${C}/11111111-2222-3333-4444-555555555555.png` } };
+      if (r.path === SYMPTOMS && r.method === 'POST') return { status: 201, json: { symptom: { id: 's1' } } };
+      return undefined;
+    });
+    renderWithLang(<AllergyPage circleId={C} lang="zh-TW" />);
+    await waitFor(() => expect(api.gets(SYMPTOMS)).toHaveLength(1));
+    const file = png();
+    pick(file);
+    expect(within(journal()).getByRole('button', { name: /移除照片/ })).toBeTruthy();
+    fireEvent.click(within(journal()).getByRole('button', { name: /記下來/ }));
+    await waitFor(() => expect(api.posts(SYMPTOMS)).toHaveLength(1));
+    expect(api.posts(UPLOADS)[0]!.body).toBe(file);
+    expect(api.posts(SYMPTOMS)[0]!.body).toMatchObject({ kind: 'allergy', photoKey: `${C}/11111111-2222-3333-4444-555555555555.png` });
+    const img = await within(journal()).findByRole('img', { name: /過敏、起疹子的照片/ });
+    expect(img.getAttribute('src')).toBe(`/api/circles/${C}/uploads/11111111-2222-3333-4444-555555555555.png`);
+    // 送出後清掉預覽
+    await waitFor(() => expect(within(journal()).queryByRole('button', { name: /移除照片/ })).toBeNull());
+  });
+
+  it('上傳失敗：不存紀錄、保留照片並顯示錯誤', async () => {
+    const api = fakeApi((r) => (r.path === SYMPTOMS && r.method === 'GET' ? { json: { symptoms: [] } } : r.path === UPLOADS ? { status: 413, json: {} } : undefined));
+    renderWithLang(<AllergyPage circleId={C} lang="zh-TW" />);
+    await waitFor(() => expect(api.gets(SYMPTOMS)).toHaveLength(1));
+    pick(png());
+    fireEvent.click(within(journal()).getByRole('button', { name: /記下來/ }));
+    expect(await within(journal()).findByRole('alert')).toBeTruthy();
+    expect(within(journal()).getByRole('alert').textContent).toMatch(/照片沒有上傳成功/);
+    expect(api.posts(SYMPTOMS)).toHaveLength(0);
+    expect(within(journal()).getByRole('button', { name: /移除照片/ })).toBeTruthy();
+  });
+
+  it('擋下不支援的格式與超過 5 MB 的照片；心情紀錄與離線時不顯示照片欄', async () => {
+    const api = fakeApi((r) => (r.path === SYMPTOMS && r.method === 'GET' ? { json: { symptoms: [] } } : undefined));
+    renderWithLang(<AllergyPage circleId={C} lang="zh-TW" />);
+    await waitFor(() => expect(api.gets(SYMPTOMS)).toHaveLength(1));
+    pick(new File(['x'], 'a.gif', { type: 'image/gif' }));
+    expect(within(journal()).getByRole('alert').textContent).toMatch(/只能附 JPEG、PNG 或 WebP/);
+    pick(png(5 * 1024 * 1024 + 1));
+    expect(within(journal()).getByRole('alert').textContent).toMatch(/最大 5 MB/);
+    fireEvent.click(within(journal()).getByRole('radio', { name: '心情' }));
+    expect(screen.queryByLabelText(/附上照片/)).toBeNull();
+    cleanup();
+    offlineApi();
+    renderWithLang(<AllergyPage circleId={C} lang="zh-TW" />);
+    await screen.findByText('目前用示範資料顯示，離線也能看');
+    expect(screen.queryByLabelText(/附上照片/)).toBeNull();
+  });
+});

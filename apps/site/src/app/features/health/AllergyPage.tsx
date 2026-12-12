@@ -1,7 +1,7 @@
 import { useEffect, useState, type SubmitEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { FileText, NotebookPen, Printer, Siren, Sparkles, X } from 'lucide-react';
-import { apiGet, apiPost, loadLocal, num, pickArray, saveLocal, seed, type Lang } from './shared/api';
+import { Camera, FileText, NotebookPen, Printer, Siren, Sparkles, X } from 'lucide-react';
+import { apiGet, apiPost, apiUpload, loadLocal, num, pickArray, saveLocal, seed, type Lang } from './shared/api';
 import { Card, OfflineNote, Page, PageHero, SectionTitle, ui } from './shared/ui';
 import { PatternTimeline, episodes } from './allergy/PatternTimeline';
 import ReferenceBadge from '../../components/ReferenceBadge';
@@ -14,7 +14,12 @@ interface Entry {
   severity: number;
   note: string;
   loggedAt: string;
+  /** R2 物件 key：`<circleId>/<檔名>` */
+  photoKey?: string;
 }
+
+const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const MAX_PHOTO = 5 * 1024 * 1024;
 
 const KINDS = ['allergy', 'nausea', 'fever', 'diarrhea', 'fatigue', 'mood', 'other'] as const;
 
@@ -31,6 +36,13 @@ const T = {
     sev: ['沒有', '一點點', '有點', '明顯', '很不舒服', '受不了'],
     note: '補充說明（可不填）',
     notePh: '例如：從脖子開始癢，吃完午餐後變多',
+    photo: '附上照片（可不填）',
+    photoHint: '疹子、腫起來的地方拍下來，回診時給醫師看。JPEG、PNG 或 WebP，最大 5 MB。',
+    photoRemove: '移除照片',
+    photoBadType: '只能附 JPEG、PNG 或 WebP 圖片。',
+    photoTooBig: '照片最大 5 MB，請換一張或先縮小。',
+    photoFailed: '照片沒有上傳成功，紀錄還沒存。請檢查網路後再按一次。',
+    photoAlt: (k: string, when: string) => `${k}的照片，${when}`,
     save: '記下來',
     saved: '已記下',
     recent: '最近的紀錄',
@@ -72,6 +84,13 @@ const T = {
     sev: ['None', 'A little', 'Some', 'Clear', 'Bad', 'Unbearable'],
     note: 'Notes (optional)',
     notePh: 'e.g. itching started at the neck, worse after lunch',
+    photo: 'Add a photo (optional)',
+    photoHint: 'Snap a rash or swelling to show the doctor at the next visit. JPEG, PNG or WebP, up to 5 MB.',
+    photoRemove: 'Remove photo',
+    photoBadType: 'Only JPEG, PNG or WebP images can be added.',
+    photoTooBig: 'Photos can be up to 5 MB. Pick another or make it smaller first.',
+    photoFailed: 'The photo didn’t upload, so the entry isn’t saved yet. Check your connection and try again.',
+    photoAlt: (k: string, when: string) => `Photo of ${k.toLowerCase()}, ${when}`,
     save: 'Save',
     saved: 'Saved',
     recent: 'Recent entries',
@@ -115,11 +134,24 @@ function normalizeEntries(json: unknown): Entry[] | null {
         severity: num(r.severity) ?? 0,
         note: String(r.note ?? ''),
         loggedAt: String(r.loggedAt ?? r.logged_at ?? new Date().toISOString()),
+        photoKey: typeof (r.photoKey ?? r.photo_key) === 'string' ? String(r.photoKey ?? r.photo_key) : undefined,
       };
     })
     // 交接日誌（handoff-*）也存在症狀紀錄裡，但不屬於過敏與症狀，不列在這頁。
     .filter((e) => !e.kind.startsWith('handoff-'))
     .sort((a, b) => b.loggedAt.localeCompare(a.loggedAt));
+}
+
+/** 症狀照片縮圖；點了用新分頁開原圖。只顯示本照護圈的 key。 */
+function EntryPhoto({ circleId, photoKey, alt }: { circleId: string; photoKey: string; alt: string }) {
+  const [prefix, file] = photoKey.split('/');
+  if (prefix !== circleId || !file) return null;
+  const src = `/api/circles/${encodeURIComponent(circleId)}/uploads/${encodeURIComponent(file)}`;
+  return (
+    <a href={src} target="_blank" rel="noopener" className={s.entryPhoto}>
+      <img src={src} alt={alt} loading="lazy" />
+    </a>
+  );
 }
 
 function fmtTime(iso: string, lang: Lang) {
@@ -140,6 +172,30 @@ export default function AllergyPage({ circleId, lang }: { circleId: string; lang
   const [justSaved, setJustSaved] = useState(false);
   const [summary, setSummary] = useState<null | { serverText: string | null }>(null);
   const [loading, setLoading] = useState(false);
+  const [photo, setPhoto] = useState<File | null>(null);
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
+  const [photoError, setPhotoError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  // 上傳照片要有 allergy 權限，心情紀錄不附照片；離線時也無法上傳。
+  const canPhoto = !offline && kind !== 'mood';
+
+  useEffect(() => {
+    if (!photo) {
+      setPhotoUrl(null);
+      return;
+    }
+    const url = URL.createObjectURL(photo);
+    setPhotoUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [photo]);
+
+  const pickPhoto = (f: File | null) => {
+    setPhotoError(null);
+    if (!f) return setPhoto(null);
+    if (!PHOTO_TYPES.includes(f.type)) return setPhotoError(t.photoBadType);
+    if (f.size > MAX_PHOTO) return setPhotoError(t.photoTooBig);
+    setPhoto(f);
+  };
 
   useEffect(() => {
     let alive = true;
@@ -160,12 +216,26 @@ export default function AllergyPage({ circleId, lang }: { circleId: string; lang
     };
   }, [circleId, localKey]);
 
-  const submit = (e: SubmitEvent) => {
+  const submit = async (e: SubmitEvent) => {
     e.preventDefault();
-    const entry: Entry = { id: `local-${Date.now()}`, kind, severity: sev, note: note.trim(), loggedAt: new Date().toISOString() };
+    if (saving) return;
+    // 有照片就先上傳；上傳失敗保留表單，不默默丟掉照片。
+    let photoKey: string | undefined;
+    if (photo && canPhoto) {
+      setSaving(true);
+      const up = await apiUpload<{ photoKey?: string }>(`/circles/${encodeURIComponent(circleId)}/uploads`, photo);
+      setSaving(false);
+      if (!up?.photoKey) {
+        setPhotoError(t.photoFailed);
+        return;
+      }
+      photoKey = up.photoKey;
+    }
+    const entry: Entry = { id: `local-${Date.now()}`, kind, severity: sev, note: note.trim(), loggedAt: new Date().toISOString(), photoKey };
     setEntries((prev) => [entry, ...prev]);
+    setPhoto(null);
     // 後端存成功就換成後端的 id；只有失敗（離線）才留在本機，避免重新整理後出現重複紀錄。
-    void apiPost<{ symptom?: { id?: string } }>(`/circles/${encodeURIComponent(circleId)}/symptoms`, { kind: entry.kind, severity: entry.severity, note: entry.note, loggedAt: entry.loggedAt }).then((res) => {
+    void apiPost<{ symptom?: { id?: string } }>(`/circles/${encodeURIComponent(circleId)}/symptoms`, { kind: entry.kind, severity: entry.severity, note: entry.note, loggedAt: entry.loggedAt, ...(photoKey ? { photoKey } : {}) }).then((res) => {
       const sid = res?.symptom?.id;
       if (sid) setEntries((prev) => prev.map((x) => (x.id === entry.id ? { ...x, id: sid } : x)));
       else saveLocal(localKey, [entry, ...loadLocal<Entry[]>(localKey, [])].slice(0, 100));
@@ -270,7 +340,37 @@ export default function AllergyPage({ circleId, lang }: { circleId: string; lang
             {t.note}
             <textarea className={`${ui.input} ${s.textarea}`} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t.notePh} rows={2} />
           </label>
-          <button className={ui.btn} type="submit">
+          {canPhoto && (
+            <div className={s.photoField}>
+              <label className={ui.field}>
+                <span>
+                  <Camera size={16} aria-hidden /> {t.photo}
+                </span>
+                <input
+                  key={photo ? 'has' : 'none'}
+                  type="file"
+                  accept={PHOTO_TYPES.join(',')}
+                  className={s.fileInput}
+                  onChange={(e) => pickPhoto(e.target.files?.[0] ?? null)}
+                />
+              </label>
+              <p className={s.muted}>{t.photoHint}</p>
+              {photoUrl && (
+                <div className={s.photoPreview}>
+                  <img src={photoUrl} alt="" />
+                  <button type="button" className={ui.btnGhost} onClick={() => setPhoto(null)}>
+                    <X size={16} aria-hidden /> {t.photoRemove}
+                  </button>
+                </div>
+              )}
+              {photoError && (
+                <p className={s.photoError} role="alert">
+                  {photoError}
+                </p>
+              )}
+            </div>
+          )}
+          <button className={ui.btn} type="submit" disabled={saving} aria-busy={saving}>
             <Sparkles size={16} aria-hidden /> {justSaved ? t.saved : t.save}
           </button>
         </form>
@@ -294,6 +394,7 @@ export default function AllergyPage({ circleId, lang }: { circleId: string; lang
                   <div>
                     <strong>{t.kinds[en.kind] ?? (en.kind === 'trigger' ? (lang === 'zh-TW' ? '可疑觸發' : 'Suspected trigger') : en.kind)}</strong> <span className={s.muted}>{fmtTime(en.loggedAt, lang)}</span>
                     {en.note && <p className={s.entryNote}>{en.note}</p>}
+                    {en.photoKey && <EntryPhoto circleId={circleId} photoKey={en.photoKey} alt={t.photoAlt(t.kinds[en.kind] ?? en.kind, fmtTime(en.loggedAt, lang))} />}
                   </div>
                 </motion.li>
               ))}
