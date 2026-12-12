@@ -444,5 +444,25 @@
     ],
     "explanation_zh": "扣掉稅、保費，以及請假少領的部分之後，真正拿到手的收入。",
     "explanation_en": "The income you actually receive after tax, insurance premiums and any pay lost to leave are taken out."
+  },
+  {
+    "id": "balance-to-keep",
+    "term_zh": "保留餘額",
+    "term_en": "balance to keep",
+    "aliases": [
+      "Balance to keep"
+    ],
+    "explanation_zh": "最緊的時候也希望留在帳戶裡的錢。試算會讓每天結束時的餘額都不低於這個數字，不夠時就提醒你哪天要補多少。",
+    "explanation_en": "The money you want left in your account even at the tightest point. The planner keeps every end-of-day balance at or above it and tells you when and how much to add if it would dip below."
+  },
+  {
+    "id": "just-cover-the-bills",
+    "term_zh": "只求付清",
+    "term_en": "just cover the bills",
+    "aliases": [
+      "Just cover the bills"
+    ],
+    "explanation_zh": "一種補款策略：不留保留餘額，只要每天結束時的餘額不低於 0 元、帳單都付得出來就好。需要補的錢比較少，但遇到臨時支出時沒有緩衝。",
+    "explanation_en": "A top-up strategy that keeps no buffer: it only makes sure the end-of-day balance never drops below NT$0, so every bill can be paid. You add less cash, but there's nothing to absorb an unexpected cost."
   }
 ]
