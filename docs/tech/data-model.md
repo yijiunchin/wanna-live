@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-WannaLive 的結構化資料存在 Cloudflare D1（資料庫 `wannalive-db`，binding `DB`）。Drizzle schema 依 CONTRACT.md 規格放在 `apps/api/src/db/schema.ts`。上傳的檔案（例如症狀照片）存在 R2（`wannalive-uploads`，binding `UPLOADS`），資料表只記錄 `photo_key`。
+WannaLive 的結構化資料存在 Cloudflare D1（資料庫 `wannalive-db`，binding `DB`）。Drizzle schema 在 `apps/api/src/db/schema.ts`。上傳的檔案（例如症狀照片）存在 R2（`wannalive-uploads`，binding `UPLOADS`），資料表只記錄 `photo_key`。
 
 ## 關聯圖
 
@@ -27,13 +27,14 @@ erDiagram
   circles ||--o{ reminders : has
   circles ||--o{ ai_messages : has
   users ||--o{ ai_messages : sends
+  circles ||--o| finance_plans : has
 ```
 
 文字版：
 
 - 一位使用者（`users`）可以有多個 `sessions`、一份 `preferences`。
 - 一個照護圈（`circles`）屬於一位病人（`patient_user_id`），透過 `circle_members` 連到多位成員。
-- 照護圈底下有邀請、時間軸、藥物、檢驗、症狀、餐點、留言、提醒與 AI 訊息。
+- 照護圈底下有邀請、時間軸、藥物、檢驗、症狀、餐點、留言、提醒與 AI 訊息，以及最多一份治療費用試算（`finance_plans`）。
 - 每筆服藥紀錄（`dose_logs`）屬於一種藥物（`medications`）。
 
 ## 資料表
@@ -196,7 +197,7 @@ erDiagram
 | `payload_json` | 內容 |
 | `done_at` | 完成時間 |
 
-Worker 設有每 15 分鐘一次的排程觸發（`*/15 * * * *`），預定用於處理到期的提醒。
+Worker 每 15 分鐘執行一次排程（`*/15 * * * *`）：為每個照護圈寫入今天與明天的提醒（id 是決定式的，重跑不會重複），並刪除 30 天前已完成的提醒。詳見[系統架構](/docs/tech/architecture/#排程工作)。
 
 ### `ai_messages`
 
@@ -209,6 +210,17 @@ Worker 設有每 15 分鐘一次的排程觸發（`*/15 * * * *`），預定用�
 | `content` | 內容 |
 | `provider` | 產生回覆的 AI 供應商 |
 | `created_at` | 建立時間 |
+
+### `finance_plans`
+
+治療費用頁的試算輸入，每個照護圈一份，由 `GET/PUT /api/circles/:id/finance-plan` 讀寫。
+
+| 欄位 | 說明 |
+|---|---|
+| `circle_id` | 照護圈（主鍵） |
+| `json` | 逐日估算與按月記帳的輸入，結構與驗證見 `apps/api/src/lib/finance-plan.ts` |
+| `updated_by` | 最後修改的使用者 |
+| `updated_at` | 最後修改時間 |
 
 ## 角色與預設可見範圍
 

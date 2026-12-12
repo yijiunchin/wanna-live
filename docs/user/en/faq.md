@@ -23,7 +23,7 @@ No. The WannaLive case manager doesn't diagnose or change doses. It helps you or
 
 ## Is my AI key stored?
 
-No. Your key is used only for that one request and is never written to the database or logs.
+Not on the server. Your key is stored only in this device's browser and sent with each chat request; the server uses it for that request only and never writes it to the database or logs.
 
 ## I feel unwell at night. Should I ask the AI first?
 
@@ -31,11 +31,11 @@ If you have a warning sign such as fever, chills or shortness of breath, don't w
 
 ## Will my changes in demo mode affect anyone?
 
-No. Every demo sign-in resets to the same seed data.
+Briefly, yes. The demo care circle is shared by every visitor, so until the next reset others can see what you add. Demo data resets to the same seed data every hour, so don't enter real personal details. Chats with the AI case manager from demo accounts aren't saved.
 
 ## Why can't I find a feature?
 
-WannaLive is under active development, and features are being completed according to the project's interface contract. For technical details, see the [architecture overview](/docs/en/tech/architecture/).
+Which pages you see depends on the permissions the patient gives you. Friends, for example, see only mood and the wall by default. If you need to see more, ask the patient to turn it on under Data access. For technical details, see the [architecture overview](/docs/en/tech/architecture/).
 
 ## Next steps
 

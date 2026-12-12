@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-本頁說明「WannaLive 個管師」的設計原則。端點 `POST /api/ai/chat` 依 CONTRACT.md 規格實作中，規則以 `CONTRACT.md` 的「AI 個管師原則」為準。
+本頁說明「WannaLive 個管師」的設計原則。端點 `POST /api/ai/chat` 實作在 `apps/api/src/routes/ai.ts`，規則以 `CONTRACT.md` 的「AI 個管師原則」為準。
 
 ## 身分與標示
 

@@ -154,12 +154,14 @@ describe('加入照護圈', () => {
     const { container } = renderScreen(<Circle inviteCode="ABCD" />, { session: s });
     const card = container.querySelector<HTMLElement>('.wl-accept.hl')!;
     expect(container.querySelectorAll('.wl-accept')).toHaveLength(1);
-    const input = within(card).getByRole('textbox') as HTMLInputElement;
+    const input = within(card).getByLabelText(zh.acceptPlaceholder) as HTMLInputElement;
     expect(input.value).toBe('ABCD');
+    fireEvent.change(within(card).getByLabelText(zh.acceptRelation), { target: { value: ' 媽媽 ' } });
     location.hash = '#/invite/ABCD';
     fireEvent.submit(card.querySelector('form')!);
     expect(await within(card).findByText(zh.acceptDone)).toBeTruthy();
     expect(srv.find('POST', '/invites/ABCD/accept')).toHaveLength(1);
+    expect(srv.find('POST', '/invites/ABCD/accept')[0]!.body).toEqual({ relation: '媽媽' });
     expect(s.refresh).toHaveBeenCalled();
     await waitFor(() => expect(location.hash).toBe('#/circle'), { timeout: 2000 });
   });
@@ -167,13 +169,15 @@ describe('加入照護圈', () => {
   it('輸入會轉大寫並去掉空白；無效代碼顯示錯誤', async () => {
     const srv = fakeApi({ 'POST /invites/BAD1/accept': () => json(404, { error: { code: 'invite_not_found' } }) });
     renderScreen(<AcceptInvite />);
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByLabelText(zh.acceptPlaceholder) as HTMLInputElement;
     fireEvent.change(input, { target: { value: ' bad1 ' } });
     expect(input.value).toBe(' BAD1 ');
     fireEvent.submit(input.closest('form')!);
     const msg = await screen.findByText(zh.acceptFail);
     expect(msg.className).toBe('wl-form-err');
     expect(srv.calls[0]!.url).toBe('/api/invites/BAD1/accept');
+    // 沒填關係就不送 body
+    expect(srv.calls[0]!.body).toBeUndefined();
   });
 
   it('NoCircle：說明步驟、角色與 Email，帶入邀請碼', () => {
@@ -181,9 +185,9 @@ describe('加入照護圈', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(zh.noCircleTitle);
     expect(container.querySelectorAll('.wl-steps li')).toHaveLength(3);
     expect(container.textContent).toContain(`${zh.role_doctor} · ${USER.email}`);
-    expect((screen.getByRole('textbox') as HTMLInputElement).value).toBe('QQQQ');
+    expect((screen.getByLabelText(zh.acceptPlaceholder) as HTMLInputElement).value).toBe('QQQQ');
     renderScreen(<NoCircle />, { session: makeSession({ circle: null }) });
-    expect((screen.getAllByRole('textbox')[1] as HTMLInputElement).value).toBe('');
+    expect((screen.getAllByLabelText(zh.acceptPlaceholder)[1] as HTMLInputElement).value).toBe('');
   });
 
   it('沒有照護圈時用示範圈 id 與預設標題', async () => {

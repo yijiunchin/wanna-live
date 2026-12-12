@@ -26,6 +26,8 @@ const T = {
     tapTaken: '點一下標記已吃',
     taken: (at: string) => (at ? `${at} 吃了` : '已吃'),
     missed: '這次沒吃',
+    skip: '這次略過',
+    skipped: '這次略過了（例如醫師交代先停一次）',
     undo: '取消',
     forgot: '我忘了吃',
     prnTitle: '需要時才用',
@@ -50,6 +52,8 @@ const T = {
     tapTaken: 'Tap to mark as taken',
     taken: (at: string) => (at ? `Taken at ${at}` : 'Taken'),
     missed: 'Missed this time',
+    skip: 'Skip this dose',
+    skipped: 'Skipped this time (for example, the doctor said to hold it)',
     undo: 'Undo',
     forgot: 'I forgot a dose',
     prnTitle: 'Only when needed',
@@ -287,6 +291,7 @@ export default function MedsPage({ circleId, lang }: { circleId: string; lang: '
                 burst={justTaken === sl.key && !reduce}
                 onToggle={() => record(sl.med.id, sl.time, doses[sl.key] ? null : 'taken')}
                 onForgot={() => openHelper({ medId: sl.med.id, time: sl.time })}
+                onSkip={() => record(sl.med.id, sl.time, 'skipped')}
               />
             ))}
           </ul>
@@ -359,7 +364,7 @@ export default function MedsPage({ circleId, lang }: { circleId: string; lang: '
   );
 }
 
-function DoseRow(props: { slot: Slot; lang: Lang; state?: { status: Status; at: string }; burst: boolean; onToggle: () => void; onForgot: () => void }) {
+function DoseRow(props: { slot: Slot; lang: Lang; state?: { status: Status; at: string }; burst: boolean; onToggle: () => void; onForgot: () => void; onSkip: () => void }) {
   const t = T[props.lang];
   const { med, time } = props.slot;
   const taken = props.state?.status === 'taken';
@@ -398,13 +403,18 @@ function DoseRow(props: { slot: Slot; lang: Lang; state?: { status: Status; at: 
           <span className={s.small}>{med.dose}</span>
         </div>
         <p className={s.small}>
-          {taken ? t.taken(props.state!.at) : missed ? t.missed : props.lang === 'zh-TW' ? med.purposeZh : med.purposeEn}
+          {taken ? t.taken(props.state!.at) : props.state?.status === 'skipped' ? t.skipped : missed ? t.missed : props.lang === 'zh-TW' ? med.purposeZh : med.purposeEn}
         </p>
       </div>
       {!props.state && (
-        <button type="button" className={s.forgotLink} onClick={props.onForgot}>
-          {t.forgot}
-        </button>
+        <span className={s.doseActions}>
+          <button type="button" className={s.forgotLink} onClick={props.onForgot}>
+            {t.forgot}
+          </button>
+          <button type="button" className={s.forgotLink} onClick={props.onSkip} aria-label={`${t.skip} (${med.name} ${time})`}>
+            {t.skip}
+          </button>
+        </span>
       )}
     </motion.li>
   );

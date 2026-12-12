@@ -422,5 +422,27 @@
     ],
     "explanation_zh": "最嚴重的一種過敏反應，會在短時間內影響全身，可能出現血壓下降、喘不過氣、喉嚨腫，需要立刻急救。",
     "explanation_en": "The most severe kind of allergic reaction. It affects the whole body within minutes and can cause a drop in blood pressure, trouble breathing or a swollen throat. It needs emergency treatment right away."
+  },
+  {
+    "id": "insurance-payout",
+    "term_zh": "理賠",
+    "term_en": "insurance payout",
+    "aliases": [
+      "保險理賠",
+      "Insurance payout"
+    ],
+    "explanation_zh": "保險公司依保單付給你的錢。從申請到真的入帳常要等一段時間，規劃現金時要以實際入帳的日子計算。",
+    "explanation_en": "Money an insurer pays you under a policy. It often takes a while to arrive after you claim, so plan your cash around the day it actually lands in your account."
+  },
+  {
+    "id": "take-home-pay",
+    "term_zh": "實領收入",
+    "term_en": "take-home pay",
+    "aliases": [
+      "實領",
+      "Take-home pay"
+    ],
+    "explanation_zh": "扣掉稅、保費，以及請假少領的部分之後，真正拿到手的收入。",
+    "explanation_en": "The income you actually receive after tax, insurance premiums and any pay lost to leave are taken out."
   }
 ]

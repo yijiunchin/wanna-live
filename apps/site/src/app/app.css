@@ -68,6 +68,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .wl-ok { color: var(--wl-leaf); font-weight: 600; font-size: 0.9rem; margin-top: 0.5rem; }
 .wl-inline-form { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
 .wl-inline-form .wl-input { flex: 1; }
+.wl-relation-field { display: flex; flex-direction: column; gap: 0.3rem; margin-top: 0.6rem; }
 .wl-code-input { letter-spacing: 0.2em; font-weight: 700; text-transform: uppercase; }
 
 /* segmented */

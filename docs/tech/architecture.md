@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-本頁以 [arc42](https://arc42.org/) 為檢查清單整理 WannaLive 的架構。用不到的章節標示「不適用」。介面細節以 `CONTRACT.md` 為準；標示「依 CONTRACT.md 規格」的部分代表規格已定、實作仍在進行。
+本頁以 [arc42](https://arc42.org/) 為檢查清單整理 WannaLive 的架構。用不到的章節標示「不適用」。介面細節以 `CONTRACT.md` 為準。
 
 ## 1. 簡介與目標
 
@@ -104,7 +104,7 @@ flowchart TB
 | App | `apps/site` 內的 React SPA，HashRouter | 提供 `/app/`，例如 `/app/#/timeline` |
 | 文件網站 | `apps/docs`，Astro Starlight | 提供 `/docs/` |
 | API | `apps/api`，Hono | 處理 `/api/*` |
-| 排程觸發 | Worker cron `*/15 * * * *` | 預定用於處理 `reminders` 提醒 |
+| 排程觸發 | Worker cron `*/15 * * * *`，`scheduled` handler 呼叫 `runCron` | 產生今天與明天的 `reminders`，清理過期資料 |
 | D1 | `wannalive-db`，binding `DB` | 結構化資料 |
 | R2 | `wannalive-uploads`，binding `UPLOADS` | 上傳檔案，例如症狀照片 |
 | Workers AI | binding `AI` | 預設 AI 供應商 |
@@ -117,7 +117,7 @@ flowchart TB
 
 ## 6. 執行期視圖
 
-### AI 個管師對話（依 CONTRACT.md 規格）
+### AI 個管師對話
 
 ```mermaid
 sequenceDiagram
@@ -135,22 +135,33 @@ sequenceDiagram
   end
   P-->>W: 串流回覆
   W-->>B: SSE 串流
-  W->>D: 寫入 ai_messages，含 provider
+  W->>D: 寫入 ai_messages，含 provider（示範帳號不寫入）
 ```
 
 文字版：
 
 1. 瀏覽器帶著 `wl_session` cookie 呼叫 `POST /api/ai/chat`。
 2. Worker 驗證 session，確認呼叫者在該照護圈的角色與可見範圍。
-3. Worker 先比對種子資料的 `redFlags`；命中時，回覆第一句就請使用者立即就醫或聯絡病房。
+3. Worker 先比對種子資料的 `redFlags`；命中時，Worker 先串流一段就醫提醒，請使用者立即就醫或聯絡病房，再接上 AI 回覆。
 4. 有 `X-WL-Provider` 與 `X-WL-Key` 時改用外部供應商，否則用 Workers AI。金鑰只用於這次請求。
-5. 回覆以 SSE 串流回瀏覽器，訊息寫入 `ai_messages`，並記錄 `provider`。
+5. 回覆以 SSE 串流回瀏覽器，訊息寫入 `ai_messages`，並記錄 `provider`。示範帳號是所有訪客共用的，對話不寫入資料庫。
 
 詳見 [AI 設計與安全](/docs/tech/ai-safety/)。
 
 ### 示範模式登入
 
-`POST /api/demo/login` 帶入角色，以示範帳號登入小盧的照護圈。示範資料每次登入都重設為同一份種子。
+`POST /api/demo/login` 帶入角色，以示範帳號登入小盧的照護圈。示範資料可以寫入；登入時如果距離上次重設已超過一小時，Worker 會把示範圈子重設為同一份種子，並刪掉示範圈子在 R2 的照片。
+
+### 排程工作
+
+`apps/api/src/index.ts` 的 `scheduled` handler 每 15 分鐘呼叫 `apps/api/src/cron.ts` 的 `runCron`：
+
+1. 對每個照護圈呼叫 `materializeReminders`，寫入今天與明天的提醒（用藥、餐點、回診前一晚、家人聯絡、排定送出的留言）。提醒 id 是決定式的，重跑不會重複。
+2. 刪除過期的 `sessions`。
+3. 刪除一天前的 `login_attempts`（登入失敗與限流紀錄）。
+4. 刪除 30 天前已完成的 `reminders`。
+
+使用者用 `GET /api/me/reminders` 讀取自己的提醒，用 `POST /api/me/reminders/:id/done` 標記完成。
 
 ## 7. 部署視圖
 
@@ -176,14 +187,14 @@ sequenceDiagram
 | 安全性 | 不診斷、不改劑量；紅旗症狀優先就醫 |
 | 隱私 | 去識別化、可見範圍、金鑰不落地 |
 | 可及性 | 雙語、深淺色主題、尊重減少動態效果設定 |
-| 可維護性 | 單一語言、共用型別、CI 檢查 typecheck、test、build |
+| 可維護性 | 單一語言、共用型別、CI 檢查 lint、typecheck、test、覆蓋率與 build |
 
 ## 11. 風險與技術債
 
 - AI 回覆可能出錯：以紅旗預檢、固定標示「AI 產生，不取代醫療判斷」與真人確認（`assist-manager` 模式）降低風險。
 - 示範資料只有一位病人的病程，不代表其他病人。
 - 治療費用估算是模型結果，不是財務建議。
-- 部署用的 GitHub Actions workflow 尚未加入 repo（規劃中）。
+- 提醒通知靠 App 開著時每分鐘輪詢 `GET /api/me/reminders` 再用瀏覽器的 Notification API 顯示，沒有 Web Push；關掉分頁就收不到。
 
 ## 12. 名詞表
 

@@ -26,10 +26,10 @@ export async function apiGet<T = unknown>(path: string): Promise<T | null> {
   }
 }
 
-export async function apiPost<T = unknown>(path: string, body: unknown): Promise<T | null> {
+async function send<T>(method: 'POST' | 'PUT', path: string, body: unknown): Promise<T | null> {
   try {
     const res = await fetch(`/api${path}`, {
-      method: 'POST',
+      method,
       credentials: 'include',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(body),
@@ -38,6 +38,21 @@ export async function apiPost<T = unknown>(path: string, body: unknown): Promise
     if (!res.ok) return null;
     const type = res.headers.get('content-type') ?? '';
     return type.includes('json') ? ((await res.json()) as T) : ({} as T);
+  } catch {
+    return null;
+  }
+}
+
+export const apiPost = <T = unknown>(path: string, body: unknown) => send<T>('POST', path, body);
+export const apiPut = <T = unknown>(path: string, body: unknown) => send<T>('PUT', path, body);
+
+/** 上傳一個檔案（原始位元組，Content-Type 用檔案本身的型別）；失敗回 null。 */
+export async function apiUpload<T = unknown>(path: string, file: Blob): Promise<T | null> {
+  try {
+    const res = await fetch(`/api${path}`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': file.type, Accept: 'application/json' }, body: file });
+    if (res.status === 401) signedOut();
+    if (!res.ok) return null;
+    return (await res.json()) as T;
   } catch {
     return null;
   }

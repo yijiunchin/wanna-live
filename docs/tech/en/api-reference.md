@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-This page lists the API defined in `CONTRACT.md`. Except for `GET /api/health`, every endpoint below is being implemented **per CONTRACT.md**; `CONTRACT.md` is the source of truth for behavior.
+This page lists the API defined in `CONTRACT.md`; the routes are implemented in `apps/api/src/routes/`. `CONTRACT.md` is the source of truth for behavior.
 
 ## Common rules
 
@@ -24,7 +24,7 @@ This page lists the API defined in `CONTRACT.md`. Except for `GET /api/health`, 
 
 | Method | Path | Description |
 |---|---|---|
-| `GET` | `/api/health` | Returns `{ "ok": true }` (implemented) |
+| `GET` | `/api/health` | Returns `{ "ok": true, "service": "wannalive-api" }` |
 
 ## Authentication
 
@@ -35,10 +35,11 @@ This page lists the API defined in `CONTRACT.md`. Except for `GET /api/health`, 
 | `POST` | `/api/auth/logout` | — | — |
 | `GET` | `/api/auth/me` | — | `{user, circles: [{id, name, role, scopes}]}` |
 | `POST` | `/api/demo/login` | `{role}` | Signs in to Lu's care circle with a demo account |
+| `POST` | `/api/demo/reset` | — | Resets the demo circle to the seed data unless it was reset in the last minute; returns `{ok, circleId}` |
 
 Valid `role` values: `patient`, `family`, `case_manager`, `doctor`, `caregiver`, `friend`.
 
-Demo data resets to the same seed (`packages/care/src/seed/xiaolu.json`) on every demo login.
+Demo data is writable. On a demo login, if more than an hour has passed since the last reset, it resets to the same seed (`packages/care/src/seed/xiaolu.json`).
 
 ## Circle overview
 
@@ -56,6 +57,7 @@ The response is filtered by the caller's `scopes`.
 | `GET`, `POST` | `/api/circles/:id/medications` | List or add medications |
 | `POST` | `/api/medications/:id/doses` | Log a dose; request `{scheduledAt, status}` |
 | `GET` | `/api/circles/:id/schedule?date=YYYY-MM-DD` | The day's medications, meals and appointments |
+| `GET`, `POST` | `/api/circles/:id/appointments` | Read or add appointments, request `{date, time, dept, note, fasting}`; adding one creates appointment reminders for the patient, family and caregivers. Needs the `timeline` scope |
 
 Valid `status` values: `taken`, `missed`, `skipped`.
 
@@ -66,6 +68,8 @@ Valid `status` values: `taken`, `missed`, `skipped`.
 | `GET`, `POST` | `/api/circles/:id/labs` | List or add lab values (white cells, hemoglobin, platelets) |
 | `GET`, `POST` | `/api/circles/:id/symptoms` | List or add symptom logs |
 | `GET` | `/api/circles/:id/allergy-summary` | A one-page allergy summary for doctors |
+| `POST` | `/api/circles/:id/uploads` | Upload one symptom photo (JPEG, PNG or WebP, up to 5 MB) to R2; returns `{photoKey}`. Up to 30 per person per hour. Needs the `allergy` scope |
+| `GET` | `/api/circles/:id/uploads/:file` | Read an uploaded photo. Needs the `allergy` scope |
 
 ## Meals
 
@@ -96,6 +100,8 @@ Only the patient can change a member's `scopes`. People invited or added by anyo
 | Method | Path | Description |
 |---|---|---|
 | `GET`, `PUT` | `/api/me/preferences` | Read or update preferences such as food likes, reminder times, tone, font size and AI provider |
+| `GET` | `/api/me/reminders?within=&all=` | Your reminders that are due (or due within `within` minutes) and not done; `all=1` lists them all |
+| `POST` | `/api/me/reminders/:id/done` | Marks one of your reminders as done |
 
 ## AI chat
 
@@ -123,11 +129,18 @@ Provider headers:
 
 See [AI design and safety](/docs/en/tech/ai-safety/) for the safety rules.
 
+| Method | Path | Description |
+|---|---|---|
+| `GET` | `/api/ai/history?circleId=` | Your last 50 messages in that circle; demo accounts get an empty list |
+| `GET` | `/api/ai/models?provider=` | Lists the provider's models; external providers need `X-WL-Key`. Up to 30 calls per person per 10 minutes |
+
 ## Treatment cost estimate
 
 | Method | Path | Description |
 |---|---|---|
 | `GET` | `/api/finance/estimate?…` | Treatment cost estimate computed by `packages/finance` |
+| `GET` | `/api/circles/:id/finance-plan` | The circle's saved cost inputs: `{plan, updatedAt, updatedBy}`; `plan` is `null` until first saved. Needs the `finance` scope |
+| `PUT` | `/api/circles/:id/finance-plan` | `{plan}` replaces the saved inputs (day-by-day and month-by-month); the server validates every field. Needs the `finance` scope |
 
 `CONTRACT.md` doesn't define the query parameters yet. The public interface of `packages/finance` is `estimateCareCost(input: CareCostInput): CareCostResult`:
 
@@ -147,3 +160,14 @@ See [AI design and safety](/docs/en/tech/ai-safety/) for the safety rules.
 | `maxShortfall` | The largest shortfall |
 | `firstShortfallDay` | The first day with a shortfall, or `null` |
 | `path` | Daily balances `{day, balance}` |
+
+### Month-by-month ledger (computed in the browser, no API)
+
+The month-by-month view on the costs page doesn't call the API. The front end calls `caseCashflow(months, initialCash)` from `packages/finance` directly. It ports `case_cashflow` from the earlier R model, `reference/ALL-Case-Actual/case_model.R`; see `packages/finance/CROSS_CHECK.md` for the cross-checks.
+
+| Parameter | Description |
+|---|---|
+| `months` | `CaseMonth` rows for months 1–12: `netIncome`, `insuranceReceived`, `living`, `medical`, `copay`, `transport`, `paidCare` (non-negative whole numbers), plus `status`: `actual`, `estimate`, `demo`, `unverified` or `pending` |
+| `initialCash` | Cash at the start of month 1 (non-negative whole number) |
+
+Only months that are `actual`, `estimate` or `demo` without a break from month 1 are counted. The result gives each month's `balance`, `gap` and `reserveThroughMonth` (`null` for months not counted), and a `summary` with `requiredInitialCash`, `peakGap`, `firstShortfallMonth`, `lastMonthBalance` and more. The sample figures are `CASE_DEMO_MONTHS`, taken from `reference/ALL-Case-Import/case_demo.csv`.

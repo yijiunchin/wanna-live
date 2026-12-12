@@ -7,15 +7,13 @@ sidebar:
 
 After Lu came home, his mum wanted to check every day that he'd taken his medicines, while his friends just wanted to send encouragement. People care about different things, so WannaLive asks you to choose a role.
 
-:::note
-WannaLive is under active development. This page follows the interface contract (`CONTRACT.md`); screens may change.
-:::
-
 ## Sign up
 
-1. Choose to register in the app.
-2. Enter your email, a password and a display name, then pick your role and language (繁體中文 or English).
-3. You're signed in straight away. Next time, sign in with the same email and password.
+1. In the app's sign-in panel, switch to "Sign up".
+2. Enter your name, email and a password (at least 8 characters), then choose your role in the care circle.
+3. Tap "Create account". You're signed in straight away. Next time, sign in with the same email and password.
+
+Your account language follows the interface language you sign up in. For English, use the language button at the top of the page to switch to English before signing up. If you choose the patient role, WannaLive also creates a care circle for you.
 
 Your session is kept in a secure cookie that scripts on the page can't read. Remember to sign out on shared computers.
 

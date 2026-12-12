@@ -7,10 +7,6 @@ sidebar:
 
 Not sure yet whether WannaLive fits your family? Take a look around in demo mode first. You'll sign in with a demo account and join the care circle of Lu (a pseudonym), following his real, de-identified journey from diagnosis through chemotherapy to maintenance after transplant.
 
-:::note
-WannaLive is under active development. The features on this page follow the project's interface contract (`CONTRACT.md`); screens may still change.
-:::
-
 ## What you'll see
 
 Lu is one of our teammates. He was diagnosed with Ph+ ALL, received a matched stem-cell transplant on 11 March 2026, and now takes one targeted pill a day as maintenance therapy. The timeline, medicines, blood counts, allergy history and food restrictions in the demo all come from records he shared, with personal details removed.
@@ -18,16 +14,16 @@ Lu is one of our teammates. He was diagnosed with Ph+ ALL, received a matched st
 ## Try it
 
 1. Open [wannalive.yijiun.com](https://wannalive.yijiun.com) and go to the app.
-2. Choose demo mode, then pick a role: patient, family, case manager, doctor, caregiver or friend.
+2. Under "Try the demo", pick a role: Patient, Family, Case manager, Doctor, Caregiver or Friend.
 3. You'll land in Lu's care circle. What you see depends on what that role can see by default. A friend sees only mood and the wall; a doctor sees the timeline, medicines, labs and allergies.
 
 :::tip
 Sign in again with a different role and compare. It's the quickest way to understand how a care circle shares information.
 :::
 
-## Nothing you do sticks
+## Try things freely
 
-Every demo sign-in resets to the same seed data. Whatever you change won't be saved and won't affect anyone else.
+Demo data resets to the same seed data every hour, so your changes don't stay for long. The demo care circle is shared by every visitor, though, so until the next reset other visitors may see what you add. Don't enter real personal details.
 
 ## Next steps
 

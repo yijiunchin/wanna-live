@@ -101,6 +101,21 @@ describe('MedsPage 離線（退回種子藥單）', () => {
     expect(await screen.findByText('連續 2 天按時吃完')).toBeTruthy();
   });
 
+  it('列上的「這次略過」：POST skipped、顯示略過說明、隱藏兩個按鈕；再點勾選鈕取消', async () => {
+    const api = offlineApi();
+    renderWithLang(<MedsPage circleId={C} lang="zh-TW" />);
+    await screen.findByText('目前用示範資料顯示，離線也能看');
+    const row = doseBtn('Valtrex', '09:00').closest('li') as HTMLElement;
+    fireEvent.click(within(row).getByRole('button', { name: /^這次略過 /}));
+    expect(api.posts('/medications/valtrex/doses')[0]!.body).toEqual({ scheduledAt: '2026-12-10T01:00:00.000Z', status: 'skipped' });
+    expect(within(row).getByText(/這次略過了/)).toBeTruthy();
+    expect(within(row).queryByRole('button', { name: /^這次略過 /})).toBeNull();
+    expect(within(row).queryByRole('button', { name: '我忘了吃' })).toBeNull();
+    expect(screen.getByText('0 / 3 已完成')).toBeTruthy();
+    fireEvent.click(doseBtn('Valtrex', '09:00'));
+    expect(within(row).getByRole('button', { name: /^這次略過 /})).toBeTruthy();
+  });
+
   it('列上的「我忘了吃」打開小幫手並帶入那一次；小幫手記錄沒吃後該列顯示「這次沒吃」', async () => {
     const api = offlineApi();
     renderWithLang(<MedsPage circleId={C} lang="zh-TW" />);

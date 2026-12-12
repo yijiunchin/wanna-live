@@ -151,11 +151,12 @@ export function AcceptInvite({ initial = '', highlight }: { initial?: string; hi
   const { t } = useI18n();
   const s = useSession();
   const [code, setCode] = useState(initial);
+  const [relation, setRelation] = useState('');
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const submit = async (e: SubmitEvent) => {
     e.preventDefault();
     try {
-      await api.acceptInvite(code.trim());
+      await api.acceptInvite(code.trim(), relation);
       setMsg({ ok: true, text: t('acceptDone') });
       s.refresh();
       setTimeout(() => navigate('/circle'), 1200);
@@ -164,11 +165,17 @@ export function AcceptInvite({ initial = '', highlight }: { initial?: string; hi
   return (
     <Card className={`wl-accept ${highlight ? 'hl' : ''}`} tone="var(--wl-leaf)" aria-labelledby="acc-h">
       <h2 id="acc-h" className="wl-card-title"><KeyRound size={18} aria-hidden="true" />{t('acceptTitle')}</h2>
-      <form className="wl-inline-form" onSubmit={submit}>
-        <label className="wl-sr" htmlFor="inv-code">{t('acceptPlaceholder')}</label>
-        <input id="inv-code" className="wl-input wl-code-input" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())}
-          placeholder={t('acceptPlaceholder')} autoCapitalize="characters" autoComplete="off" required />
-        <button type="submit" className="wl-btn wl-btn-leaf">{t('acceptBtn')}</button>
+      <form onSubmit={submit}>
+        <label className="wl-relation-field">
+          <span className="wl-muted wl-small">{t('acceptRelation')}</span>
+          <input className="wl-input" value={relation} onChange={(e) => setRelation(e.target.value)} maxLength={30} autoComplete="off" />
+        </label>
+        <div className="wl-inline-form">
+          <label className="wl-sr" htmlFor="inv-code">{t('acceptPlaceholder')}</label>
+          <input id="inv-code" className="wl-input wl-code-input" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())}
+            placeholder={t('acceptPlaceholder')} autoCapitalize="characters" autoComplete="off" required />
+          <button type="submit" className="wl-btn wl-btn-leaf">{t('acceptBtn')}</button>
+        </div>
       </form>
       {msg && <p className={msg.ok ? 'wl-ok' : 'wl-form-err'} role="status">{msg.text}</p>}
     </Card>

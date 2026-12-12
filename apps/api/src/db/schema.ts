@@ -192,3 +192,11 @@ export const loginAttempts = sqliteTable(
   },
   (t) => [index('login_attempts_email_idx').on(t.email, t.attemptedAt)],
 );
+
+// 治療費用頁的試算輸入（逐日估算與按月記帳），每個照護圈一份。json 結構見 src/lib/finance-plan.ts。
+export const financePlans = sqliteTable('finance_plans', {
+  circleId: text('circle_id').primaryKey(),
+  json: text('json').notNull(),
+  updatedBy: text('updated_by').notNull(),
+  updatedAt: text('updated_at').notNull(),
+});

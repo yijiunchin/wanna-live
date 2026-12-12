@@ -4,6 +4,7 @@ import * as s from '../db/schema';
 import type { Role, Scope } from '@wannalive/care';
 import type { AppEnv } from '../env';
 import { buildAllergySummary } from '../lib/allergy';
+import { sanitizeFinancePlan } from '../lib/finance-plan';
 import { appointmentsOf, patientPrefs } from '../lib/circle-data';
 import { newId, randomCode } from '../lib/crypto';
 import { ApiError, badRequest, forbidden, notFound, optNum, readJson, reqStr, str } from '../lib/http';
@@ -322,6 +323,25 @@ circles.post('/:id/wall', async (c) => {
 });
 
 // ---------- members & invites ----------
+// ---------- finance plan（治療費用頁的試算輸入，每個照護圈一份） ----------
+circles.get('/:id/finance-plan', async (c) => {
+  needScope(c, 'finance');
+  const [row] = await db(c).select().from(s.financePlans).where(eq(s.financePlans.circleId, c.get('member').circleId)).limit(1);
+  if (!row) return c.json({ plan: null, updatedAt: null, updatedBy: null });
+  return c.json({ plan: JSON.parse(row.json), updatedAt: row.updatedAt, updatedBy: row.updatedBy });
+});
+circles.put('/:id/finance-plan', async (c) => {
+  needScope(c, 'finance');
+  const b = await readJson(c);
+  const plan = sanitizeFinancePlan(b.plan);
+  const row = { circleId: c.get('member').circleId, json: JSON.stringify(plan), updatedBy: c.get('user').id, updatedAt: new Date().toISOString() };
+  await db(c)
+    .insert(s.financePlans)
+    .values(row)
+    .onConflictDoUpdate({ target: s.financePlans.circleId, set: { json: row.json, updatedBy: row.updatedBy, updatedAt: row.updatedAt } });
+  return c.json({ plan, updatedAt: row.updatedAt, updatedBy: row.updatedBy });
+});
+
 circles.get('/:id/members', async (c) => {
   const m = c.get('member');
   const rows = await db(c)

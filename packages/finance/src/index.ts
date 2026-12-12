@@ -3,6 +3,8 @@ import { simulateDaily, type DayEntry } from './daily';
 
 export * from './daily';
 export * from './monthly';
+export * from './case';
+export * from './case-demo';
 
 /** 一個「月」固定為 30 天：第 m 月涵蓋第 30(m−1)+1 至 30m 天。 */
 export const DAYS_PER_MONTH = 30;

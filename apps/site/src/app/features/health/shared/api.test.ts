@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeApi, installDom } from '../../test-utils';
-import { apiGet, apiPost, loadLocal, num, pickArray, saveLocal, todayISO } from './api';
+import { apiGet, apiPost, apiPut, loadLocal, num, pickArray, saveLocal, todayISO } from './api';
 
 installDom();
 beforeEach(() => localStorage.clear());
@@ -51,6 +51,16 @@ describe('apiPost', () => {
     fakeApi(() => ({ network: true }));
     expect(await apiPost('/x', {})).toBeNull();
     window.removeEventListener('wl-unauthorized', seen);
+  });
+});
+
+describe('apiPut', () => {
+  it('用 PUT 送出 JSON body；失敗回 null', async () => {
+    const api = fakeApi(() => ({ json: { saved: true } }));
+    expect(await apiPut('/plan', { a: 1 })).toEqual({ saved: true });
+    expect(api.calls[0]).toMatchObject({ method: 'PUT', path: '/plan', body: { a: 1 } });
+    fakeApi(() => ({ status: 400, json: {} }));
+    expect(await apiPut('/plan', {})).toBeNull();
   });
 });
 
