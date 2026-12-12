@@ -322,6 +322,10 @@ html.is-exporting *, html.is-exporting *::before, html.is-exporting *::after {
 .team-grid .placeholder { grid-column: 1 / -1; border: 3px dashed var(--wl-sunrise); border-radius: 22px; padding: 40px; font-family: var(--font-en); font-size: 40px; color: var(--wl-sunrise-strong); text-align: center; background: rgba(255,255,255,.5); }
 .aidlc { margin-top: 22px; font-size: 21px; color: var(--wl-text-muted); line-height: 1.55; }
 .aidlc b { color: var(--wl-text); font-weight: 500; }
+.corner-qr { position: absolute; right: 18px; bottom: 18px; z-index: 6; display: block; padding: 8px; border-radius: 14px; background: #FFF8F1; box-shadow: 0 10px 26px -12px rgba(8,12,28,.6); }
+.corner-qr img { display: block; width: 104px; height: 104px; image-rendering: pixelated; }
+.corner-qr:focus-visible, a.qr-card:focus-visible { outline: 3px solid #f7b32b; outline-offset: 4px; }
+a.qr-card { display: block; color: inherit; text-decoration: none; }
 .qr-card { background: var(--wl-bg); border-radius: 32px; padding: 34px; text-align: center; box-shadow: 0 30px 70px -30px rgba(150,70,20,.6); align-self: start; }
 .qr-card img { width: 320px; height: 320px; image-rendering: pixelated; border-radius: 12px; }
 .qr-card .url { font-family: var(--font-en); font-size: 32px; font-weight: 600; margin-top: 16px; color: var(--wl-text); }
@@ -340,6 +344,8 @@ body.idle, body.idle * { cursor: none !important; }
 .deck-viewport.dragging { cursor: grabbing; }
 .viewer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1002; padding: 28px 20px 14px; display: flex; align-items: center; gap: 14px; font-family: "Noto Sans TC", system-ui, sans-serif; color: #fff; background: linear-gradient(180deg, transparent, rgba(8,12,28,.72)); opacity: 0; transition: opacity .35s ease; user-select: none; -webkit-user-select: none; }
 .viewer.show, .viewer:hover, .viewer.scrubbing { opacity: 1; }
+.viewer { pointer-events: none; padding-right: calc(7.2vw + 24px); } /* 右側讓出投影片右下角 QR code 的位置 */
+.viewer > * { pointer-events: auto; }
 @media (hover: none) { .viewer { opacity: 1; } }
 .viewer button { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; transition: background .2s; }
 .viewer button:hover { background: rgba(255,255,255,.24); }
@@ -654,11 +660,11 @@ html.is-exporting .viewer { display: none; }
         <div class="team-grid reveal d2">{{TEAM}}</div>
         <p class="aidlc reveal d4">需求訪談、跨模組契約 <b>CONTRACT.md</b> 與每一次提交都留在 repo，可以逐條追溯。</p>
       </div>
-      <div class="qr-card reveal d3">
+      <a class="qr-card reveal d3" href="https://wannalive.yijiun.com" target="_blank" rel="noopener">
         <img src="qr-wannalive.png" alt="https://wannalive.yijiun.com 的 QR code">
         <div class="url">wannalive.yijiun.com</div>
         <p>掃描後點「示範登入」，<br>就能用小盧的照護圈試用。</p>
-      </div>
+      </a>
     </div>
   </div>
   <div class="closing reveal d6"><span class="line">想活下去的每一天，都有人記得。</span><span class="en">Thank you, Lu, for trusting us with this year.</span></div>
@@ -686,6 +692,19 @@ const LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient 
 document.querySelectorAll('.chrome .brand').forEach((el, i) => {
   el.innerHTML = LOGO + '<span>Wanna<b>Live</b></span>';
   if (i === 0) el.style.visibility = 'hidden'; // 封面已有大字標，左上不重複
+});
+
+/* 每一頁右下角放產品網站的 QR code，可以點；最後一頁已有大張的就不重複 */
+document.querySelectorAll('.slide').forEach((slide) => {
+  if (slide.querySelector('.qr-card')) return;
+  const a = document.createElement('a');
+  a.className = 'corner-qr';
+  a.href = 'https://wannalive.yijiun.com';
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.innerHTML = '<img src="qr-wannalive.png" alt="https://wannalive.yijiun.com 的 QR code">';
+  a.setAttribute('aria-label', '開啟 WannaLive 產品網站');
+  slide.append(a);
 });
 
 /* ===========================================
