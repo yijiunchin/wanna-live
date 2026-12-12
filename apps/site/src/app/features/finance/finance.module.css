@@ -65,3 +65,30 @@
 @media (min-width: 600px) { .chart { height: 320px; } }
 
 .evActions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.modeSwitch { display: flex; justify-content: center; }
+.kpiWide { grid-column: 1 / -1; }
+
+.ledgerWrap {
+  width: 100%;
+  min-width: 0;
+  contain: inline-size;
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid var(--wl-border);
+  background: var(--wl-bg);
+}
+.ledgerWrap:focus-visible { outline: 3px solid var(--wl-sky); outline-offset: 2px; }
+.ledger { border-collapse: separate; border-spacing: 0; min-width: 900px; width: 100%; font-size: 0.86rem; }
+.ledger th, .ledger td { padding: 6px; text-align: right; border-bottom: 1px solid var(--wl-border); white-space: nowrap; }
+.ledger thead th { font-size: 0.78rem; color: var(--wl-text-muted); font-weight: 700; position: sticky; top: 0; background: var(--wl-bg); }
+.ledger tbody th { text-align: left; position: sticky; left: 0; background: var(--wl-bg); font-weight: 700; }
+.ledger tbody tr:last-child th, .ledger tbody tr:last-child td { border-bottom: 0; }
+.ledger .ledgerInput { width: 84px; min-height: 38px; padding: 4px 8px; text-align: right; }
+.ledger .ledgerStatus { min-height: 38px; padding: 4px 8px; width: auto; }
+.ledger th:last-child, .ledger td:last-child {
+  position: sticky; right: 0; background: var(--wl-bg-elevated);
+  box-shadow: -8px 0 12px -10px color-mix(in srgb, var(--wl-text) 35%, transparent);
+}
+.ledgerBalance { font-weight: 800; min-width: 96px; }
+.ledgerIdle .ledgerBalance { color: var(--wl-text-muted); font-weight: 400; }

@@ -10,6 +10,7 @@ import { receiptEvents } from './lib/receipts';
 import ReferenceBadge from '../../components/ReferenceBadge';
 import s from './finance.module.css';
 import { radioKeys } from '../../lib/a11y';
+import MonthlyLedger from './MonthlyLedger';
 
 interface Ev {
   id: number;
@@ -24,8 +25,11 @@ const STATED_DAILY = 2009;
 const T = {
   'zh-TW': {
     eyebrow: '治療費用',
+    mode: '估算方式',
+    modeDaily: '逐日估算',
+    modeMonthly: '按月記帳',
     title: '錢撐得住嗎？',
-    lead: '把每天的藥費、每個月的收支和幾筆大額花費放進來，看看餘額會怎麼走、什麼時候需要準備。',
+    lead: '把每天的藥費、每個月的收支和幾筆大額花費放進來，看看餘額會怎麼走、什麼時候需要準備。收支項目多的話，可以改用按月記帳。',
     inputs: '先填幾個數字',
     inputsHint: '預設是示範數字，請換成自己家的情況。',
     days: '要估幾天',
@@ -73,8 +77,11 @@ const T = {
   },
   en: {
     eyebrow: 'Treatment costs',
+    mode: 'How to estimate',
+    modeDaily: 'Day by day',
+    modeMonthly: 'Month by month',
     title: 'Will the money hold?',
-    lead: 'Add the daily drug cost, monthly income and spending, and any big one-off costs. See how the balance moves and when to prepare.',
+    lead: 'Add the daily drug cost, monthly income and spending, and any big one-off costs. See how the balance moves and when to prepare. With many kinds of income and costs, switch to month by month.',
     inputs: 'A few numbers first',
     inputsHint: 'These are sample figures — replace them with your family\'s.',
     days: 'How many days',
@@ -163,6 +170,7 @@ export default function FinancePage({ lang }: { circleId: string; lang: 'zh-TW' 
   const [reserve, setReserve] = useState('50000');
   const [events, setEvents] = useState<Ev[]>([]);
   const [fromReceipts, setFromReceipts] = useState(false);
+  const [mode, setMode] = useState<'daily' | 'monthly'>('daily');
 
   const dayCount = Math.max(1, Math.min(3650, Math.round(n(days)) || 1));
 
@@ -203,6 +211,20 @@ export default function FinancePage({ lang }: { circleId: string; lang: 'zh-TW' 
   return (
     <Page>
       <PageHero icon={<Wallet size={26} />} eyebrow={t.eyebrow} title={t.title} lead={t.lead} tone="sky" />
+
+      <div className={`${ui.chips} ${s.modeSwitch}`} role="radiogroup" aria-label={t.mode} onKeyDown={radioKeys}>
+        {(['daily', 'monthly'] as const).map((m) => (
+          // biome-ignore lint/a11y/useSemanticElements: styled ARIA radio group; radioKeys adds the arrow-key behaviour of native radios
+          <button type="button" key={m} role="radio" aria-checked={mode === m} className={ui.chip} onClick={() => setMode(m)}>
+            {m === 'daily' ? t.modeDaily : t.modeMonthly}
+          </button>
+        ))}
+      </div>
+
+      {mode === 'monthly' ? (
+        <MonthlyLedger lang={lang} />
+      ) : (
+      <>
 
       <Card aria-label={t.inputs}>
         <SectionTitle icon={<HandCoins size={18} />} hint={t.inputsHint}>
@@ -383,6 +405,8 @@ export default function FinancePage({ lang }: { circleId: string; lang: 'zh-TW' 
         {fallback && <p className={s.hint}>{t.fallback}</p>}
         <p className={ui.disclaimer}>{t.disclaimer}</p>
       </Card>
+      </>
+      )}
     </Page>
   );
 }

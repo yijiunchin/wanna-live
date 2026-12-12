@@ -54,7 +54,7 @@ describe('FinancePage（zh-TW）', () => {
     expect(daysInput.value).toBe('30');
     fireEvent.change(daysInput, { target: { value: '0' } });
     // 0 天視為 1 天：沒有任何預設天數被選取
-    expect(screen.queryAllByRole('radio', { checked: true })).toHaveLength(0);
+    expect(screen.queryAllByRole('radio', { checked: true }).filter((r) => /天/.test(r.textContent ?? ''))).toHaveLength(0);
   });
 
   it('期初現金低於安全線：一開始就不夠', () => {
@@ -110,5 +110,72 @@ describe('FinancePage（en）', () => {
     expect(labels.length).toBe(9);
     expect(labels).toContain('Emergency visit');
     expect(labels.some((l) => /[\u4e00-\u9fff]/.test(l))).toBe(false);
+  });
+});
+
+describe('FinancePage 按月記帳', () => {
+  // 預期值：舊版 Excel 驗收「第 2 月入帳」情境（packages/finance/src/case.test.ts 已對過 R 輸出）。
+  // 第 1 月：54,000 − 84,000 = −30,000，期初 10,000 → 月底 −20,000；第 12 月底 −11,000；所需期初 30,000。
+  const openMonthly = (lang: 'zh-TW' | 'en' = 'zh-TW') => {
+    const view = renderWithLang(<FinancePage circleId="c1" lang={lang} />, lang);
+    fireEvent.click(screen.getByRole('radio', { name: lang === 'en' ? 'Month by month' : '按月記帳' }));
+    return view;
+  };
+
+  it('預設帶入示範數字：第 1 月就不夠，最多差 NT$20,000，第 1 月開始要有 NT$30,000', () => {
+    openMonthly();
+    expect(screen.getByRole('radio', { name: '按月記帳' }).getAttribute('aria-checked')).toBe('true');
+    expect(screen.getByText(/虛構家庭，不是小盧的實際收支/)).toBeTruthy();
+    const r = results('按月估算結果');
+    expect(within(r).getByText('NT$30,000')).toBeTruthy();
+    expect(within(r).getByText('NT$20,000')).toBeTruthy();
+    expect(within(r).getByText('第 1 月')).toBeTruthy();
+    expect(within(r).getByText('第 12 月底餘額')).toBeTruthy();
+    expect(within(r).getByText('-NT$11,000')).toBeTruthy();
+    // 表格最後一欄是月底餘額：第 2 月 20,000
+    const table = screen.getByRole('region', { name: '每月收支表' });
+    const row2 = within(table).getByRole('rowheader', { name: '第 2 月' }).closest('tr')!;
+    expect(within(row2).getByText('NT$20,000')).toBeTruthy();
+  });
+
+  it('期初現金改成 30,000：每個月底都撐得住', () => {
+    openMonthly();
+    fireEvent.change(screen.getByLabelText(/第 1 月開始時手上的現金/), { target: { value: '30000' } });
+    const r = results('按月估算結果');
+    expect(within(r).getByText('沒有缺口')).toBeTruthy();
+    expect(within(r).getByText('每個月底都撐得住')).toBeTruthy();
+    // 第 12 月底 30,000 − 21,000 = 9,000
+    expect(within(r).getByText('NT$9,000')).toBeTruthy();
+  });
+
+  it('第 3 月改成未核對：只算到第 2 月，後面顯示未計算', () => {
+    openMonthly();
+    fireEvent.change(screen.getByLabelText('第 3 月 資料狀態'), { target: { value: 'unverified' } });
+    const r = results('按月估算結果');
+    expect(within(r).getByText(/只算到第 2 月/)).toBeTruthy();
+    expect(within(r).getByText('第 2 月底餘額')).toBeTruthy();
+    expect(screen.getAllByText('未計算')).toHaveLength(10);
+  });
+
+  it('改金額會重算；空欄會指出月份與欄位；清空後提示先核對第 1 月', () => {
+    openMonthly();
+    // 第 2 月理賠改成 0：等於 Excel「首年未入帳」情境，累計淨流出第 12 月最低 −81,000 → 所需期初 81,000（deterministic_monthly.csv none 的 peak_reserve）。
+    fireEvent.change(screen.getByLabelText('第 2 月 理賠入帳'), { target: { value: '0' } });
+    expect(within(results('按月估算結果')).getByText('NT$81,000')).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('第 4 月 交通'), { target: { value: '' } });
+    expect(screen.getByRole('alert').textContent).toMatch(/第 4 月的「交通」還沒填/);
+    fireEvent.click(screen.getByRole('button', { name: /清空重填/ }));
+    expect(screen.getByRole('alert').textContent).toMatch(/第 1 月還沒核對/);
+    expect(screen.queryByText(/虛構家庭/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /帶入示範數字/ }));
+    expect(within(results('按月估算結果')).getByText('NT$30,000')).toBeTruthy();
+  });
+
+  it('English labels', () => {
+    openMonthly('en');
+    const r = results('Monthly results');
+    expect(within(r).getByText('Month 1')).toBeTruthy();
+    expect(within(r).getByText(/runs short at the end of month 1, by up to NT\$20,000/)).toBeTruthy();
+    expect(screen.getByLabelText('Month 2 Insurance paid out')).toBeTruthy();
   });
 });

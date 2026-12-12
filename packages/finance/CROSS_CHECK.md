@@ -37,6 +37,17 @@
 | `reserveQuantile`、`reserveTailMean` | `reserve_quantile`、`reserve_tail_mean` | 手算 1 例；`results/reserve_summary.csv` | fixed_early 46,000 / 46,000 / 81,000；independent 75,000 / 81,000 / 94,400；clustered 75,000 / 85,000 / 116,600（P90 / P95 / ES95） |
 | `capitalRisk` | `risk_tables` 的 capital 欄位 | `results/capital_risk.csv` | 期初 50,000 元時，independent 0.185 / 4,905 / 26,513.51，clustered 0.155 / 5,775 / 37,258.06 |
 
+## 個案按月現金流（`src/case.ts`，測試 `src/case.test.ts`）
+
+移植 `reference/ALL-Case-Actual/case_model.R` 的 `case_cashflow`。理賠改用每月實際入帳的 `insurance_received` 欄，只算從第 1 月起連續核對過的月份。
+
+| TS 函式 | R 對應 | 對照來源 | 核對內容 |
+|---|---|---|---|
+| `caseCashflow` | `case_cashflow` | `ALL-Case-Actual/case-results/case_monthly.csv`、`case_summary.csv` | 只核對第 1 月、期初 10,000 元：第 1 月逐欄數字，第 2–12 月不計算，摘要 10 欄全部相符 |
+| `caseCashflow` | `case_cashflow` | `ALL-R-First-Year/.../inputs/excel_benchmark.csv` 第 2 月入帳情境 | 輸入 `ALL-Case-Import/case_demo.csv` 12 個月，12 筆月底餘額相符；所需期初現金 30,000 元同 `deterministic_monthly.csv` 的 `peak_reserve` |
+| `caseCashflow` | `case_cashflow` | 手算 2 例 | 第 3 月待補時停在第 2 月；無缺口時首次短缺為空、所需期初現金 0 |
+| `caseCashflow` | `validate_whole`、`validate_cashflows` | 同上 R 原始碼 | 第 1 月未核對、月份不是 1–12、金額為負或非整數、期初現金不合法時拒絕 |
+
 ## 照護費用估算（`src/index.ts`，測試 `src/index.test.ts`）
 
 `estimateCareCost` 建立在 `simulateDaily` 上，`requiredStartingCash` 直接取用移植後的 `K`。新增的慣例沒有舊版答案可以對照，所以用 7 個手算案例驗證：
