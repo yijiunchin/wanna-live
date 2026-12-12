@@ -55,6 +55,7 @@ export async function reseedDemo(d: DB, now = new Date()): Promise<void> {
     d.delete(s.wallPosts).where(eq(s.wallPosts.circleId, cid)),
     d.delete(s.reminders).where(eq(s.reminders.circleId, cid)),
     d.delete(s.aiMessages).where(eq(s.aiMessages.circleId, cid)),
+    d.delete(s.financePlans).where(eq(s.financePlans.circleId, cid)),
     d.delete(s.invites).where(eq(s.invites.circleId, cid)),
     d.delete(s.circleMembers).where(eq(s.circleMembers.circleId, cid)),
     d.delete(s.circles).where(eq(s.circles.id, cid)),

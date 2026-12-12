@@ -1,6 +1,10 @@
 // 以 Node 內建的 node:sqlite（記憶體資料庫）模擬 Cloudflare D1，供整合測試使用。
 // 只實作 drizzle-orm/d1 與本專案會用到的 D1 API：prepare/bind/all/raw/first/run、batch、exec。
-import migrationSql from '../../migrations/0000_init.sql?raw';
+// 依檔名順序套用 migrations/ 底下全部的 SQL，和 wrangler d1 migrations apply 一致。
+const migrationSql = Object.entries(import.meta.glob<string>('../../migrations/*.sql', { query: '?raw', import: 'default', eager: true }))
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, sql]) => sql)
+  .join('\n');
 
 type SqlValue = null | number | bigint | string | Uint8Array;
 

@@ -63,6 +63,13 @@ describe('POST /api/demo/login', () => {
     await reseedDemo(dbOf(t.env.DB));
     expect(t.db.query('SELECT * FROM dose_logs')).toHaveLength(0);
   });
+
+  it('重設時也清掉示範圈子的費用試算', async () => {
+    await new Client(t).post('/api/demo/login', { role: 'patient' });
+    t.db.execute("INSERT INTO finance_plans (circle_id, json, updated_by, updated_at) VALUES (?, '{}', 'u', '2026-01-01T00:00:00.000Z')", DEMO_CIRCLE_ID);
+    await reseedDemo(dbOf(t.env.DB));
+    expect(t.db.query('SELECT * FROM finance_plans')).toHaveLength(0);
+  });
 });
 
 describe('POST /api/demo/reset', () => {

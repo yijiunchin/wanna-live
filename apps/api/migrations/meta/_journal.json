@@ -8,6 +8,13 @@
       "when": 1796900309143,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797055767482,
+      "tag": "0001_finance_plans",
+      "breakpoints": true
     }
   ]
 }
