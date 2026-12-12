@@ -30,20 +30,18 @@ WannaLive is an AI case manager in your pocket, plus a care circle. Patients, fa
 
 The AI organises, reminds and drafts; the warmth comes from real people. It can nudge family to check in, or deliver a message from the wall at the right moment, but it never writes on a family member's behalf.
 
-> The project is under active development. The features below are specified in [`CONTRACT.md`](CONTRACT.md); the code is the source of truth for what is already implemented.
-
 ## Core mechanisms
 
 | Mechanism | What it does |
 |---|---|
 | Care circle and roles | Six roles: `patient`, `family`, `case_manager`, `doctor`, `caregiver`, `friend`. Each role has default visibility scopes (timeline, medicines, labs, nutrition, allergies, mood, wall, finance); only the patient can change them. Family join with an invite code. |
-| Medicines and reminders | Record medicines, doses and times, and log each dose as taken, missed or skipped. Reminders cover medicines, meals, appointments, check-ins and family nudges. |
+| Medicines and reminders | Record medicines, doses and times, and log each dose as taken, missed or skipped on the doctor's advice; after a missed dose, it uses the leaflet rule to tell you whether you can still take it. A scheduled job generates reminders every 15 minutes for medicines, meals, appointments, wall post delivery and family nudges; with reminder notifications on, the open app shows browser notifications. |
 | Nutrition planning | Generates a one-day menu from preferences, food restrictions and the current treatment phase, and records how much of each meal was eaten. |
 | Symptoms and allergies | Log allergies, nausea, fever, mood and more with a 0–5 severity and an optional photo; generate a one-page allergy summary for the doctor. |
 | AI case manager | Called "WannaLive case manager". It never pretends to be human and labels every reply as AI-generated and not a substitute for medical judgement. It does not diagnose or change doses; for red-flag symptoms, its first sentence tells you to seek care or call the ward. An assist mode drafts for a human case manager, who confirms before anything is sent. |
 | Free AI, or bring your own key | Uses Cloudflare Workers AI by default at no cost. You can bring your own OpenRouter, Anthropic, OpenAI or Gemini key; it is used for that request only and never written to the database or logs. |
 | Treatment cost estimate | From the number of days, starting cash, daily drug cost, monthly income and living costs, one-off events and the reserve floor you want to keep, it works out the required starting cash, the largest shortfall and the first day of a shortfall. |
-| Demo mode | Sign in with a demo account to Lu's care circle. Every sign-in resets to the same de-identified seed data. |
+| Demo mode | Sign in with a demo account to Lu's care circle. Demo data resets to the same de-identified seed data every hour. |
 
 ## Architecture summary
 
@@ -97,7 +95,7 @@ pnpm --filter @wannalive/docs build
 pnpm --filter @wannalive/docs test    # unit tests for the glossary remark plugin
 ```
 
-Docs source lives in `docs/` and is synced into Starlight on every dev or build start. Per `CONTRIBUTING.md`, pushing to `main` deploys to Cloudflare through GitHub Actions; the workflow file is still planned (see the [deployment docs](https://wannalive.yijiun.com/docs/en/tech/deployment/)).
+Docs source lives in `docs/` and is synced into Starlight on every dev or build start. When you push to `main`, GitHub Actions (`.github/workflows/ci.yml`) runs the checks, applies D1 migrations and deploys to Cloudflare (see the [deployment docs](https://wannalive.yijiun.com/docs/en/tech/deployment/)).
 
 ## Data and model limitations
 

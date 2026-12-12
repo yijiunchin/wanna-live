@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-This page uses [arc42](https://arc42.org/) as a checklist. Sections that don't apply are marked "Not applicable". `CONTRACT.md` is the source of truth for interfaces; parts marked "per CONTRACT.md" are specified but still being implemented.
+This page uses [arc42](https://arc42.org/) as a checklist. Sections that don't apply are marked "Not applicable". `CONTRACT.md` is the source of truth for interfaces.
 
 ## 1. Introduction and goals
 
@@ -104,7 +104,7 @@ Text version:
 | App | React SPA in `apps/site`, HashRouter | Serves `/app/`, for example `/app/#/timeline` |
 | Docs site | `apps/docs`, Astro Starlight | Serves `/docs/` |
 | API | `apps/api`, Hono | Handles `/api/*` |
-| Cron trigger | Worker cron `*/15 * * * *` | Planned for processing `reminders` |
+| Cron trigger | Worker cron `*/15 * * * *`; the `scheduled` handler calls `runCron` | Generates today's and tomorrow's `reminders` and cleans up expired data |
 | D1 | `wannalive-db`, binding `DB` | Structured data |
 | R2 | `wannalive-uploads`, binding `UPLOADS` | Uploads such as symptom photos |
 | Workers AI | binding `AI` | Default AI provider |
@@ -117,7 +117,7 @@ Shared packages:
 
 ## 6. Runtime view
 
-### AI case manager chat (per CONTRACT.md)
+### AI case manager chat
 
 ```mermaid
 sequenceDiagram
@@ -135,22 +135,33 @@ sequenceDiagram
   end
   P-->>W: Streamed reply
   W-->>B: SSE stream
-  W->>D: Store ai_messages with provider
+  W->>D: Store ai_messages with provider (not for demo accounts)
 ```
 
 Text version:
 
 1. The browser calls `POST /api/ai/chat` with the `wl_session` cookie.
 2. The Worker verifies the session and the caller's role and scopes in that circle.
-3. The Worker checks the seed's `redFlags` first; on a match, the first sentence of the reply tells the user to seek care now or contact the ward.
+3. The Worker checks the seed's `redFlags` first; on a match, it streams a warning that tells the user to seek care now or contact the ward, before the AI reply.
 4. With `X-WL-Provider` and `X-WL-Key`, the Worker uses the external provider; otherwise it uses Workers AI. The key is used for this request only.
-5. The reply streams back as SSE, and the messages are stored in `ai_messages` together with `provider`.
+5. The reply streams back as SSE, and the messages are stored in `ai_messages` together with `provider`. Demo accounts are shared by every visitor, so their chats aren't stored.
 
 See [AI design and safety](/docs/en/tech/ai-safety/).
 
 ### Demo login
 
-`POST /api/demo/login` takes a role and signs you in to Lu's care circle with a demo account. Demo data resets to the same seed on every login.
+`POST /api/demo/login` takes a role and signs you in to Lu's care circle with a demo account. Demo data is writable. If more than an hour has passed since the last reset when someone signs in, the Worker resets the demo circle to the same seed and deletes the demo circle's photos from R2.
+
+### Scheduled job
+
+Every 15 minutes, the `scheduled` handler in `apps/api/src/index.ts` calls `runCron` in `apps/api/src/cron.ts`:
+
+1. For each care circle it calls `materializeReminders` to write today's and tomorrow's reminders (medicines, meals, the evening before an appointment, family nudges and scheduled wall posts). Reminder ids are deterministic, so reruns don't create duplicates.
+2. It deletes expired `sessions`.
+3. It deletes `login_attempts` (failed sign-ins and rate-limit records) older than one day.
+4. It deletes `reminders` completed more than 30 days ago.
+
+Users read their reminders with `GET /api/me/reminders` and mark one done with `POST /api/me/reminders/:id/done`.
 
 ## 7. Deployment view
 
@@ -176,14 +187,14 @@ See [Architecture decision records](/docs/en/tech/adr/).
 | Safety | No diagnosis, no dose changes; red-flag symptoms come first |
 | Privacy | De-identification, scopes, keys never stored |
 | Accessibility | Bilingual, light and dark themes, reduced-motion support |
-| Maintainability | One language, shared types, CI runs typecheck, test and build |
+| Maintainability | One language, shared types, CI runs lint, typecheck, tests, coverage and build |
 
 ## 11. Risks and technical debt
 
 - AI replies can be wrong. Red-flag prechecks, the fixed label "AI-generated, not a substitute for medical judgment" and human review (`assist-manager` mode) reduce the risk.
 - The demo data covers one patient and doesn't represent other patients.
 - Treatment cost estimates are model output, not financial advice.
-- The GitHub Actions deployment workflow isn't in the repo yet (planned).
+- Reminder notifications rely on the open app polling `GET /api/me/reminders` every minute and showing them with the browser Notification API. There's no Web Push, so a closed tab gets nothing.
 
 ## 12. Glossary
 

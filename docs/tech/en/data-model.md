@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-WannaLive stores structured data in Cloudflare D1 (database `wannalive-db`, binding `DB`). Per CONTRACT.md, the Drizzle schema lives in `apps/api/src/db/schema.ts`. Uploaded files such as symptom photos go to R2 (`wannalive-uploads`, binding `UPLOADS`); tables store only the `photo_key`.
+WannaLive stores structured data in Cloudflare D1 (database `wannalive-db`, binding `DB`). The Drizzle schema lives in `apps/api/src/db/schema.ts`. Uploaded files such as symptom photos go to R2 (`wannalive-uploads`, binding `UPLOADS`); tables store only the `photo_key`.
 
 ## Relationships
 
@@ -27,13 +27,14 @@ erDiagram
   circles ||--o{ reminders : has
   circles ||--o{ ai_messages : has
   users ||--o{ ai_messages : sends
+  circles ||--o| finance_plans : has
 ```
 
 Text version:
 
 - A user (`users`) can have many `sessions` and one `preferences` row.
 - A care circle (`circles`) belongs to one patient (`patient_user_id`) and links to many members through `circle_members`.
-- A circle has invites, timeline events, medications, labs, symptoms, meals, wall posts, reminders and AI messages.
+- A circle has invites, timeline events, medications, labs, symptoms, meals, wall posts, reminders and AI messages, plus at most one treatment cost plan (`finance_plans`).
 - Each dose log (`dose_logs`) belongs to one medication (`medications`).
 
 ## Tables
@@ -196,7 +197,7 @@ Units come from the seed's `bloodCounts.unit`.
 | `payload_json` | Payload |
 | `done_at` | Done at |
 
-The Worker has a cron trigger every 15 minutes (`*/15 * * * *`), planned for processing due reminders.
+Every 15 minutes (`*/15 * * * *`), the Worker's scheduled job writes today's and tomorrow's reminders for each care circle (ids are deterministic, so reruns don't duplicate them) and deletes reminders completed more than 30 days ago. See [Architecture](/docs/en/tech/architecture/#scheduled-job).
 
 ### `ai_messages`
 
@@ -209,6 +210,17 @@ The Worker has a cron trigger every 15 minutes (`*/15 * * * *`), planned for pro
 | `content` | Content |
 | `provider` | The AI provider that produced the reply |
 | `created_at` | Created at |
+
+### `finance_plans`
+
+The inputs on the treatment costs page, one row per care circle, read and written through `GET/PUT /api/circles/:id/finance-plan`.
+
+| Column | Description |
+|---|---|
+| `circle_id` | Care circle (primary key) |
+| `json` | Inputs for the day-by-day estimate and the month-by-month ledger; see `apps/api/src/lib/finance-plan.ts` for the shape and validation |
+| `updated_by` | User who last changed it |
+| `updated_at` | When it was last changed |
 
 ## Roles and default scopes
 

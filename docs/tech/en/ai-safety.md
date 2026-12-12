@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-This page describes the design rules for the "WannaLive case manager". The `POST /api/ai/chat` endpoint is being implemented per CONTRACT.md, and the "AI case manager principles" section of `CONTRACT.md` is the source of truth.
+This page describes the design rules for the "WannaLive case manager". The `POST /api/ai/chat` endpoint is implemented in `apps/api/src/routes/ai.ts`, and the "AI case manager principles" section of `CONTRACT.md` is the source of truth.
 
 ## Identity and labeling
 

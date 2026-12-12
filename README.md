@@ -30,20 +30,18 @@ WannaLive 是口袋裡的 AI 個案管理師，再加上一個照護圈。病人
 
 AI 負責整理、提醒和起草；情感交給真人。AI 可以提醒家人聯絡病人，也能在適當時機送出留言牆上的訊息，但不會代替家人寫話。
 
-> 專案正在開發中。以下功能依 [`CONTRACT.md`](CONTRACT.md) 的介面契約規劃，實作進度以程式碼為準。
-
 ## 核心機制
 
 | 機制 | 說明 |
 |---|---|
 | 照護圈與角色 | 六種角色：`patient`、`family`、`case_manager`、`doctor`、`caregiver`、`friend`。每個角色有預設可見範圍（時間軸、用藥、檢驗、營養、過敏、心情、留言牆、費用），只有病人可以逐項調整。家人用邀請碼加入。 |
-| 用藥與提醒 | 記錄藥物、劑量與服藥時間，登記每次服用、漏服或略過。提醒涵蓋用藥、餐點、回診、每日回報與家人聯絡。 |
+| 用藥與提醒 | 記錄藥物、劑量與服藥時間，登記每次服用、漏服或依醫囑略過；忘了吃時，依衛教單規則告訴你能不能補吃。排程每 15 分鐘產生用藥、餐點、回診、留言送達與家人聯絡的提醒，開啟提醒通知後，App 開著時會跳出瀏覽器通知。 |
 | 營養規劃 | 依個人偏好、飲食禁忌與目前治療階段，產生一日菜單，並記錄每餐吃了多少。 |
 | 症狀與過敏 | 記錄過敏、噁心、發燒、心情等症狀，嚴重度 0–5，可附照片；產生一頁給醫師看的過敏摘要。 |
 | AI 個管師 | 名稱是「WannaLive 個管師」，不假裝是真人，每則回覆標示「AI 產生，不取代醫療判斷」。不診斷、不改劑量；遇到紅旗症狀，第一句就請你立即就醫或聯絡病房。另有協助真人個管師的模式，草稿經真人確認才送出。 |
 | 免費 AI 與自備金鑰 | 預設使用 Cloudflare Workers AI，不必付費。也可以自備 OpenRouter、Anthropic、OpenAI 或 Gemini 的金鑰；金鑰只在該次請求使用，不寫入資料庫或日誌。 |
 | 治療費用估算 | 輸入天數、期初現金、每日藥費、每月收支、一次性事件與想守住的保留餘額，算出期初需備金額、最大缺口與第一次出現缺口的日子。 |
-| Demo 模式 | 以示範帳號登入小盧的照護圈。每次登入都重設為同一份去識別化種子資料。 |
+| Demo 模式 | 以示範帳號登入小盧的照護圈。示範資料每小時重設為同一份去識別化種子資料。 |
 
 ## 架構摘要
 
@@ -97,7 +95,7 @@ pnpm --filter @wannalive/docs build
 pnpm --filter @wannalive/docs test    # 名詞表 remark 外掛的單元測試
 ```
 
-文件原稿在 `docs/`，啟動或建置時會自動同步進 Starlight。依 `CONTRIBUTING.md`，推上 `main` 後由 GitHub Actions 部署到 Cloudflare；workflow 檔尚在規劃中（流程見[部署文件](https://wannalive.yijiun.com/docs/tech/deployment/)）。
+文件原稿在 `docs/`，啟動或建置時會自動同步進 Starlight。推上 `main` 後，GitHub Actions（`.github/workflows/ci.yml`）通過檢查就會套用 D1 migration 並部署到 Cloudflare（流程見[部署文件](https://wannalive.yijiun.com/docs/tech/deployment/)）。
 
 ## 資料與模型的限制
 
