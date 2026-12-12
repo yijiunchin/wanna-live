@@ -87,6 +87,14 @@ pnpm coverage  # 跑全部測試並合併各套件的覆蓋率
 pnpm deploy    # 建置後以 wrangler 部署 apps/api 的 Worker（需要 Cloudflare 權限）
 ```
 
+本機啟動網站：
+
+```sh
+pnpm --filter @wannalive/site dev     # http://localhost:4321/app/ ，離線示範模式，不接 API
+```
+
+要連同 API 和本機資料庫一起跑（可以註冊、登入），先 `pnpm build`，再執行 `pnpm --filter @wannalive/api run db:migrate:local` 和 `pnpm --filter @wannalive/api dev`，然後打開 <http://localhost:8787/app/>。細節見[開發流程：本機開發](https://wannalive.yijiun.com/docs/tech/development-workflow/#本機開發)。
+
 只想改文件：
 
 ```sh
